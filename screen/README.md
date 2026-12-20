@@ -51,6 +51,14 @@ Hikâye sorularında `correct` (1/0), `category` (hareket / hareketsiz), `order`
 
 Soru sırası her katılımcıda farklıdır ama aynı kodla tekrar açılırsa aynı çıkar.
 
+**Bütün katılımcıların özeti:**
+```powershell
+.\.venv\Scripts\python.exe -m screen.summary
+```
+Her katılımcı ve hikâye için doğru sayısı (hareket / hareketsiz an), canlılık, sevimlilik,
+kontrol soruları ve tercih tek tabloda görünür; aynı tablo `data/responses/ozet.csv` dosyasına
+yazılır (Excel). Kamera kaydı olmayan ya da kodu küçük harfli katılımcılar için uyarı verir.
+
 ## Metinler
 
 Ekrandaki bütün metinler `screen/content.json` içindedir (onam, demografik, Godspeed, kapanış).
