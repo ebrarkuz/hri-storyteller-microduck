@@ -173,3 +173,14 @@ body.watching { cursor: none; }
   font-size: 15px;
   z-index: 10;
 }
+
+/* Camera program output when it failed to start */
+.camout {
+  background: #f0efe9;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 13px;
+  white-space: pre-wrap;
+  margin: 8px 0 0;
+}
+.actions.left { justify-content: flex-start; margin-top: 12px; }
