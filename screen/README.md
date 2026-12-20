@@ -1,31 +1,55 @@
-# Katılımcı ekranı (`screen/`)
+# Deney ekranı (`screen/`)
 
-Deneyi yürüten ekran: videoları plandaki sırayla oynatır, soruları ve anketi gösterir,
-cevapları kaydeder ve kamera programına (`perception.logger`) video başladı/bitti bilgisini gönderir.
-Ek paket gerekmez, repodaki `.venv` yeterli.
+İki bölümlü yerel site (internete çıkmaz):
 
-## Deney günü (her katılımcı için)
+- **Deneyci bölümü** (`/`, PIN ile): yeni deney başlatma, katılımcı listesi, her katılımcının
+  cevapları ve kamera (MediaPipe) sonuçları, hareketli–hareketsiz karşılaştırması.
+- **Katılımcı oturumu** (`/session`): videoları plandaki sırayla oynatır, soruları ve anketi
+  gösterir, cevapları kaydeder. Oturum başlayınca deneyci bölümü kilitlenir.
 
-İki terminal açın, ikisinde de repo kökünde olun.
+Kamera programını (`perception.logger`, Musab) site kendisi aynı kodla başlatır ve oturum bitince
+kapatır; ayrı terminal gerekmez. Ek paket gerekmez, repodaki `.venv` yeterli.
 
-**1. terminal: kamera programı** (katılımcı kodunu yazın; isim yazmayın)
-```powershell
-.\.venv\Scripts\python.exe -m perception.logger --participant P01
-```
+## Deney günü
 
-**2. terminal: ekran** (gün boyunca açık kalabilir)
+Tek terminal, repo kökünde (gün boyunca açık kalabilir):
 ```powershell
 .\.venv\Scripts\python.exe -m screen.server --open
 ```
 
-Chrome'da `http://127.0.0.1:8780` açılır. Sonra:
+Terminal **deneyci PIN'ini** yazar (ilk açılışta rastgele üretilir, `data/admin_pin.txt` içinde durur;
+değiştirmek için bu dosyayı düzenleyip sunucuyu yeniden başlatın). Chrome'da `http://127.0.0.1:8780`
+açılır, PIN'i girin. Her katılımcı için:
 
-1. Deneyci ekranında kodu (P01), grubu (G1–G4) ve deneyciyi seçin. "Kamera programı açık, yüz görünüyor" yazısını görün.
-2. "Oturumu başlat" → ekran tam ekrana geçer, katılımcıya bırakın.
-3. Akış (`ANKET.md`): onam → demografik → kalibrasyon (ses kontrolü) videosu → 1. hikâye → 13 soru (12 + ana fikir; sıra soruları sonda, ana fikir en sonda; soru ve şık sırası katılımcıya göre karışık) → zihinsel çaba (1–9) ve ilgi (1–7) → robot anketi ("turuncu robot (Pıtır)") + kontrol → 1 dk mola → 2. hikâye → aynı adımlar → kapanış (tercih, neden, hikâyeyi daha önce duydu mu, ses/görüntü sorunu, çalışmanın amacı tahmini) → teşekkür ve çalışmanın amacı.
+1. "Yeni deney başlat" → kodu (P01), grubu (G1–G4) ve deneyciyi seçin.
+2. **Kamerayı başlat** → birkaç saniye sonra "Kamera açık (P01), yüz görünüyor" yazısını görün.
+3. "Oturumu başlat" → ekran tam ekrana geçer, katılımcıya bırakın.
+4. Akış (`ANKET.md`): onam → demografik → kalibrasyon (ses kontrolü) videosu → 1. hikâye → 13 soru (12 + ana fikir; sıra soruları sonda, ana fikir en sonda; soru ve şık sırası katılımcıya göre karışık) → zihinsel çaba (1–9) ve ilgi (1–7) → robot anketi ("turuncu robot (Pıtır)") + kontrol → 1 dk mola → 2. hikâye → aynı adımlar → kapanış (tercih, neden, hikâyeyi daha önce duydu mu, ses/görüntü sorunu, çalışmanın amacı tahmini) → teşekkür ve çalışmanın amacı.
    Kalibrasyon videosunda ve molada 15 sn sonra "Atla" düğmesi çıkar. Hikâye videoları atlanamaz.
-4. Bitince kamera programını 1. terminalde **Ctrl+C** ile kapatın.
-5. Yeni katılımcı: kamera programını yeni kodla başlatın, ekranda "Yeni oturum".
+5. Bitince kamera kendiliğinden kapanır. "Deneyci bölümüne dön" → PIN → sonuçlar listede.
+
+Kamera açılmazsa ekranda kamera programının çıktısı görünür (çoğunlukla kamerayı başka bir program
+kullanıyordur). Programın tam çıktısı: `data/logs/<kod>_<saat>.txt`.
+
+## Sonuçlar
+
+- **Katılımcılar:** her kayıt bir satır; hareketli ve hareketsiz videodaki doğru sayısı, canlılık,
+  sevimlilik, ekrana bakma oranı, tercih, kamera kaydı ve uyarılar (kod küçük harfli, kamera kaydı
+  yok, video oturumdan sonra değişmiş…). Satıra tıklayınca:
+- **Katılımcı sayfası:** demografik bilgiler, her video için saniye saniye ekrana bakma grafiği
+  (Pıtır'ın hareket ettiği anlar gri, soruların sorduğu anlar ✓/✗), soru soru cevaplar ve süreler,
+  Godspeed maddeleri.
+- **Hareketli – hareketsiz:** katılımcı başına iki koşul, testler, video boyunca ortalama ekrana bakma,
+  tercih, soru soru doğru oranı. Yalnızca `P` ile başlayan ve tamamlanmış kayıtlar (Musab'ın analizi
+  gibi); deneme kayıtları bir kutucukla eklenebilir.
+
+Kamera ölçümleri ve testler Musab'ın `analysis.attention` (`measure`, `compare`) ve
+`perception.core.remove_blinks` fonksiyonlarıyla hesaplanır. Jest anları Ebrar'ın
+`simulation/out/X_gestures.csv`, soru anları `story_X_words.json` dosyalarından okunur.
+Cevap kaydı kamera kaydıyla önce koda, kod tutmazsa başlama saatine göre eşleştirilir.
+
+Deneme için veriyi ayrı bir klasörden okumak: `--data <klasör>` (kamera programı yine repodaki
+`data/` klasörüne yazar).
 
 Katılımcı çekilmek isterse: **Ctrl+Shift+Q** (o ana kadarki cevaplar "aborted" olarak kaydedilir).
 Kalibrasyon başarısız olursa ekran deneyciye "tekrarla / kamerasız devam" sorar.
@@ -50,6 +74,14 @@ Hikâye sorularında `correct` (1/0), `category` (hareket / hareketsiz), `order`
 `time` sütunu UTC'dir.
 
 Soru sırası her katılımcıda farklıdır ama aynı kodla tekrar açılırsa aynı çıkar.
+
+**Bütün katılımcıların özeti:**
+```powershell
+.\.venv\Scripts\python.exe -m screen.summary
+```
+Her katılımcı ve hikâye için doğru sayısı (hareket / hareketsiz an), canlılık, sevimlilik,
+kontrol soruları ve tercih tek tabloda görünür; aynı tablo `data/responses/ozet.csv` dosyasına
+yazılır (Excel). Kamera kaydı olmayan ya da kodu küçük harfli katılımcılar için uyarı verir.
 
 ## Metinler
 

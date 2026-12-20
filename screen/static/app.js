@@ -1,6 +1,7 @@
 "use strict";
-// Participant screen: runs one session in the order of the study plan and
-// reports playback/calibration events to perception.logger (Musab).
+// Participant session (/session): runs one session in the order of the study plan
+// and reports playback/calibration events to perception.logger (Musab), which the
+// server started with the same code. The experimenter area is admin.js.
 
 const LOGGER = "http://127.0.0.1:8765";
 // Plan, "Kim hangi sırayla izliyor": [story, condition] for the 1st and 2nd video.
@@ -229,46 +230,91 @@ function setup() {
         `${g}: ${order.map(([s, c]) => `Hikâye ${s} ${CONDITION_TR[c]}`).join("  →  ")}`)));
     const who = h("select", {}, h("option", { value: "" }, "Deneyci seçin"),
       EXPERIMENTERS.map((e) => h("option", { value: e }, e)));
-    const cmd = h("code", {});
-    const cam = h("div", { class: "status" }, "Kamera programı kontrol ediliyor…");
+    const cam = h("div", { class: "status" }, "Kamera henüz başlatılmadı.");
+    const camOut = h("pre", { class: "camout", hidden: true });
     const err = h("p", { class: "error" });
+    const camBtn = h("button", {}, "Kamerayı başlat");
     const start = h("button", { class: "primary" }, "Oturumu başlat");
-    const updateCmd = () => {
-      cmd.textContent = `.\\.venv\\Scripts\\python.exe -m perception.logger --participant ${code.value.trim() || "P01"}`;
+    const checkCode = () => {
+      const p = code.value.trim();
+      return /^[A-Za-z0-9_-]+$/.test(p) ? p : null;
     };
-    code.addEventListener("input", updateCmd);
-    updateCmd();
 
-    let polling = true, reachable = false;
+    // The server runs the camera program (perception.logger) with this code.
+    camBtn.addEventListener("click", async () => {
+      err.textContent = "";
+      const p = checkCode();
+      if (!p) { err.textContent = "Önce katılımcı kodunu yazın (yalnızca harf ve rakam, isim değil)."; return; }
+      camBtn.disabled = true;
+      cam.className = "status";
+      cam.textContent = "Kamera programı açılıyor (birkaç saniye sürer)…";
+      try {
+        const r = await (await fetch("/api/admin/camera/start", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ participant: p }),
+        })).json();
+        if (!r.ok) err.textContent = r.error || "Kamera başlatılamadı.";
+      } finally {
+        camBtn.disabled = false;
+        camBtn.textContent = "Kamerayı yeniden başlat";
+      }
+    });
+
+    let polling = true, cameraState = null;
     (async () => {
       while (polling) {
-        const s = await loggerStatus();
-        reachable = !!s;
-        cam.className = "status " + (!s ? "bad" : s.face_detected ? "ok" : "warn");
-        cam.textContent = !s ? "Kamera programı kapalı ya da ulaşılamıyor."
-          : s.face_detected ? "Kamera programı açık, yüz görünüyor."
-          : "Kamera programı açık ama yüz görünmüyor. Katılımcı kameranın karşısına otursun.";
+        try { cameraState = await (await fetch("/api/admin/camera")).json(); } catch { cameraState = null; }
+        const s = cameraState;
+        if (s && s.ours && s.reachable) {
+          cam.className = "status " + (s.face_detected ? "ok" : "warn");
+          cam.textContent = s.face_detected
+            ? `Kamera açık (${s.participant}), yüz görünüyor.`
+            : `Kamera açık (${s.participant}) ama yüz görünmüyor. Katılımcı kameranın karşısına otursun.`;
+        } else if (s && s.ours) {
+          cam.className = "status";
+          cam.textContent = "Kamera programı açılıyor (birkaç saniye sürer)…";
+        } else if (s && s.reachable) {
+          cam.className = "status warn";
+          cam.textContent = "Terminalden başlatılmış bir kamera programı açık. Kodun aynı olduğundan emin olun ya da onu kapatıp buradan başlatın.";
+        } else if (s && s.exit_code !== null && s.exit_code !== undefined) {
+          cam.className = "status bad";
+          cam.textContent = "Kamera programı kapandı. Aşağıdaki çıktıya bakın, kamerayı başka bir program kullanıyor olabilir.";
+        } else if (s) {
+          cam.className = "status";
+          cam.textContent = "Kamera henüz başlatılmadı.";
+        }
+        camOut.hidden = !(s && s.output && !(s.ours && s.reachable));
+        camOut.textContent = s ? s.output : "";
         await sleep(1000);
       }
     })();
 
     start.addEventListener("click", async () => {
-      const p = code.value.trim();
-      if (!/^[A-Za-z0-9_-]+$/.test(p)) { err.textContent = "Kod yalnızca harf ve rakam olmalı (isim yazmayın)."; return; }
+      err.textContent = "";
+      const p = checkCode();
+      if (!p) { err.textContent = "Kod yalnızca harf ve rakam olmalı (isim yazmayın)."; return; }
       if (!group.value) { err.textContent = "Grup seçin."; return; }
       if (!who.value) { err.textContent = "Deneyci seçin."; return; }
+      if (!/^P\d+$/.test(p) && !confirm(`"${p}" P01 biçiminde değil, analize girmez. Deneme oturumu olarak devam edilsin mi?`)) return;
       const existing = await (await fetch(`/api/exists?participant=${encodeURIComponent(p)}`)).json();
       if (existing.files.length && !confirm(`${p} için zaten kayıt var:\n${existing.files.join("\n")}\n\nYine de devam edilsin mi?`)) return;
-      if (!reachable && !confirm("Kamera programı kapalı. Kamerasız devam edilsin mi? (Yalnızca deneme için)")) return;
+      const s = cameraState;
+      const reachable = !!(s && s.reachable);
+      if (!reachable && !confirm("Kamera programı açık değil. Kamerasız devam edilsin mi? (Yalnızca deneme için)")) return;
+      if (s && s.ours && s.participant !== p) { err.textContent = `Kamera ${s.participant} koduyla açık. Kamerayı yeniden başlatın.`; return; }
       polling = false;
       Object.assign(state, {
         participant: p, group: group.value, experimenter: who.value,
         file_id: `${p}_${stamp()}`, started_at: now(),
       });
       state.camera.reachable_at_start = reachable;
+      state.camera.started_by_screen = !!(s && s.ours);
+      try { state.videos = await (await fetch("/api/videos")).json(); } catch { /* only a record */ }
       state.sessions = GROUPS[group.value].map(([story, condition], i) => ({
         session: i + 1, story, condition, video: videoFile(story, condition),
       }));
+      // From here on the experimenter area needs the PIN again.
+      await fetch("/api/admin/lock", { method: "POST" });
       try { await document.documentElement.requestFullscreen(); } catch { /* F11 also works */ }
       resolve();
     });
@@ -279,10 +325,12 @@ function setup() {
       h("label", {}, "Katılımcı kodu"), code,
       h("label", {}, "Grup"), group,
       h("label", {}, "Deneyci"), who,
-      h("label", {}, "Kamera programını aynı kodla, ayrı bir terminalde başlatın:"), cmd,
-      cam,
-      h("p", { class: "hint" }, "Oturum sırasında katılımcı çekilmek isterse: Ctrl+Shift+Q."),
-      err, h("div", { class: "actions" }, start)));
+      h("label", {}, "Kamera"), cam, camOut,
+      h("div", { class: "actions left" }, camBtn),
+      h("p", { class: "hint" }, "Oturum başlayınca deneyci bölümü kilitlenir (PIN ile açılır). "
+        + "Katılımcı çekilmek isterse: Ctrl+Shift+Q."),
+      err, h("div", { class: "actions" },
+        h("button", { onclick: async () => { polling = false; await stopCamera(); location.href = "/"; } }, "Geri"), start)));
   });
 }
 
@@ -338,7 +386,7 @@ async function calibration() {
       title: "Kalibrasyon başarısız",
       body: [h("p", {}, status
         ? "Kamera programı kalibrasyon sırasında yüzü göremedi. Katılımcının kameranın karşısında olduğundan emin olun."
-        : "Kamera programına ulaşılamıyor. Terminalde açık olduğunu kontrol edin.")],
+        : "Kamera programına ulaşılamıyor, kapanmış olabilir. Kamerasız devam edin ya da oturumu durdurun (Ctrl+Shift+Q).")],
       options: [["retry", "Kalibrasyonu tekrarla"], ["skip", "Kamerasız devam et"]],
     });
     if (choice === "skip") { state.camera.skipped = true; await save("calibration_skipped"); return; }
@@ -384,7 +432,8 @@ async function quiz(s) {
     const rt = Math.round(performance.now() - t0);
     const correct = answer === q.answer ? 1 : 0;
     s.quiz.push({ id: q.id, order: k + 1, answer, shown_position: shown, option_order: perm,
-      correct_answer: q.answer, correct, tip: q.tip, kategori: q.kategori || "", jest: q.jest || "", rt_ms: rt });
+      correct_answer: q.answer, correct, tip: q.tip, kategori: q.kategori || "", jest: q.jest || "", rt_ms: rt,
+      q: q.q, options: q.options });
     addRow(s, "quiz", q.id, q.q, q.options[answer], {
       response_index: answer, shown_position: shown, correct, category: q.tip,
       kategori: q.kategori || "", jest: q.jest || "", order: k + 1, rt_ms: rt,
@@ -510,7 +559,13 @@ async function preference() {
 async function finish() {
   state.finished_at = now();
   await save("done");
+  await stopCamera();
   ending();
+}
+
+// The camera program was started by the server; ending the session ends it.
+async function stopCamera() {
+  try { await fetch("/api/camera/stop", { method: "POST" }); } catch { /* server gone */ }
 }
 
 // Last page: thanks + what the study was about (plan step 8).
@@ -519,8 +574,8 @@ function ending(aborted = false) {
   show(h("div", { class: "panel" },
     h("h1", {}, aborted ? "Oturum durduruldu" : C.texts.end_title),
     ...paras(aborted ? ["Katılımınız için teşekkür ederiz."] : [...C.texts.debrief_body, ...C.texts.end_body]),
-    h("p", { class: "hint" }, `Deneyci: kamera programını terminalde Ctrl+C ile kapatın. Kayıt: data/responses/${state.file_id}.json`),
-    h("div", { class: "actions" }, h("button", { onclick: () => location.reload() }, "Yeni oturum"))));
+    h("p", { class: "hint" }, `Kayıt: data/responses/${state.file_id}.json · Kamera kapatıldı.`),
+    h("div", { class: "actions" }, h("button", { onclick: () => { location.href = "/"; } }, "Deneyci bölümüne dön (PIN)"))));
 }
 
 // Participant withdraws: experimenter presses Ctrl+Shift+Q.
@@ -532,6 +587,7 @@ document.addEventListener("keydown", async (e) => {
   state.finished_at = now();
   document.querySelectorAll("video").forEach((v) => v.pause());
   await save("aborted");
+  await stopCamera();
   ending(true);
 });
 
