@@ -117,22 +117,53 @@ async function loggerStatus() {
 }
 
 // ---------- saving ----------
+// Every save sends the whole state, so the latest one is all that matters.
+// It is also kept in the browser (localStorage) until the server confirms it:
+// if the server is down, it is retried every 5 s, and a copy left over from a
+// crashed or closed tab is sent on the next setup page (sendLeftovers).
+const BACKUP = "microduck_kayit_";
+let retryTimer = null;
+
+async function postSave(body) {
+  const r = await fetch("/api/save", {
+    method: "POST", headers: { "Content-Type": "application/json" }, body,
+  });
+  if (!r.ok) throw new Error(await r.text());
+}
+
 async function save(stage) {
   state.last_stage = stage;
   state.saved_at = now();
   const warn = document.getElementById("savewarn");
+  const body = JSON.stringify({ file_id: state.file_id, state, rows });
+  const key = BACKUP + state.file_id;
+  try { localStorage.setItem(key, body); } catch { /* storage full: the server copy still counts */ }
   try {
-    const r = await fetch("/api/save", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ file_id: state.file_id, state, rows }),
-    });
-    if (!r.ok) throw new Error(await r.text());
+    await postSave(body);
+    if (localStorage.getItem(key) === body) localStorage.removeItem(key);  // a newer copy stays
     warn.hidden = true;
+    clearTimeout(retryTimer);
+    retryTimer = null;
   } catch (e) {
-    warn.textContent = `KAYIT YAPILAMADI (${stage}): ekran sunucusu açık mı? ${e}`;
+    warn.textContent = `KAYIT YAPILAMADI (${stage}): ekran sunucusu açık mı? Cevaplar tarayıcıda saklanıyor, `
+      + `5 sn'de bir yeniden deneniyor. ${e}`;
     warn.hidden = false;
+    if (!retryTimer) retryTimer = setTimeout(() => { retryTimer = null; save(state.last_stage); }, 5000);
   }
+}
+
+// Copies of earlier sessions that never reached the server (tab closed while
+// the server was down). Returns how many were sent now.
+async function sendLeftovers() {
+  let sent = 0;
+  for (const key of Object.keys(localStorage).filter((k) => k.startsWith(BACKUP))) {
+    try {
+      await postSave(localStorage.getItem(key));
+      localStorage.removeItem(key);
+      sent++;
+    } catch { /* still unreachable: keep it for next time */ }
+  }
+  return sent;
 }
 
 // ---------- building blocks ----------
@@ -260,6 +291,12 @@ function setup() {
       }
     });
 
+    // Answers of an earlier session that never reached the server go out now.
+    const leftovers = h("p", { class: "hint" });
+    sendLeftovers().then((n) => {
+      if (n) leftovers.textContent = `Önceki oturumlardan sunucuya ulaşmamış ${n} kayıt şimdi kaydedildi.`;
+    });
+
     let polling = true, cameraState = null;
     (async () => {
       while (polling) {
@@ -326,7 +363,7 @@ function setup() {
       h("label", {}, "Deneyci"), who,
       h("label", {}, "Kamera"), cam, camOut,
       h("div", { class: "actions left" }, camBtn),
-      h("p", { class: "hint" }, "Katılımcı çekilmek isterse: Ctrl+Shift+Q."),
+      h("p", { class: "hint" }, "Katılımcı çekilmek isterse: Ctrl+Shift+Q."), leftovers,
       err, h("div", { class: "actions" }, start)));
   });
 }
@@ -435,6 +472,7 @@ async function quiz(s) {
       response_index: answer, shown_position: shown, correct, category: q.tip,
       kategori: q.kategori || "", jest: q.jest || "", order: k + 1, rt_ms: rt,
     });
+    await save(`quiz_${s.session}_${k + 1}`);  // after every answer: a crash loses at most one
   }
   s.quiz_correct = s.quiz.reduce((sum, x) => sum + x.correct, 0);
   // H1 total: every question except the main idea one (12 in v4; main idea reported apart)
@@ -596,7 +634,8 @@ window.addEventListener("pagehide", () => {
 });
 
 window.addEventListener("beforeunload", (e) => {
-  if (state.started_at && !state.finished_at) { e.preventDefault(); e.returnValue = ""; }
+  // Also while a save is still waiting for the server (retryTimer).
+  if ((state.started_at && !state.finished_at) || retryTimer) { e.preventDefault(); e.returnValue = ""; }
 });
 
 async function main() {

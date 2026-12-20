@@ -221,12 +221,69 @@ def quiz_scores(quiz):
     return scores
 
 
+def missing_of(state, sessions, log):
+    """What a finished session should contain but does not. Blocks that the
+    screen version of that session did not have yet (effort, closing: v2) are
+    not asked for. Unfinished sessions are reported by their status instead."""
+    if status_of(state) != "bitti":
+        return []
+    content = json.loads(CONTENT.read_text(encoding="utf-8"))
+    v2 = state.get("version", 1) >= 2
+    camera = state.get("camera", {})
+    out = []
+    if not state.get("consent_at"):
+        out.append("Onam saati kayıtlı değil.")
+    answered = state.get("demographics") or {}
+    if v2 and any(q["id"] not in answered for q in content["demographics"]):  # v1 asked other items
+        out.append("Demografik sorular eksik.")
+    if not camera.get("skipped"):
+        if not camera.get("calibrated"):
+            out.append("Kalibrasyon başarısız.")
+        if log is None:
+            out.append("Kamera kaydı bulunamadı.")
+        failed = [e for e in state.get("events", []) if not e.get("ok")]
+        if failed:
+            out.append(f"{len(failed)} video/kalibrasyon olayı kamera programına ulaşmadı.")
+    effort_ids = [it["id"] for it in content.get("effort", {}).get("items", [])]
+    for s, summary in zip(state.get("sessions", []), sessions):
+        tag = f"{s['session']}. video"
+        if not s.get("video_ended_at"):
+            out.append(f"{tag}: video sonuna kadar izlenmedi.")
+        shown, given = len(s.get("quiz_order", [])), len(s.get("quiz", []))
+        if not shown or given < shown:
+            out.append(f"{tag}: hikâye soruları {given}/{shown or '?'} cevaplı.")
+        if v2 and any(i not in (s.get("effort") or {}) for i in effort_ids):
+            out.append(f"{tag}: zihinsel çaba / ilgi eksik.")
+        if sum(v is not None for v in (s.get("godspeed") or {}).values()) < len(content["godspeed"]["items"]):
+            out.append(f"{tag}: robot anketi eksik.")
+        control = s.get("control") or {}
+        if control.get("movement") is None or (s["condition"] == "gesture" and control.get("fit") is None):
+            out.append(f"{tag}: kontrol soruları eksik.")
+        if log is not None and not camera.get("skipped"):
+            a = summary["attention"]
+            if a is None:
+                out.append(f"{tag}: kamera kaydında bu video yok.")
+            elif a["face_share"] < a["min_face_share"]:
+                out.append(f"{tag}: yüz sürenin yalnızca %{round(100 * a['face_share'])} kadarında göründü "
+                           "(kamera analizine girmez).")
+    if not state.get("preference"):
+        out.append("Tercih sorusu eksik.")
+    if v2:
+        closing = state.get("closing") or {}
+        if not closing.get("heard_before") or not closing.get("av_problem"):
+            out.append("Kapanış soruları eksik.")
+    return out
+
+
 def overview(state, logs, with_series=False):
     log, matched_by = match_log(state, logs)
     log_info = playbacks(log["path"]) if log else None
     warnings = []
-    if log is None and not state.get("camera", {}).get("skipped"):
-        warnings.append("Kamera kaydı bulunamadı.")
+    closing = state.get("closing") or {}
+    if closing.get("heard_before") == "Evet":
+        warnings.append("Hikâyelerden birini daha önce duymuş (o hikâyenin verisi ayrıca incelenmeli).")
+    if closing.get("av_problem") == "Evet":
+        warnings.append(f"Ses/görüntü sorunu bildirdi: {closing.get('av_detail') or '(açıklama yok)'}")
     if matched_by == "saat":
         warnings.append(f"Kamera kaydının kodu farklı ({log['code']}); başlama saatine göre eşleştirildi.")
     if state["participant"] != state["participant"].upper():
@@ -241,7 +298,9 @@ def overview(state, logs, with_series=False):
         sessions.append({
             "session": s["session"], "story": s["story"], "condition": s["condition"],
             "video": s.get("video"), "watched": bool(s.get("video_ended_at")),
-            "quiz_correct": s.get("quiz_correct"), "quiz_total": len(s.get("quiz", [])) or None,
+            # Counted from the answers: a quiz cut short has no saved total.
+            "quiz_correct": sum(q["correct"] for q in s.get("quiz", [])) if s.get("quiz") else None,
+            "quiz_total": len(s.get("quiz", [])) or None,
             "animacy": s.get("animacy_mean"), "likeability": s.get("likeability_mean"),
             "movement": (s.get("control") or {}).get("movement"),
             "fit": (s.get("control") or {}).get("fit"),
@@ -260,7 +319,7 @@ def overview(state, logs, with_series=False):
         "camera": {"log": log["path"].name if log else None, "matched_by": matched_by,
                    "calibrated": bool(log_info and log_info["calibrated"]),
                    "skipped": bool(state.get("camera", {}).get("skipped"))},
-        "sessions": sessions, "warnings": warnings,
+        "sessions": sessions, "warnings": warnings, "missing": missing_of(state, sessions, log),
     }
 
 

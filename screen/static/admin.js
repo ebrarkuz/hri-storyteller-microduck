@@ -128,6 +128,9 @@ async function listPage() {
       h("td", { class: "num" }, when(p.started_at)),
       h("td", {}, p.group || "–", h("span", { class: "sub" }, p.experimenter || "")),
       h("td", {}, statusPill(p.status)),
+      h("td", {}, p.status !== "bitti" ? "–" : p.missing.length
+        ? h("span", { class: "bad", title: p.missing.join("\n") }, `✗ ${p.missing.length} eksik`)
+        : h("span", { class: "ok" }, "✓ tam")),
       h("td", {}, videoCell(by("gesture"))),
       h("td", {}, videoCell(by("static"))),
       h("td", {}, PREF[p.preference] || "–"),
@@ -143,7 +146,7 @@ async function listPage() {
     h("div", { class: "card" }, people.length === 0
       ? h("p", { class: "muted" }, "Henüz kayıt yok. “Yeni deney başlat” ile ilk oturumu açın.")
       : h("table", {},
-        h("thead", {}, h("tr", {}, ["Kod", "Tarih", "Grup", "Durum"].map((t) => h("th", {}, t)),
+        h("thead", {}, h("tr", {}, ["Kod", "Tarih", "Grup", "Durum", "Veri"].map((t) => h("th", {}, t)),
           h("th", {}, key("gesture", "Hareketli video")), h("th", {}, key("static", "Hareketsiz video")),
           ["Tercih", "Kamera", "Uyarı"].map((t) => h("th", {}, t)))),
         h("tbody", {}, rows))),
@@ -175,6 +178,12 @@ async function detailPage(fileId) {
       h("h1", {}, d.participant, " ", statusPill(d.status)),
       h("p", { class: "muted num" }, `${when(d.started_at)} · ${d.group}: ${order} · deneyci ${d.experimenter}`))),
   ];
+  if (d.missing.length) {
+    parts.push(h("div", { class: "missing" }, h("strong", {}, "✗ Eksik veri"),
+      h("ul", {}, d.missing.map((w) => h("li", {}, w)))));
+  } else if (d.status === "bitti") {
+    parts.push(h("p", { class: "ok" }, d.camera.skipped ? "✓ Bütün sorular ve anketler tam (kamerasız oturum)." : "✓ Veri tam: bütün sorular, anketler ve iki videonun kamera kaydı var."));
+  }
   if (d.warnings.length) parts.push(h("ul", { class: "warnings" }, d.warnings.map((w) => h("li", {}, w))));
 
   const cal = d.calibration || {};

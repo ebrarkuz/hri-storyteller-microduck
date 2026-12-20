@@ -66,7 +66,18 @@ Her deneyci 8 katılımcısından her gruba 2 kişi koyar.
 
 ## Kayıtlar
 
-`data/responses/<kod>_<tarih_saat>.json` ve `.csv` (her aşamadan sonra güncellenir; `data/` git'e gitmez).
+`data/responses/<kod>_<tarih_saat>.json` ve `.csv` (her sayfadan ve her hikâye sorusundan sonra
+güncellenir; `data/` git'e gitmez).
+
+**Veri kaybına karşı:**
+- Ekran her kaydın bir kopyasını tarayıcıda da tutar. Sunucuya ulaşılamazsa ekranın altında kırmızı
+  uyarı çıkar ve kayıt 5 sn'de bir yeniden denenir; sunucu dönünce kendiliğinden gider. Sekme o sırada
+  kapandıysa kopya bir sonraki "Yeni deney" sayfasında gönderilir.
+- Katılımcılar sayfasındaki **Veri** sütunu bitmiş her oturumu kontrol eder: bütün hikâye soruları,
+  çaba/ilgi, Godspeed, kontrol ve kapanış soruları, kalibrasyon, iki videonun kamera kaydı ve yüzün
+  görünme oranı. Eksik varsa `✗ N eksik` yazar; katılımcı sayfasında ne eksik olduğu listelenir.
+- Bütün veri yalnızca bu bilgisayarın `data/` klasöründedir: her deney gününün sonunda `data/`
+  klasörünü bir USB belleğe ya da okul hesabındaki bir klasöre kopyalayın.
 CSV'de her cevap bir satırdır: `block` = consent / demographics / quiz / effort / godspeed / control / closing. Quiz satırlarında `response_index` JSON'daki şık numarasıdır (karıştırmadan bağımsız), `shown_position` ekranda gösterilen sıradır; `category` = soru tipi (hareket / hareketsiz / neden / sira / anafikir), `kategori` ve `jest` hareket anı sorularında doludur.
 Hikâye sorularında `correct` (1/0), `category` (hareket / hareketsiz), `order` (gösterilme sırası) ve
 `rt_ms` (cevap süresi) vardır. Godspeed'de `category` = animacy / likeability, puan 1–5 (sol = 1).
