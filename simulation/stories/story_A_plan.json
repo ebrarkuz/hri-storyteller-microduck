@@ -1,26 +1,27 @@
 {
- "_info": "v2 plani. gestures: robot (pitir|friend), trigger (+occurrence) ya da at (video sn). Pitir jesti tetikleyici kelimeden lead_s once baslar; friend jestleri ve dunya olaylari icin offset (sn, tetikleyiciye gore). Pitir jestleri arasi >= min_gap_s. Hicbir jest sahne gecisini kesemez. world: cut (sahne gecisi, iki kosulda da) ve obj (nesne olayi, iki kosulda da). static kosulda sadece Pitir jestleri cikarilir.",
+ "_info": "v3 plani (hareketli hikaye). gestures: robot (pitir|friend), trigger (+occurrence) ya da at (video sn). Pitir jesti tetikleyici kelimeden lead_s once baslar; friend jestleri ve dunya olaylari icin offset (sn, tetikleyiciye gore). Pitir jestleri arasi >= min_gap_s. Hicbir jest sahne gecisini kesemez. world: cut (sahne gecisi), obj (zil, v3'te yok), ball (top: rollin/rest/hidden, foot) -- hepsi iki kosulda da. Topu yalnizca Pitir'in tekmesi (moving) yuvarlar. static kosulda sadece Pitir jestleri cikarilir.",
  "lead_s": 0.3,
- "min_gap_s": 6.0,
+ "min_gap_s": 0.3,
  "first_set": "S1",
- "story_object": "bell",
+ "story_object": "none",
  "world": [
   {
    "kind": "cut",
    "set": "S2",
-   "trigger": "Yol, eski değirmenin",
+   "trigger": "Öğle vakti",
    "offset": -1.5
   },
   {
-   "kind": "obj",
-   "state": "fall",
-   "trigger": "çarpıp çimlere",
-   "offset": -0.2
+   "kind": "ball",
+   "state": "rollin",
+   "foot": "right",
+   "trigger": "kırmızı bir top yuvarladı",
+   "offset": 0.8
   },
   {
    "kind": "cut",
    "set": "S3",
-   "trigger": "Akşamüstü göl kıyısına",
+   "trigger": "Akşam olunca",
    "offset": -1.5
   }
  ],
@@ -32,61 +33,136 @@
   },
   {
    "gesture": "yukari_bakma",
-   "trigger": "derin bir nefes"
+   "trigger": "serin havasını içine",
+   "offset": 0.5
   },
   {
    "gesture": "etrafa_bakma",
-   "trigger": "etrafına bakındı"
+   "trigger": "önce sola, sonra sağa"
   },
   {
-   "gesture": "yere_bakma",
-   "trigger": "yere baktı"
+   "gesture": "heyecan",
+   "trigger": "sevinçle kıpır kıpır"
   },
   {
-   "gesture": "bas_sallama",
-   "trigger": "Merakına yenildi"
+   "gesture": "bas_hayir",
+   "trigger": "başını iki yana"
+  },
+  {
+   "gesture": "uzgun",
+   "trigger": "Başını önüne eğdi"
+  },
+  {
+   "gesture": "kafa_egme",
+   "trigger": "merakla Tosbağa Teyze'yi",
+   "offset": 0.4
+  },
+  {
+   "gesture": "donme",
+   "trigger": "kocaman bir tur"
+  },
+  {
+   "gesture": "sasirma",
+   "trigger": "Şaşkınlıkla geri",
+   "offset": 0.4
+  },
+  {
+   "gesture": "etrafa_bakma",
+   "trigger": "ve etrafına bakındı"
   },
   {
    "gesture": "selam_arkadas",
-   "trigger": "arkadaşına dönüp eğildi"
+   "trigger": "eğilip selam verdi"
   },
   {
    "gesture": "bak_ve_salla",
    "robot": "friend",
-   "trigger": "arkadaşına dönüp eğildi",
+   "trigger": "eğilip selam verdi",
    "offset": 1.4
   },
   {
-   "gesture": "yukari_bakma",
-   "trigger": "yukarı baktı",
-   "occurrence": 1
+   "gesture": "dans",
+   "robot": "friend",
+   "trigger": "Bulut önce kendisi",
+   "offset": 0.0
   },
   {
-   "gesture": "yerden_alma",
-   "trigger": "eğilip zili"
+   "gesture": "kafa_egme",
+   "trigger": "merakla başını yana"
   },
   {
-   "gesture": "bas_sallama",
-   "trigger": "başını salladı"
-  },
-  {
-   "gesture": "yemek",
-   "trigger": "oturdu"
+   "gesture": "yere_bakma",
+   "trigger": "ayaklarına dikkatle baktı"
   },
   {
    "gesture": "bak_ve_salla",
    "robot": "friend",
-   "trigger": "oturdu",
+   "trigger": "Şimdi sıra sende",
+   "offset": 0.0
+  },
+  {
+   "gesture": "egilme",
+   "trigger": "Pıtır öne eğildi"
+  },
+  {
+   "gesture": "yurume_ileri",
+   "trigger": "üç adım ileri yürüdü"
+  },
+  {
+   "gesture": "tekme_sag",
+   "trigger": "sağ ayağıyla"
+  },
+  {
+   "gesture": "bak_ve_salla",
+   "robot": "friend",
+   "trigger": "Gördün mü",
+   "offset": 0.0
+  },
+  {
+   "gesture": "bas_sallama",
+   "trigger": "gülerek başını salladı"
+  },
+  {
+   "gesture": "yukari_bakma",
+   "trigger": "derin bir nefes",
+   "offset": -0.8
+  },
+  {
+   "gesture": "dans",
+   "trigger": "birlikte dans etmeye"
+  },
+  {
+   "gesture": "dans",
+   "robot": "friend",
+   "trigger": "birlikte dans etmeye",
+   "offset": -0.3
+  },
+  {
+   "gesture": "egilme",
+   "trigger": "eğilerek herkese"
+  },
+  {
+   "gesture": "yemek",
+   "trigger": "örtünün üstüne oturdular"
+  },
+  {
+   "gesture": "bak_ve_salla",
+   "robot": "friend",
+   "trigger": "örtünün üstüne oturdular",
    "offset": 4.5
   },
   {
    "gesture": "yukari_bakma",
-   "trigger": "yukarı baktı",
-   "occurrence": 2
+   "trigger": "yıldızlara baktı"
+  },
+  {
+   "gesture": "bas_sallama",
+   "trigger": "korkmayacağım",
+   "offset": -0.3
   },
   {
    "gesture": "heyecan",
-   "trigger": "heyecanla kıpırdandı"
+   "trigger": "sevinçle kıpırdandı"
   }
  ]
 }

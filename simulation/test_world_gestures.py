@@ -27,6 +27,9 @@ CASES = {
     "yemek": ("S3", [REvent(0.5, "yemek"), REvent(3.0, "bak_ve_salla", "friend")], [], False, 12.5),
     "yerden_alma": ("S2", [REvent(1.5, "yerden_alma")], [WEvent(0.2, "obj", "fall")], False, 6.0),
     "donme": ("S2", [REvent(0.5, "donme")], [], False, 7.5),
+    "tekme_sag": ("S2", [REvent(2.0, "tekme_sag")], [WEvent(0.3, "ball", "rollin", foot="right")], False, 7.5),
+    "tekme_sol": ("S1", [REvent(2.0, "tekme_sol")], [WEvent(0.3, "ball", "rollin", foot="left")], False, 7.5),
+    "dans": ("S3", [REvent(0.5, "dans"), REvent(0.5, "dans", "friend")], [], False, 12.5),
     "kesme": ("S1", [REvent(0.0, "giris"), REvent(9.5, "etrafa_bakma")],
               [WEvent(7.8, "cut", "S2")], True, 14.0),
 }
@@ -70,7 +73,10 @@ def run_case(name, world):
     return (f"{name:14s} maxtilt {', '.join(f'{n}={v:.0f}' for n, v in log['tilt'].items())} deg | "
             f"end err pos {math.hypot(pp[0]-hx, pp[1]-hy)*100:.1f} cm yaw {math.degrees(wrap_angle(p.yaw()-hyaw)):+.1f} deg | "
             f"mouth min z {log['mouth_min']*1000:.0f} mm at {np.round(log['mouth_at_min'], 3).tolist()} | "
-            f"pecks {log['peck']} | obj {world.obj_state}")
+            f"pecks {log['peck']} | obj {world.obj_state} | ball {world.ball_state} {np.round(world.ball_pos2(), 3).tolist()}"
+            + "".join(f" | {n} end err {math.hypot(r.pos()[0]-SETS[world.set_name][n][0], r.pos()[1]-SETS[world.set_name][n][1])*100:.1f} cm "
+                      f"yaw {math.degrees(wrap_angle(r.yaw()-SETS[world.set_name][n][2])):+.1f} deg"
+                      for n, r in world.robots.items() if n != "pitir" and SETS[world.set_name].get(n)))
 
 
 def main():

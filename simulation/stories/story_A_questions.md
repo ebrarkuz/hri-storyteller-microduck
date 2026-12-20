@@ -2,97 +2,97 @@
 
 Otomatik üretildi (`story/make_questions.py`). Kaynak: `story_A_questions.json`. Zamanlar **videonun** zaman çizgisine göredir (baştaki 1 sn sessizlik dahil); hareket penceresi = jest başlangıcı −1 sn … +3 sn.
 
-**Dağılım:** 5 hareket anı / 5 hareketsiz an
+**Dağılım:** 10 hareket anı / 0 hareketsiz an
 
-### 1. Tosbağa Teyze'ye göre dün gece kaç kurbağa şarkı söylemişti?
+### 1. Pıtır ormandan gelen müziği duyunca ne yaptı?
 
-- A) Bir
-- B) İki  ✔
-- C) Üç
-- D) Beş
+- A) Yukarı, gökyüzüne baktı
+- B) Önce sola, sonra sağa baktı  ✔
+- C) Yere oturdu
+- D) Sesin geldiği yere koştu
 
-Doğru cevap: **B** · Tür: **hareketsiz** · Geçtiği an: **22.9–23.7 sn** ("iki kurbağanın") · en yakın hareket: `yukari_bakma`, 3.6 sn uzakta
+Doğru cevap: **B** · Tür: **hareket** · Geçtiği an: **13.6–14.6 sn** ("önce sola, sonra sağa") · `etrafa_bakma` jesti penceresinde
 
-### 2. Pıtır etrafına bakındığında kaç sincap gördü?
+### 2. Tosbağa Teyze dans şenliğini haber verince Pıtır ilk olarak ne yaptı?
 
-- A) Dört
-- B) Beş
-- C) Altı  ✔
-- D) Sekiz
+- A) Sevinçle kıpır kıpır oldu  ✔
+- B) Öne eğilip teşekkür etti
+- C) Başını evet der gibi salladı
+- D) Yerinde bir tur döndü
 
-Doğru cevap: **C** · Tür: **hareket** · Geçtiği an: **34.3–35.2 sn** ("altı sincap") · `etrafa_bakma` jesti penceresinde
+Doğru cevap: **A** · Tür: **hareket** · Geçtiği an: **19.4–20.2 sn** ("sevinçle kıpır kıpır") · `heyecan` jesti penceresinde
 
-### 3. Pıtır'ın çamurda gördüğü izler kaç parmaklıydı?
+### 3. Pıtır yerinde ilk kez döndüğünde ne oldu?
 
-- A) Üç  ✔
-- B) İki
-- C) Dört
-- D) Beş
+- A) Yere düştü
+- B) Kahkahalarla güldü
+- C) Başı fırıl fırıl oldu  ✔
+- D) Hiçbir şey olmadı
 
-Doğru cevap: **A** · Tür: **hareket** · Geçtiği an: **49.3–50.2 sn** ("üç parmaklı") · `yere_bakma` jesti penceresinde
+Doğru cevap: **C** · Tür: **hareket** · Geçtiği an: **38.6–39.2 sn** ("başı fırıl fırıl") · `donme` jesti penceresinde
 
-### 4. Bulut, Pıtır'a ne getirmişti?
+### 4. Bulut dans ederken Pıtır onu nasıl izledi?
 
-- A) Kırmızı bir yaprak
-- B) Beyaz bir taş
-- C) Mavi bir kurdele
-- D) Sarı bir tüy  ✔
+- A) Gözlerini kapatıp dinledi
+- B) Merakla başını yana yatırarak  ✔
+- C) Onunla birlikte dans ederek
+- D) Arkasını dönerek
 
-Doğru cevap: **D** · Tür: **hareket** · Geçtiği an: **76.5–77.1 sn** ("sarı bir tüy") · `selam_arkadas` jesti penceresinde
+Doğru cevap: **B** · Tür: **hareket** · Geçtiği an: **64.8–65.6 sn** ("merakla başını yana") · `kafa_egme` jesti penceresinde
 
-### 5. Bulut'un kaç kardeşi vardı?
+### 5. Bulut'un Pıtır'a öğrettiği dans adımı neydi?
 
-- A) İki
-- B) Dört  ✔
-- C) Üç
-- D) Altı
+- A) İki tur dönmek
+- B) Oturup kalkmak
+- C) Selam verip üç adım ileri yürümek  ✔
+- D) Sağa sola zıplamak
 
-Doğru cevap: **B** · Tür: **hareketsiz** · Geçtiği an: **85.0–86.0 sn** ("dört kardeşiyle") · en yakın hareket: `bak_ve_salla (arkadas)`, 6.4 sn uzakta
+Doğru cevap: **C** · Tür: **hareket** · Geçtiği an: **74.0–74.6 sn** ("üç adım ileri") · `egilme` jesti penceresinde
 
-### 6. Zilin sesi Bulut'a hangi şarkıyı hatırlatıyordu?
+### 6. Pıtır topa hangi ayağıyla vurdu?
 
-- A) Rüzgâr şarkısını
-- B) Ninni şarkısını
-- C) Yağmur şarkısını  ✔
-- D) Kar şarkısını
+- A) Sol ayağıyla
+- B) Sağ ayağıyla  ✔
+- C) Gagasıyla
+- D) İki ayağıyla birden
 
-Doğru cevap: **C** · Tür: **hareketsiz** · Geçtiği an: **117.9–119.0 sn** ("yağmur şarkısına") · en yakın hareket: `yerden_alma`, 5.0 sn uzakta
+Doğru cevap: **B** · Tür: **hareket** · Geçtiği an: **89.5–90.0 sn** ("sağ ayağıyla") · `tekme_sag` jesti penceresinde
 
-### 7. Pıtır piknikte ne yedi?
+### 7. Şenlik alanında dans başlamadan hemen önce Pıtır ne yaptı?
 
-- A) Ballı çörek  ✔
-- B) Peynirli poğaça
-- C) Elmalı turta
-- D) Fındıklı bisküvi
+- A) Derin bir nefes aldı  ✔
+- B) Bulut'a sarıldı
+- C) Yere oturdu
+- D) Etrafına bakındı
 
-Doğru cevap: **A** · Tür: **hareket** · Geçtiği an: **136.0–136.8 sn** ("ballı çöreğini") · `yemek` jesti penceresinde
+Doğru cevap: **A** · Tür: **hareket** · Geçtiği an: **107.9–108.5 sn** ("derin bir nefes") · `yukari_bakma` jesti penceresinde
 
-### 8. Bulut pikniğe ne getirmişti?
+### 8. Pıtır ve Bulut dansın en sonunda ne yaptılar?
 
-- A) Çikolatalı kek
-- B) Havuçlu kek
-- C) Limonlu kek
-- D) Üzümlü kek  ✔
+- A) Eğilip selam verdiler
+- B) Yere oturdular
+- C) Fırıl fırıl bir tur döndüler  ✔
+- D) Üç adım geri gittiler
 
-Doğru cevap: **D** · Tür: **hareketsiz** · Geçtiği an: **148.8–149.5 sn** ("üzümlü kek") · en yakın hareket: `yemek`, 2.9 sn uzakta
+Doğru cevap: **C** · Tür: **hareket** · Geçtiği an: **116.5–117.2 sn** ("bir tur döndüler") · `dans` jesti penceresinde
 
-### 9. Güneş batarken gökyüzünde kaç yaban kazı vardı?
+### 9. Dansın ardından Pıtır herkese nasıl teşekkür etti?
 
-- A) Yedi
-- B) Dokuz  ✔
-- C) On iki
-- D) Beş
+- A) Başını iki yana sallayarak
+- B) Eğilerek  ✔
+- C) Yerinde dönerek
+- D) Kıpır kıpır olarak
 
-Doğru cevap: **B** · Tür: **hareket** · Geçtiği an: **157.7–158.6 sn** ("dokuz yaban kazı") · `yukari_bakma` jesti penceresinde
+Doğru cevap: **B** · Tür: **hareket** · Geçtiği an: **123.9–124.6 sn** ("eğilerek herkese") · `egilme` jesti penceresinde
 
-### 10. İki arkadaş bir sonraki pikniği hangi gün yapacaktı?
+### 10. Pıtır ve Bulut örtünün üstüne oturunca ne yaptılar?
 
-- A) Cumartesi
-- B) Çarşamba
-- C) Pazartesi  ✔
-- D) Perşembe
+- A) Mısır tanelerini gagaladılar  ✔
+- B) Uyudular
+- C) Top oynadılar
+- D) Şarkı söylediler
 
-Doğru cevap: **C** · Tür: **hareketsiz** · Geçtiği an: **176.6–177.5 sn** ("pazartesi günü") · en yakın hareket: `heyecan`, 4.0 sn uzakta
+Doğru cevap: **A** · Tür: **hareket** · Geçtiği an: **128.1–128.8 sn** ("mısır tanelerini") · `yemek` jesti penceresinde
 
 ## Zaman çizelgesi
 
@@ -101,19 +101,35 @@ Pıtır jestleri yalnızca *hareketli* videoda; arkadaş jestleri ve sahne olayl
 | olay | robot | başlangıç | bitiş | pencere | tetikleyici |
 |---|---|---|---|---|---|
 | giris | pitir | 0.0 | 7.5 | -1.0–3.0 | (video basi) |
-| yukari_bakma | pitir | 16.3 | 19.3 | 15.3–19.3 | derin bir nefes |
-| etrafa_bakma | pitir | 32.8 | 36.4 | 31.8–35.8 | etrafına bakındı |
-| yere_bakma | pitir | 47.6 | 50.6 | 46.6–50.6 | yere baktı |
-| bas_sallama | pitir | 60.5 | 62.7 | 59.5–63.5 | Merakına yenildi |
-| sahne geçişi → S2 | dünya | 63.8 | 65.2 | — | Yol, eski değirmenin |
-| selam_arkadas | pitir | 73.9 | 77.1 | 72.9–76.9 | arkadaşına dönüp eğildi |
-| bak_ve_salla | friend | 75.6 | 78.6 | — | arkadaşına dönüp eğildi |
-| yukari_bakma | pitir | 94.8 | 97.8 | 93.8–97.8 | yukarı baktı |
-| nesne: fall | dünya | 102.2 | 102.2 | — | çarpıp çimlere |
-| yerden_alma | pitir | 109.4 | 113.0 | 108.4–112.4 | eğilip zili |
-| bas_sallama | pitir | 125.0 | 127.2 | 124.0–128.0 | başını salladı |
-| sahne geçişi → S3 | dünya | 128.3 | 129.7 | — | Akşamüstü göl kıyısına |
-| yemek | pitir | 134.9 | 145.9 | 133.9–137.9 | oturdu |
-| bak_ve_salla | friend | 139.7 | 142.7 | — | oturdu |
-| yukari_bakma | pitir | 155.7 | 158.7 | 154.7–158.7 | yukarı baktı |
-| heyecan | pitir | 169.7 | 172.1 | 168.7–172.7 | heyecanla kıpırdandı |
+| yukari_bakma | pitir | 8.4 | 11.4 | 7.4–11.4 | serin havasını içine |
+| etrafa_bakma | pitir | 13.3 | 16.9 | 12.3–16.3 | önce sola, sonra sağa |
+| heyecan | pitir | 19.1 | 21.5 | 18.1–22.1 | sevinçle kıpır kıpır |
+| bas_hayir | pitir | 21.8 | 24.0 | 20.8–24.8 | başını iki yana |
+| uzgun | pitir | 25.9 | 29.1 | 24.9–28.9 | Başını önüne eğdi |
+| kafa_egme | pitir | 29.7 | 31.9 | 28.7–32.7 | merakla Tosbağa Teyze'yi |
+| donme | pitir | 35.6 | 42.1 | 34.6–38.6 | kocaman bir tur |
+| sasirma | pitir | 42.8 | 44.8 | 41.8–45.8 | Şaşkınlıkla geri |
+| sahne geçişi → S2 | dünya | 46.0 | 47.4 | — | Öğle vakti |
+| etrafa_bakma | pitir | 48.9 | 52.5 | 47.9–51.9 | ve etrafına bakındı |
+| selam_arkadas | pitir | 53.5 | 56.6 | 52.5–56.5 | eğilip selam verdi |
+| bak_ve_salla | friend | 55.1 | 58.1 | — | eğilip selam verdi |
+| dans | friend | 59.8 | 71.8 | — | Bulut önce kendisi |
+| kafa_egme | pitir | 64.5 | 66.7 | 63.5–67.5 | merakla başını yana |
+| yere_bakma | pitir | 67.4 | 70.4 | 66.4–70.4 | ayaklarına dikkatle baktı |
+| bak_ve_salla | friend | 70.7 | 73.7 | — | Şimdi sıra sende |
+| egilme | pitir | 75.3 | 77.8 | 74.3–78.3 | Pıtır öne eğildi |
+| yurume_ileri | pitir | 78.6 | 88.1 | 77.6–81.6 | üç adım ileri yürüdü |
+| nesne: rollin | dünya | 88.0 | 88.0 | — | kırmızı bir top yuvarladı |
+| tekme_sag | pitir | 89.2 | 93.7 | 88.2–92.2 | sağ ayağıyla |
+| bak_ve_salla | friend | 93.0 | 96.0 | — | Gördün mü |
+| bas_sallama | pitir | 97.1 | 99.3 | 96.1–100.1 | gülerek başını salladı |
+| sahne geçişi → S3 | dünya | 101.1 | 102.5 | — | Akşam olunca |
+| yukari_bakma | pitir | 107.1 | 110.1 | 106.1–110.1 | derin bir nefes |
+| dans | friend | 110.5 | 122.5 | — | birlikte dans etmeye |
+| dans | pitir | 110.5 | 122.5 | 109.5–113.5 | birlikte dans etmeye |
+| egilme | pitir | 123.6 | 126.1 | 122.6–126.6 | eğilerek herkese |
+| yemek | pitir | 126.6 | 137.6 | 125.6–129.6 | örtünün üstüne oturdular |
+| bak_ve_salla | friend | 131.4 | 134.4 | — | örtünün üstüne oturdular |
+| yukari_bakma | pitir | 138.6 | 141.6 | 137.6–141.6 | yıldızlara baktı |
+| bas_sallama | pitir | 142.1 | 144.3 | 141.1–145.1 | korkmayacağım |
+| heyecan | pitir | 147.3 | 149.7 | 146.3–150.3 | sevinçle kıpırdandı |

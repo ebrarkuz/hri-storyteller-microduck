@@ -18,7 +18,7 @@ import gestures as G
 HERE = os.path.dirname(os.path.abspath(__file__))
 STORIES = os.path.join(HERE, "stories")
 LEAD_IN_S = 1.0
-TAIL_S = 1.0
+TAIL_S = 2.5      # v3: the last gesture (heyecan) ends after the last word
 WINDOW_BEFORE_S = 1.0     # attention "movement window" = [start - 1, start + 3]
 WINDOW_AFTER_S = 3.0
 
@@ -77,12 +77,13 @@ class Planned:
 
 @dataclass
 class PlannedWorld:
-    kind: str              # "cut" | "obj"
-    arg: str               # set name | object state
+    kind: str              # "cut" | "obj" | "ball"
+    arg: str               # set name | object state | ball state
     start: float
     end: float
     trigger: str
     entrance: bool = False
+    foot: str = "right"
 
 
 def _when(item, words, lead_default):
@@ -122,6 +123,9 @@ def plan_story(story: str, words_path: str | None = None, plan_path: str | None 
         if item["kind"] == "cut":
             world.append(PlannedWorld("cut", item["set"], round(st, 3), round(st + CUT_LEN, 3), trig,
                                       bool(item.get("entrance", False))))
+        elif item["kind"] == "ball":
+            world.append(PlannedWorld("ball", item["state"], round(st, 3), round(st, 3), trig,
+                                      foot=item.get("foot", "right")))
         else:
             world.append(PlannedWorld("obj", item["state"], round(st, 3), round(st, 3), trig))
     world.sort(key=lambda w: w.start)
@@ -137,7 +141,7 @@ def plan_story(story: str, words_path: str | None = None, plan_path: str | None 
                 raise ValueError(f"'{ev.gesture}' ({robot}, {ev.start:.1f}-{ev.end:.1f} s) sahne gecisini "
                                  f"({w.arg}, {w.start:.1f}-{w.end:.1f} s) kesiyor: tetikleyiciyi/ofseti degistir")
         prev = [e for e in events if e.robot == "pitir"]
-        if robot == "pitir" and prev and ev.start - prev[-1].end < gap:
+        if robot == "pitir" and prev and ev.start - prev[-1].end < gap - 1e-6:
             msg = (f"KURAL IHLALI: '{ev.gesture}' ({ev.start:.1f} s) onceki jestin bitisinden "
                    f"({prev[-1].gesture}, {prev[-1].end:.1f} s) sadece {ev.start - prev[-1].end:.1f} s sonra")
             if strict:

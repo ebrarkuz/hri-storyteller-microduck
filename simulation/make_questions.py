@@ -5,7 +5,7 @@
 For every question the anchor phrase (where the answer is spoken) is located in
 the word timings; its video time is compared with Pıtır's gesture movement
 windows [start - 1 s, start + 3 s] and with EVERY moving thing on screen:
-  hareket     anchor overlaps a Pıtır window
+  hareket     anchor overlaps a Pıtır window (or the rest of that gesture, v3)
   hareketsiz  anchor is >= 1 s away from every Pıtır window AND from every
               motion span (Pıtır's whole gesture, friend gestures, scene cuts,
               the object falling) -- so the moment is still in both videos
@@ -41,7 +41,9 @@ def classify(s, e, windows, spans):
 
 def build(story: str, words_path: str | None = None) -> tuple[str, list[dict]]:
     events, world, _, words = plan_story(story, words_path)
-    windows = [(*e.window, e.gesture) for e in events if e.robot == "pitir"]
+    # v3: a window covers the gesture's whole span too (dans 12 s, donme 6.5 s: the
+    # spin a question asks about comes several seconds after the gesture starts)
+    windows = [(e.window[0], max(e.window[1], e.end), e.gesture) for e in events if e.robot == "pitir"]
     spans = ([(e.start, e.end, e.gesture if e.robot == "pitir" else f"{e.gesture} (arkadas)") for e in events]
              + [(w.start, w.end + (0.6 if w.kind == "obj" else 0.0), f"{w.kind}:{w.arg}") for w in world])
     with open(os.path.join(STORIES, f"story_{story}_questions.json"), encoding="utf-8") as f:

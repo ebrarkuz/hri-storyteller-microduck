@@ -28,7 +28,7 @@ def main():
     dur = round(video_duration(audio_duration(os.path.join(STORIES, f"story_{a.story}.mp3"))) * FPS) / FPS
     rev = [REvent(p.start, p.gesture, p.robot, p.trigger) for p in planned
            if a.condition == "moving" or p.robot != "pitir"]
-    wev = [WEvent(x.start, x.kind, x.arg, entrance=x.entrance and a.condition == "moving") for x in world_ev]
+    wev = [WEvent(x.start, x.kind, x.arg, entrance=x.entrance and a.condition == "moving", foot=x.foot) for x in world_ev]
     fp = next((e for e in rev if e.robot == "pitir"), None)
     w = World(story_object=plan.get("story_object", "bell"), render=False)
     run = StoryRun(w, plan.get("first_set", "S1"), rev, wev,
@@ -42,8 +42,9 @@ def main():
             if SETS[w.set_name].get(n) is not None:
                 key = (n, r.tls[n].active_name() or "-")
                 tilt[key] = max(tilt[key], rb.tilt_deg())
-        if not obj_states or obj_states[-1][1] != w.obj_state:
-            obj_states.append((round(t, 2), w.obj_state))
+        st = f"obj={w.obj_state} top={w.ball_state}"
+        if not obj_states or obj_states[-1][1] != st:
+            obj_states.append((round(t, 2), st))
         if marks and t >= marks[0]:
             marks.pop(0)
             for n, rb in w.robots.items():

@@ -52,7 +52,7 @@ def write_csv(path: str, events, world, plan):
     Pıtır rows: only in the moving video. friend/dunya rows: in BOTH videos."""
     rows = [(e.start, e.robot, e.gesture, e.end, e.trigger, e.trigger_time, *e.window,
              set_at(plan, world, e.start)) for e in events]
-    rows += [(w.start, "dunya", f"sahne_gecisi_{w.arg}" if w.kind == "cut" else f"nesne_{w.arg}", w.end,
+    rows += [(w.start, "dunya", f"sahne_gecisi_{w.arg}" if w.kind == "cut" else (f"top_{w.arg}" if w.kind == "ball" else f"nesne_{w.arg}"), w.end,
               w.trigger, w.start, w.start, w.end, w.arg if w.kind == "cut" else set_at(plan, world, w.start))
              for w in world]
     with open(path, "w", newline="", encoding="utf-8") as f:
@@ -75,7 +75,7 @@ def render(story: str, condition: str, audio: str | None = None, words: str | No
     write_csv(os.path.join(out_dir, f"{story}_gestures.csv"), planned, world_ev, plan)
     rev = [REvent(p.start, p.gesture, p.robot, p.trigger) for p in planned
            if condition == "moving" or p.robot != "pitir"]
-    wev = [WEvent(x.start, x.kind, x.arg, entrance=x.entrance and condition == "moving") for x in world_ev]
+    wev = [WEvent(x.start, x.kind, x.arg, entrance=x.entrance and condition == "moving", foot=x.foot) for x in world_ev]
     first_pitir = next((e for e in rev if e.robot == "pitir"), None)
     entrance = bool(first_pitir and first_pitir.gesture == "giris" and first_pitir.start < 0.05)
     print(f"[{story}/{condition}] audio {a_dur:.2f} s -> video {duration:.2f} s ({n_frames} frames), "
