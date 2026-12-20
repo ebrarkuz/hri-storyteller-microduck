@@ -1,5 +1,5 @@
 "use strict";
-// Experimenter area (/): PIN login, participant list, one participant's results,
+// Experimenter area (/): participant list, one participant's results,
 // gesture vs static comparison. Data comes from screen/results.py.
 
 const app = document.getElementById("app");
@@ -49,7 +49,6 @@ const TIP_LABEL = { hareket: "hareket anı", hareketsiz: "hareketsiz an", neden:
 
 async function api(path) {
   const r = await fetch(path);
-  if (r.status === 401) { login(); throw new Error("login"); }
   if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || `HTTP ${r.status}`);
   return r.json();
 }
@@ -74,33 +73,9 @@ function table(headers, rows, numeric = []) {
     h("tbody", {}, rows.map((r) => h("tr", {}, r.map((c, i) => h("td", { class: numeric.includes(i) ? "n" : null }, c))))));
 }
 
-// ---------- login / routing ----------
-function login() {
-  document.getElementById("top").hidden = true;
-  const pin = h("input", { type: "password", inputmode: "numeric", autocomplete: "off", "aria-label": "PIN" });
-  const err = h("p", { class: "error" });
-  const go = async () => {
-    const r = await fetch("/api/admin/login", {
-      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pin: pin.value }),
-    });
-    if (r.ok) return route();
-    err.textContent = "PIN yanlış.";
-    pin.value = "";
-    pin.focus();
-  };
-  pin.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
-  app.replaceChildren(h("div", { class: "card login" },
-    h("h1", {}, "Deneyci bölümü"),
-    h("p", { class: "muted" }, "PIN, sunucuyu başlatan terminalde ve data/admin_pin.txt dosyasında yazar."),
-    pin, err, h("button", { class: "primary", onclick: go }, "Giriş")));
-  pin.focus();
-}
-
+// ---------- routing ----------
 async function route() {
   hideTip();
-  const me = await (await fetch("/api/admin/me")).json();
-  if (!me.authed) return login();
-  document.getElementById("top").hidden = false;
   const hash = location.hash || "#/";
   const page = hash.startsWith("#/karsilastirma") ? "compare" : "list";
   document.querySelectorAll("[data-nav]").forEach((a) => a.classList.toggle("active", a.dataset.nav === page));
@@ -112,17 +87,11 @@ async function route() {
     else await listPage();
     window.scrollTo(0, 0);
   } catch (e) {
-    if (e.message !== "login") {
-      app.replaceChildren(h("div", { class: "card" }, h("h2", {}, "Bir sorun oluştu"), h("p", {}, String(e.message || e)),
-        h("p", { class: "muted" }, "Sunucunun açık olduğunu kontrol edip sayfayı yenileyin.")));
-    }
+    app.replaceChildren(h("div", { class: "card" }, h("h2", {}, "Bir sorun oluştu"), h("p", {}, String(e.message || e)),
+      h("p", { class: "muted" }, "Sunucunun açık olduğunu kontrol edip sayfayı yenileyin.")));
   }
 }
 
-document.getElementById("lock").addEventListener("click", async () => {
-  await fetch("/api/admin/lock", { method: "POST" });
-  login();
-});
 window.addEventListener("hashchange", route);
 
 // Correct answers without the main-idea question (H1 total in v4); older

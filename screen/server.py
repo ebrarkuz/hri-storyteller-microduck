@@ -1,25 +1,21 @@
-"""Study screen: an experimenter area (PIN) and the participant session.
+"""Study screen: an experimenter area and the participant session.
 
     python -m screen.server --open     # http://127.0.0.1:8780 in Chrome
 
-/            experimenter area: start a session, see results (asks for the PIN)
-/session     the participant session; starting it locks the experimenter area again
+/            experimenter area: start a session, see results
+/session     the participant session
 
 The server starts perception.logger (Musab's camera program) itself, with the
 participant code typed on the session page, and stops it when the session ends.
 Answers go to data/responses/<code>_<time>.json and .csv (data/ is not in git).
-The PIN is in data/admin_pin.txt (made on the first start).
+Only reachable from this computer (127.0.0.1), so there is no password.
 """
 import argparse
 import csv
-import hmac
 import json
 import re
-import secrets
 import threading
-import time
 import webbrowser
-from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlparse
@@ -37,8 +33,6 @@ DATA = ROOT / "data"  # main() may point it elsewhere (--data)
 VIDEOS = ["calibration.mp4", "A_moving.mp4", "A_static.mp4", "B_moving.mp4", "B_static.mp4"]
 
 FILE_ID = re.compile(r"[A-Za-z0-9_-]+")
-COOKIE = "deneyci"
-ADMIN = {"pin": "", "token": None}
 CAMERA = None  # set in main()
 TYPES = {
     ".html": "text/html; charset=utf-8",
@@ -78,21 +72,9 @@ def save(file_id, state, rows):
 
 
 class Handler(BaseHTTPRequestHandler):
-    # ---------- experimenter login ----------
-    def authed(self):
-        cookie = SimpleCookie(self.headers.get("Cookie", ""))
-        token = cookie[COOKIE].value if COOKIE in cookie else ""
-        return bool(ADMIN["token"]) and hmac.compare_digest(token, ADMIN["token"])
-
     def read_body(self):
         length = int(self.headers.get("Content-Length", 0))
         return json.loads(self.rfile.read(length) or b"{}")
-
-    def redirect(self, where):
-        self.send_response(303)
-        self.send_header("Location", where)
-        self.send_header("Content-Length", "0")
-        self.end_headers()
 
     # ---------- GET ----------
     def do_GET(self):
@@ -101,12 +83,8 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/":
             return self.send_file(STATIC / "admin.html")
         if path == "/session":
-            return self.send_file(STATIC / "index.html") if self.authed() else self.redirect("/")
-        if path == "/api/admin/me":
-            return self.send_json(200, {"authed": self.authed()})
+            return self.send_file(STATIC / "index.html")
         if path.startswith("/api/admin/") or path == "/api/exists":
-            if not self.authed():
-                return self.send_json(401, {"error": "PIN gerekli"})
             return self.admin_get(path, parse_qs(url.query))
         if path == "/content.json":
             return self.send_file(CONTENT)
@@ -149,24 +127,9 @@ class Handler(BaseHTTPRequestHandler):
             body = self.read_body()
         except ValueError:
             return self.send_json(400, {"error": "gecersiz istek"})
-        if path == "/api/admin/login":
-            if ADMIN["pin"] and hmac.compare_digest(str(body.get("pin", "")), ADMIN["pin"]):
-                ADMIN["token"] = secrets.token_hex(16)
-                cookie = f"{COOKIE}={ADMIN['token']}; Path=/; HttpOnly; SameSite=Strict"
-                return self.send_json(200, {"ok": True}, cookie=cookie)
-            time.sleep(1)  # slows down guessing
-            return self.send_json(403, {"error": "PIN yanlış"})
-        if path == "/api/admin/lock":
-            # Sent when a session starts (and by "Çıkış"): the participant cannot
-            # get into the experimenter area again without the PIN.
-            ADMIN["token"] = None
-            return self.send_json(200, {"ok": True})
         if path == "/api/camera/stop":
-            # Allowed without the PIN: the session page calls it when it ends.
             return self.send_json(200, {"stopped": CAMERA.stop()})
         if path == "/api/admin/camera/start":
-            if not self.authed():
-                return self.send_json(401, {"error": "PIN gerekli"})
             code = str(body.get("participant", ""))
             if not FILE_ID.fullmatch(code):
                 return self.send_json(400, {"error": "Kod yalnızca harf ve rakam olmalı."})
@@ -183,13 +146,11 @@ class Handler(BaseHTTPRequestHandler):
         print(f"kaydedildi ({state.get('last_stage')}): {target}")
         self.send_json(200, {"ok": True})
 
-    def send_json(self, code, body, cookie=None):
+    def send_json(self, code, body):
         payload = json.dumps(body, ensure_ascii=False).encode("utf-8")
         self.send_response(code)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Cache-Control", "no-store")
-        if cookie:
-            self.send_header("Set-Cookie", cookie)
         self.send_header("Content-Length", str(len(payload)))
         self.end_headers()
         self.wfile.write(payload)
@@ -238,14 +199,6 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
 
-def read_pin():
-    path = DATA / "admin_pin.txt"
-    if not path.exists():
-        DATA.mkdir(parents=True, exist_ok=True)
-        path.write_text(f"{secrets.randbelow(10000):04d}\n", encoding="utf-8")
-    return path.read_text(encoding="utf-8").strip(), path
-
-
 def warm_up():
     """Loads pandas and reads the camera logs once, so the results page opens fast."""
     try:
@@ -263,15 +216,13 @@ def main():
     args = parser.parse_args()
     DATA = Path(args.data).resolve()
     CAMERA = Camera(DATA)
-    ADMIN["pin"], pin_path = read_pin()
 
     missing = [name for name in VIDEOS if not (MEDIA / name).is_file()]
     if missing:
         print(f"UYARI: video eksik ({MEDIA}): {', '.join(missing)}")
     server = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
     url = f"http://127.0.0.1:{args.port}"
-    print(f"Deney ekrani: {url}\nDeneyci PIN: {ADMIN['pin']}  ({pin_path})\n"
-          f"Veri: {DATA}\nKapatmak icin Ctrl+C")
+    print(f"Deney ekrani: {url}\nVeri: {DATA}\nKapatmak icin Ctrl+C")
     threading.Thread(target=warm_up, daemon=True).start()
     if args.open:
         webbrowser.open(url)

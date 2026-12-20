@@ -313,8 +313,6 @@ function setup() {
       state.sessions = GROUPS[group.value].map(([story, condition], i) => ({
         session: i + 1, story, condition, video: videoFile(story, condition),
       }));
-      // From here on the experimenter area needs the PIN again.
-      await fetch("/api/admin/lock", { method: "POST" });
       try { await document.documentElement.requestFullscreen(); } catch { /* F11 also works */ }
       resolve();
     });
@@ -327,8 +325,7 @@ function setup() {
       h("label", {}, "Deneyci"), who,
       h("label", {}, "Kamera"), cam, camOut,
       h("div", { class: "actions left" }, camBtn),
-      h("p", { class: "hint" }, "Oturum başlayınca deneyci bölümü kilitlenir (PIN ile açılır). "
-        + "Katılımcı çekilmek isterse: Ctrl+Shift+Q."),
+      h("p", { class: "hint" }, "Katılımcı çekilmek isterse: Ctrl+Shift+Q."),
       err, h("div", { class: "actions" },
         h("button", { onclick: async () => { polling = false; await stopCamera(); location.href = "/"; } }, "Geri"), start)));
   });
@@ -575,7 +572,7 @@ function ending(aborted = false) {
     h("h1", {}, aborted ? "Oturum durduruldu" : C.texts.end_title),
     ...paras(aborted ? ["Katılımınız için teşekkür ederiz."] : [...C.texts.debrief_body, ...C.texts.end_body]),
     h("p", { class: "hint" }, `Kayıt: data/responses/${state.file_id}.json · Kamera kapatıldı.`),
-    h("div", { class: "actions" }, h("button", { onclick: () => { location.href = "/"; } }, "Deneyci bölümüne dön (PIN)"))));
+    h("div", { class: "actions" }, h("button", { onclick: () => { location.href = "/"; } }, "Deneyci bölümüne dön"))));
 }
 
 // Participant withdraws: experimenter presses Ctrl+Shift+Q.
