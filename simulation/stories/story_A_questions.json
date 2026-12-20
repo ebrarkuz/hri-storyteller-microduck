@@ -1,125 +1,75 @@
 {
- "_info": "Soru kaynagi (v2). anchor: cevabin gectigi ifade (metinde birebir). tip: amaclanan tur (hareket / hareketsiz). make_questions.py zamani ve gercek turu kelime zamanlarindan hesaplar. Cevaplar sahnede GORUNMEZ (sayilar, isimler, tatlar, gunler).",
+ "_info": "Soru kaynagi (v3). Butun sorular hareket anlarini sorar; cevap anlaticinin sesinde de gecer (static grup da duyar), moving grupta robotun hareketi ayrica gosterir. anchor: cevabin gectigi ifade (metinde birebir). tip: amaclanan tur. make_questions.py zamani ve gercek turu kelime zamanlarindan hesaplar.",
  "questions": [
   {
-   "q": "Tosbağa Teyze'ye göre dün gece kaç kurbağa şarkı söylemişti?",
-   "options": [
-    "Bir",
-    "İki",
-    "Üç",
-    "Beş"
-   ],
+   "q": "Pıtır ormandan gelen müziği duyunca ne yaptı?",
+   "options": ["Yukarı, gökyüzüne baktı", "Önce sola, sonra sağa baktı", "Yere oturdu", "Sesin geldiği yere koştu"],
    "answer": 1,
-   "anchor": "iki kurbağanın",
-   "tip": "hareketsiz"
-  },
-  {
-   "q": "Pıtır etrafına bakındığında kaç sincap gördü?",
-   "options": [
-    "Dört",
-    "Beş",
-    "Altı",
-    "Sekiz"
-   ],
-   "answer": 2,
-   "anchor": "altı sincap",
+   "anchor": "önce sola, sonra sağa",
    "tip": "hareket"
   },
   {
-   "q": "Pıtır'ın çamurda gördüğü izler kaç parmaklıydı?",
-   "options": [
-    "Üç",
-    "İki",
-    "Dört",
-    "Beş"
-   ],
+   "q": "Tosbağa Teyze dans şenliğini haber verince Pıtır ilk olarak ne yaptı?",
+   "options": ["Sevinçle kıpır kıpır oldu", "Öne eğilip teşekkür etti", "Başını evet der gibi salladı", "Yerinde bir tur döndü"],
    "answer": 0,
-   "anchor": "üç parmaklı",
+   "anchor": "sevinçle kıpır kıpır",
    "tip": "hareket"
   },
   {
-   "q": "Bulut, Pıtır'a ne getirmişti?",
-   "options": [
-    "Kırmızı bir yaprak",
-    "Beyaz bir taş",
-    "Mavi bir kurdele",
-    "Sarı bir tüy"
-   ],
-   "answer": 3,
-   "anchor": "sarı bir tüy",
-   "tip": "hareket"
-  },
-  {
-   "q": "Bulut'un kaç kardeşi vardı?",
-   "options": [
-    "İki",
-    "Dört",
-    "Üç",
-    "Altı"
-   ],
-   "answer": 1,
-   "anchor": "dört kardeşiyle",
-   "tip": "hareketsiz"
-  },
-  {
-   "q": "Zilin sesi Bulut'a hangi şarkıyı hatırlatıyordu?",
-   "options": [
-    "Rüzgâr şarkısını",
-    "Ninni şarkısını",
-    "Yağmur şarkısını",
-    "Kar şarkısını"
-   ],
+   "q": "Pıtır yerinde ilk kez döndüğünde ne oldu?",
+   "options": ["Yere düştü", "Kahkahalarla güldü", "Başı fırıl fırıl oldu", "Hiçbir şey olmadı"],
    "answer": 2,
-   "anchor": "yağmur şarkısına",
-   "tip": "hareketsiz"
+   "anchor": "başı fırıl fırıl",
+   "tip": "hareket"
   },
   {
-   "q": "Pıtır piknikte ne yedi?",
-   "options": [
-    "Ballı çörek",
-    "Peynirli poğaça",
-    "Elmalı turta",
-    "Fındıklı bisküvi"
-   ],
+   "q": "Bulut dans ederken Pıtır onu nasıl izledi?",
+   "options": ["Gözlerini kapatıp dinledi", "Merakla başını yana yatırarak", "Onunla birlikte dans ederek", "Arkasını dönerek"],
+   "answer": 1,
+   "anchor": "merakla başını yana",
+   "tip": "hareket"
+  },
+  {
+   "q": "Bulut'un Pıtır'a öğrettiği dans adımı neydi?",
+   "options": ["İki tur dönmek", "Oturup kalkmak", "Selam verip üç adım ileri yürümek", "Sağa sola zıplamak"],
+   "answer": 2,
+   "anchor": "üç adım ileri",
+   "tip": "hareket"
+  },
+  {
+   "q": "Pıtır topa hangi ayağıyla vurdu?",
+   "options": ["Sol ayağıyla", "Sağ ayağıyla", "Gagasıyla", "İki ayağıyla birden"],
+   "answer": 1,
+   "anchor": "sağ ayağıyla",
+   "tip": "hareket"
+  },
+  {
+   "q": "Şenlik alanında dans başlamadan hemen önce Pıtır ne yaptı?",
+   "options": ["Derin bir nefes aldı", "Bulut'a sarıldı", "Yere oturdu", "Etrafına bakındı"],
    "answer": 0,
-   "anchor": "ballı çöreğini",
+   "anchor": "derin bir nefes",
    "tip": "hareket"
   },
   {
-   "q": "Bulut pikniğe ne getirmişti?",
-   "options": [
-    "Çikolatalı kek",
-    "Havuçlu kek",
-    "Limonlu kek",
-    "Üzümlü kek"
-   ],
-   "answer": 3,
-   "anchor": "üzümlü kek",
-   "tip": "hareketsiz"
-  },
-  {
-   "q": "Güneş batarken gökyüzünde kaç yaban kazı vardı?",
-   "options": [
-    "Yedi",
-    "Dokuz",
-    "On iki",
-    "Beş"
-   ],
-   "answer": 1,
-   "anchor": "dokuz yaban kazı",
-   "tip": "hareket"
-  },
-  {
-   "q": "İki arkadaş bir sonraki pikniği hangi gün yapacaktı?",
-   "options": [
-    "Cumartesi",
-    "Çarşamba",
-    "Pazartesi",
-    "Perşembe"
-   ],
+   "q": "Pıtır ve Bulut dansın en sonunda ne yaptılar?",
+   "options": ["Eğilip selam verdiler", "Yere oturdular", "Fırıl fırıl bir tur döndüler", "Üç adım geri gittiler"],
    "answer": 2,
-   "anchor": "pazartesi günü",
-   "tip": "hareketsiz"
+   "anchor": "bir tur döndüler",
+   "tip": "hareket"
+  },
+  {
+   "q": "Dansın ardından Pıtır herkese nasıl teşekkür etti?",
+   "options": ["Başını iki yana sallayarak", "Eğilerek", "Yerinde dönerek", "Kıpır kıpır olarak"],
+   "answer": 1,
+   "anchor": "eğilerek herkese",
+   "tip": "hareket"
+  },
+  {
+   "q": "Pıtır ve Bulut örtünün üstüne oturunca ne yaptılar?",
+   "options": ["Mısır tanelerini gagaladılar", "Uyudular", "Top oynadılar", "Şarkı söylediler"],
+   "answer": 0,
+   "anchor": "mısır tanelerini",
+   "tip": "hareket"
   }
  ]
 }

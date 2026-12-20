@@ -1,26 +1,34 @@
 {
- "_info": "v2 plani. gestures: robot (pitir|friend), trigger (+occurrence) ya da at (video sn). Pitir jesti tetikleyici kelimeden lead_s once baslar; friend jestleri ve dunya olaylari icin offset (sn, tetikleyiciye gore). Pitir jestleri arasi >= min_gap_s. Hicbir jest sahne gecisini kesemez. world: cut (sahne gecisi, iki kosulda da) ve obj (nesne olayi, iki kosulda da). static kosulda sadece Pitir jestleri cikarilir.",
+ "_info": "v3 plani (hareketli hikaye). Ayrintilar story_A_plan.json'da. Top: S1'de sol ayagin onune yuvarlanir (sol tekme), S2'de sag ayagin onune (sag tekme, Bulut'a dogru).",
  "lead_s": 0.3,
- "min_gap_s": 6.0,
+ "min_gap_s": 0.3,
  "first_set": "S1",
- "story_object": "lantern",
+ "story_object": "none",
  "world": [
+  {
+   "kind": "ball",
+   "state": "rollin",
+   "foot": "left",
+   "trigger": "yuvarlanarak geldi",
+   "offset": -1.0
+  },
   {
    "kind": "cut",
    "set": "S2",
-   "trigger": "Yol, eski değirmenin",
+   "trigger": "Öğle vakti",
    "offset": -1.5
   },
   {
-   "kind": "obj",
-   "state": "fall",
-   "trigger": "çarpıp çimlere",
-   "offset": -0.2
+   "kind": "ball",
+   "state": "rollin",
+   "foot": "right",
+   "trigger": "topu yere bıraktı",
+   "offset": 0.0
   },
   {
    "kind": "cut",
    "set": "S3",
-   "trigger": "Akşamüstü göl kıyısına",
+   "trigger": "Akşam olunca",
    "offset": -1.5
   }
  ],
@@ -32,61 +40,131 @@
   },
   {
    "gesture": "yukari_bakma",
-   "trigger": "derin bir nefes"
-  },
-  {
-   "gesture": "etrafa_bakma",
-   "trigger": "etrafına bakındı"
+   "trigger": "serin havasını içine",
+   "offset": 0.5
   },
   {
    "gesture": "yere_bakma",
-   "trigger": "yere baktı"
+   "trigger": "eğilip topa dikkatle"
   },
   {
-   "gesture": "bas_sallama",
-   "trigger": "Merakına yenildi"
+   "gesture": "heyecan",
+   "trigger": "Sevinçle kıpır kıpır"
+  },
+  {
+   "gesture": "tekme_sol",
+   "trigger": "sol ayağıyla"
+  },
+  {
+   "gesture": "donme",
+   "trigger": "yerinde bir tur"
+  },
+  {
+   "gesture": "uzgun",
+   "trigger": "Başını önüne eğdi"
+  },
+  {
+   "gesture": "etrafa_bakma",
+   "trigger": "ve etrafına bakındı"
+  },
+  {
+   "gesture": "heyecan",
+   "robot": "friend",
+   "trigger": "çok heveslendi",
+   "offset": 0.0
+  },
+  {
+   "gesture": "bas_hayir",
+   "trigger": "başını iki yana"
+  },
+  {
+   "gesture": "uzgun",
+   "robot": "friend",
+   "trigger": "gözleri doldu",
+   "offset": 0.0
+  },
+  {
+   "gesture": "sasirma",
+   "trigger": "görünce çok şaşırdı"
+  },
+  {
+   "gesture": "kafa_egme",
+   "trigger": "Merakla başını yana"
   },
   {
    "gesture": "selam_arkadas",
-   "trigger": "arkadaşına dönüp eğildi"
+   "trigger": "eğilip selam verdi"
   },
   {
    "gesture": "bak_ve_salla",
    "robot": "friend",
-   "trigger": "arkadaşına dönüp eğildi",
+   "trigger": "eğilip selam verdi",
    "offset": 1.4
   },
   {
-   "gesture": "yukari_bakma",
-   "trigger": "yukarı baktı",
-   "occurrence": 1
-  },
-  {
-   "gesture": "yerden_alma",
-   "trigger": "eğilip feneri"
+   "gesture": "tekme_sag",
+   "trigger": "sağ ayağıyla"
   },
   {
    "gesture": "bas_sallama",
-   "trigger": "başını salladı"
+   "trigger": "Pıtır başını salladı"
+  },
+  {
+   "gesture": "dans",
+   "robot": "friend",
+   "trigger": "olduğu yerde dans",
+   "offset": 0.0
+  },
+  {
+   "gesture": "egilme",
+   "trigger": "Pıtır öne eğildi"
+  },
+  {
+   "gesture": "yurume_ileri",
+   "trigger": "üç adım ileri yürüdü"
+  },
+  {
+   "gesture": "yere_bakma",
+   "trigger": "örtüye bakıp",
+   "offset": -0.7
+  },
+  {
+   "gesture": "dans",
+   "trigger": "birlikte dans etmeye"
+  },
+  {
+   "gesture": "dans",
+   "robot": "friend",
+   "trigger": "birlikte dans etmeye",
+   "offset": -0.3
+  },
+  {
+   "gesture": "egilme",
+   "trigger": "eğilerek ördeklere"
   },
   {
    "gesture": "yemek",
-   "trigger": "oturdu"
+   "trigger": "örtünün üstüne oturdu"
   },
   {
    "gesture": "bak_ve_salla",
    "robot": "friend",
-   "trigger": "oturdu",
+   "trigger": "örtünün üstüne oturdu",
    "offset": 4.5
   },
   {
    "gesture": "yukari_bakma",
-   "trigger": "yukarı baktı",
-   "occurrence": 2
+   "trigger": "gökyüzüne baktı",
+   "offset": -0.1
+  },
+  {
+   "gesture": "bas_sallama",
+   "trigger": "başını sallayıp",
+   "offset": 1.6
   },
   {
    "gesture": "heyecan",
-   "trigger": "heyecanla kıpırdandı"
+   "trigger": "sevinçle kıpırdandı"
   }
  ]
 }

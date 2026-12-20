@@ -4,7 +4,7 @@
   "consent_title": "Bilgilendirilmiş onam",
   "consent_body": [
    "Bu çalışma, bir robotla hikâye anlatımı üzerine yapılan bir ders projesidir.",
-   "Oturum yaklaşık 18 dakika sürer. İki kısa hikâye videosu izleyecek, her videodan sonra birkaç soruyu yanıtlayacaksınız.",
+   "Oturum yaklaşık 17 dakika sürer. İki kısa hikâye videosu izleyecek, her videodan sonra birkaç soruyu yanıtlayacaksınız.",
    "Oturum boyunca ekranın üstündeki kamera, başınızın ve gözlerinizin ekrana dönük olup olmadığını ölçer. Görüntünüz kaydedilmez, yalnızca sayısal değerler saklanır.",
    "Yanıtlarınız adınızla değil, size verilen bir kodla (örneğin P01) saklanır ve yalnızca bu proje için kullanılır.",
    "Katılım gönüllüdür. İstediğiniz an, gerekçe göstermeden çalışmadan ayrılabilirsiniz. Bunun için deneyciye söylemeniz yeterlidir.",
@@ -19,7 +19,7 @@
   ],
   "story_titles": ["Birinci hikâye", "İkinci hikâye"],
   "story_body": [
-   "Şimdi bir hikâye izleyeceksiniz. Video yaklaşık 3 dakika sürer.",
+   "Şimdi bir hikâye izleyeceksiniz. Video yaklaşık 2,5 dakika sürer.",
    "Hazır olduğunuzda başlatın."
   ],
   "quiz_title": "Hikâyeyle ilgili sorular",

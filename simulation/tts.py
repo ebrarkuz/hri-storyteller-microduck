@@ -21,7 +21,7 @@ import edge_tts
 HERE = os.path.dirname(os.path.abspath(__file__))
 STORIES = os.path.join(HERE, "stories")
 DEFAULT_VOICE = "tr-TR-EmelNeural"
-DEFAULT_RATE = "-10%"
+DEFAULT_RATE = "+35%"     # v3: 1.5x the v2 narration (-10%)
 
 
 async def synth(text: str, voice: str, rate: str, mp3: str) -> list[dict]:

@@ -64,9 +64,9 @@ class Command:
     twist: tuple = ZERO_TWIST
     head: tuple = ZERO_HEAD
     body: tuple = ZERO_BODY
-    # optional policy-mode request: None | "sit" | "stand" | "ground_pick"
+    # optional policy-mode request: None | "sit" | "stand" | "ground_pick" | "kick_left" | "kick_right"
     mode: str | None = None
-    # world action caused by the gesture (moving condition only): None | "obj_beak"
+    # world action caused by the gesture (moving condition only): None | "obj_beak" | "ball_kick_<foot>"
     world: str | None = None
 
 
@@ -364,6 +364,52 @@ def _yerden_alma(t):
     return Command(mode="ground_pick", world="obj_beak" if t > 1.4 else None)
 
 
+# ------------------------------------------------------------- v3: kick + dance
+KICK_RUN_S = 2.0     # = world.KICK_S: the kick policy's time, then velstand homes the heading
+
+
+def _tekme(foot):
+    """Ball kick (episodic kick policy, all-zero command), then turn back to the home
+    heading. The ball in front of that foot rolls away when the foot reaches it."""
+    def fn(t, robot, st):
+        if t < KICK_RUN_S:
+            return Command(mode="kick_" + foot, world="ball_kick_" + foot)
+        return _home_heading(t, robot, st, st["yaw0"])
+    return fn
+
+
+DANS_SWAY_S, DANS_TWIST_S = 2.5, 2.4    # phases: sway 0-2.5 s, hip twist 2.5-4.9 s, spin (<= 4 s), home
+
+
+def _dans(t, robot, st):
+    """Dance: (1) sway the trunk left-right with head bobbing to the beat, (2) quick
+    left-right hip twists in place, (3) a full spin with a head wiggle, (4) home on the
+    story heading and keep bobbing until the gesture ends."""
+    yaw = robot.yaw()
+    beat = math.sin(2 * math.pi * 2.0 * t)                       # 2 bobs per second
+    if t < DANS_SWAY_S:
+        e = envelope(t, DANS_SWAY_S + 0.3, 0.3, 0.3)
+        sway = math.sin(2 * math.pi * 1.0 * t)
+        return Command(head=(-0.2 * e, -0.15 * e + 0.22 * e * beat, 0.0, -0.28 * e * sway),
+                       body=(0, 0, 0, 0.17 * e * sway, 0, 0))
+    t2 = t - DANS_SWAY_S
+    if t2 < DANS_TWIST_S:
+        k = int(t2 / 0.6)
+        wz = 1.4 if k % 2 == 0 else -1.4                         # L, R, L, R: net ~0
+        return Command(twist=(0.0, 0.0, wz), head=(-0.2, -0.15 + 0.22 * beat, -0.5 * math.copysign(1, wz), 0.0))
+    st["turned"] = st.get("turned", 0.0) + wrap(yaw - st.get("last_yaw", yaw))
+    st["last_yaw"] = yaw
+    if not st.get("spun"):
+        if st["turned"] < 2 * math.pi - 0.5 and t2 - DANS_TWIST_S < 4.0:
+            wig = 0.4 * math.sin(2 * math.pi * 2.5 * t)
+            return Command(twist=(0.0, 0.0, WZ_MAX), head=(-0.3, -0.25, wig, 0.0))
+        st["spun"] = True
+    c = _home_heading(t, robot, st, st["yaw0"])
+    if st.get("homing_done"):                                    # finished early: bob to the beat
+        return Command(head=(-0.2, -0.15 + 0.25 * beat, 0.0, 0.2 * math.sin(2 * math.pi * 1.0 * t)))
+    return c
+
+
 GESTURES: dict[str, Gesture] = {g.name: g for g in [
     Gesture("bas_sallama", 2.2, "Basini evet der gibi sallar", _bas_sallama),
     Gesture("bas_hayir", 2.2, "Basini hayir der gibi saga sola sallar", _bas_hayir),
@@ -388,6 +434,9 @@ GESTURES: dict[str, Gesture] = {g.name: g for g in [
     Gesture("oturma", 8.5, "Oturur ve kalkar (sitstand)", _oturma, closed_loop=True),
     Gesture("yemek", 11.0, "Oturur, gagalayarak yer, kalkar (sitstand)", _yemek, closed_loop=True),
     Gesture("yerden_alma", 3.6, "Egilip gagasiyla yere dokunur (ground pick)", _yerden_alma),
+    Gesture("tekme_sag", 4.5, "Topa sag ayagiyla vurur, yonunu duzeltir", _tekme("right"), closed_loop=True),
+    Gesture("tekme_sol", 4.5, "Topa sol ayagiyla vurur, yonunu duzeltir", _tekme("left"), closed_loop=True),
+    Gesture("dans", 12.0, "Sallanir, kalca kivirir, bir tur doner, ritimle basini sallar", _dans, closed_loop=True),
 ]}
 
 

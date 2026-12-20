@@ -65,6 +65,15 @@ SKY = {   # (zenith, horizon), haze, headlight ambient
 # hanging object on the S2 branch tip (world frame) and where it lands
 OBJ_HANG = (-0.24, 10.16, 0.43)
 OBJ_GROUND = (0.080, 10.0, 0.018)   # where the ground-pick beak touches (measured)
+# ball (v3): visual-only mocap ball. Rest spot = in front of Pıtır's kicking foot,
+# the same offset the kick policies were trained with (infer_policy BALL_OFFSET_*).
+BALL_R = ip.BALL_RADIUS
+BALL_DX, BALL_DY = ip.BALL_OFFSET_X, ip.BALL_OFFSET_ABS_Y
+BALL_ROLLIN_S, BALL_ROLLIN_FROM = 1.2, 0.45     # rolls in from this far (m) to the robot's side
+BALL_KICK_S, BALL_KICK_D = 1.6, 0.30            # kicked: rolls this far (m) in this time, easing out
+BALL_KICK_ANGLE = math.radians(75)              # ...angled inward (inside-foot pass: towards the other foot's
+                                                # side, in S2 towards the friend) so it stays in shot
+KICK_S = 2.0                                     # kick policy runs this long, then back to velstand
 
 
 class RobotFell(RuntimeError):
@@ -100,6 +109,8 @@ class Robot:
         jid = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_JOINT, prefix + "trunk_base_freejoint")
         self.qadr, self.vadr = int(m.jnt_qposadr[jid]), int(m.jnt_dofadr[jid])
         self.mouth = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_SITE, prefix + "mouth_tip")
+        self.ankle = {f: mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, prefix + "ankle_" + f)
+                      for f in ("left", "right")}
         self.default = ip.DEFAULT_POSE.copy()
         self.reset_policy()
 
@@ -108,6 +119,7 @@ class Robot:
         self.mode = "walk"           # walk (velstand) | sit (sitstand) | ground_pick
         self.sit_flag = 0.0
         self.gp_phase = 0.0
+        self.kick_left_s = 0.0
         self.last_action = np.zeros(14, dtype=np.float32)
         self.twist = np.zeros(3, np.float32)
         self.head = np.zeros(4, np.float32)
@@ -142,6 +154,8 @@ class Robot:
             self.mode = "walk"
         elif mode == "ground_pick" and self.mode != "ground_pick":
             self.mode, self.gp_phase = "ground_pick", 0.0
+        elif mode in ("kick_left", "kick_right") and self.mode == "walk":
+            self.mode, self.kick_left_s = mode, KICK_S
 
     def command_vector(self) -> np.ndarray:
         c = np.zeros(13, np.float32)
@@ -151,6 +165,8 @@ class Robot:
         elif self.mode == "sit":
             c[0] = self.sit_flag             # posture flag; head steerable while seated
             c[3:7], c[7:13] = self.head, self.body
+        elif self.mode.startswith("kick"):    # kick policies: trained with an all-zero command
+            pass
         else:                                 # ground pick: phase encoding, rest zero
             c[0] = math.cos(2 * math.pi * self.gp_phase)
             c[1] = math.sin(2 * math.pi * self.gp_phase)
@@ -171,7 +187,12 @@ class Robot:
             self.gp_phase += CONTROL_DT / GP_PERIOD
             if self.gp_phase >= GP_END:
                 self.mode = "walk"           # episode over: back to velstand
-        sess = self.sessions[{"walk": "velstand", "sit": "sitstand", "ground_pick": "ground_pick"}[self.mode]]
+        elif self.mode.startswith("kick"):
+            self.kick_left_s -= CONTROL_DT
+            if self.kick_left_s <= 0:
+                self.mode = "walk"
+        sess = self.sessions[{"walk": "velstand", "sit": "sitstand", "ground_pick": "ground_pick",
+                              "kick_left": "kick_left", "kick_right": "kick_right"}[self.mode]]
         obs = self.observation()[None]
         a = sess.run(None, {sess.get_inputs()[0].name: obs})[0][0].astype(np.float32)
         self.last_action = a.copy()
@@ -198,6 +219,9 @@ class Robot:
 
     def mouth_pos(self):
         return self.w.data.site_xpos[self.mouth].copy()
+
+    def foot_pos(self, foot: str):
+        return self.w.data.xpos[self.ankle[foot]].copy()
 
 
 class World:
@@ -251,7 +275,8 @@ class World:
         so.intra_op_num_threads = 1                       # several renders run in parallel
         sess = {k: ort.InferenceSession(os.path.join(POLICY_DIR, f), so) for k, f in
                 (("velstand", "velstand.onnx"), ("sitstand", "alpha_sitstand.onnx"),
-                 ("ground_pick", "alpha_ground_pick.onnx"))}
+                 ("ground_pick", "alpha_ground_pick.onnx"),
+                 ("kick_left", "ball_kick_left.onnx"), ("kick_right", "ball_kick_right.onnx"))}
         self.robots = {r: Robot(self, r, r + "_", sess, ctrls[r]) for r in robots}
 
         m = self.model
@@ -259,7 +284,11 @@ class World:
                       for b in range(m.nbody) if m.body_mocapid[b] >= 0}
         self.cloud0 = {k: self.data.mocap_pos[v].copy() for k, v in self.mocap.items() if k.startswith("cloud")}
         self.story_object = story_object
-        self.obj_body = "obj_bell" if story_object == "bell" else "obj_lantern"
+        self.obj_body = {"bell": "obj_bell", "lantern": "obj_lantern"}.get(story_object)
+        self.ball_state, self.ball_t0 = "hidden", 0.0
+        self.ball_from = self.ball_rest = (0.0, 0.0)
+        self.ball_dir = (1.0, 0.0)
+        self.ball_quat = np.array([1.0, 0, 0, 0])
         self.obj_state = "hang"
         self.obj_t0 = 0.0
         self.sky_tex = int(np.where(m.tex_type == mujoco.mjtTexture.mjTEXTURE_SKYBOX)[0][0])
@@ -280,6 +309,7 @@ class World:
             r.ctrl.last_ts = self.data.time
         self.t = 0.0
         self.obj_state, self.obj_t0 = "hang", 0.0
+        self.ball_state = "hidden"
         self.goto_set(set_name, pitir_pose=pitir_pose)
 
     def goto_set(self, set_name: str, pitir_pose=None):
@@ -298,6 +328,7 @@ class World:
             if n.startswith("key_"):
                 m.light_active[i] = int(n == s["light"])
         self.set_sky(s["sky"])
+        self.ball_state = "hidden"           # a ball never crosses a cut (plan places it again)
         self.set_name = set_name
         self.camera = s["camera"]
 
@@ -326,10 +357,81 @@ class World:
     def obj_ground_pos(self):
         return OBJ_GROUND
 
+    # ------------------------------------------------------------ ball
+    def ball_event(self, what: str, foot: str = "right"):
+        if what in ("rest", "rollin"):
+            self.ball_foot = foot
+        """'rest' (appears in front of Pıtır's foot) | 'rollin' (rolls in from the side to
+        that spot) | 'kicked' (rolls away along Pıtır's heading) | 'hidden'."""
+        if what in ("rest", "rollin"):
+            # in front of Pıtır's ACTUAL foot: gestures leave a few cm / degrees of drift,
+            # and the kick only reaches a ball where the policy was trained to find it.
+            # (static: Pıtır stands on its spot, so both conditions match to ~1 cm.)
+            r = self.robots["pitir"]
+            p = r.pos()
+            x, y, yaw = float(p[0]), float(p[1]), r.yaw()
+            dy = -BALL_DY if foot == "right" else BALL_DY
+            rest = (x + math.cos(yaw) * BALL_DX - math.sin(yaw) * dy,
+                    y + math.sin(yaw) * BALL_DX + math.cos(yaw) * dy)
+            side = -1.0 if foot == "right" else 1.0          # comes in from the kicking foot's side
+            self.ball_rest = rest
+            self.ball_from = (rest[0] - math.sin(yaw) * side * BALL_ROLLIN_FROM,
+                              rest[1] + math.cos(yaw) * side * BALL_ROLLIN_FROM)
+        if what == "kicked":
+            side = 1.0 if getattr(self, "ball_foot", "right") == "right" else -1.0   # + = robot's left
+            yaw = self.robots["pitir"].yaw() + side * BALL_KICK_ANGLE
+            self.ball_from = self.ball_pos2()
+            self.ball_dir = (math.cos(yaw), math.sin(yaw))
+        self.ball_state, self.ball_t0 = what, self.t
+
+    def ball_pos2(self):
+        return tuple(self.data.mocap_pos[self.mocap["obj_ball"]][:2])
+
+    def _roll(self, p_prev, p_new):
+        """Rotate the ball as if it rolled from p_prev to p_new (no slipping)."""
+        dx, dy = p_new[0] - p_prev[0], p_new[1] - p_prev[1]
+        dist = math.hypot(dx, dy)
+        if dist < 1e-6:
+            return
+        ang = dist / BALL_R
+        ax = np.array([-dy, dx, 0.0]) / dist                 # rolling axis (horizontal, perpendicular)
+        q = np.array([math.cos(ang / 2), *(math.sin(ang / 2) * ax)])
+        mujoco.mju_mulQuat(self.ball_quat, q, self.ball_quat.copy())
+
+    def _update_ball(self):
+        d = self.data
+        mid = self.mocap["obj_ball"]
+        prev = tuple(d.mocap_pos[mid][:2])
+        st, tau = self.ball_state, self.t - self.ball_t0
+        if st == "hidden":
+            d.mocap_pos[mid] = (0, 0, -5)
+            return
+        if st == "rest":
+            p = self.ball_rest
+        elif st == "rollin":
+            u = min(tau / BALL_ROLLIN_S, 1.0)
+            u = 1 - (1 - u) ** 2                                 # eases out (slows down)
+            p = (self.ball_from[0] + (self.ball_rest[0] - self.ball_from[0]) * u,
+                 self.ball_from[1] + (self.ball_rest[1] - self.ball_from[1]) * u)
+            if tau >= BALL_ROLLIN_S:
+                self.ball_state = "rest"
+        else:                                                    # kicked
+            u = min(tau / BALL_KICK_S, 1.0)
+            s = BALL_KICK_D * (1 - (1 - u) ** 2)
+            p = (self.ball_from[0] + self.ball_dir[0] * s, self.ball_from[1] + self.ball_dir[1] * s)
+        if prev[0] > -100 and d.mocap_pos[mid][2] > 0:
+            self._roll(prev, p)
+        d.mocap_pos[mid] = (p[0], p[1], BALL_R)
+        d.mocap_quat[mid] = self.ball_quat
+
     def _update_object(self):
         d = self.data
-        other = "obj_lantern" if self.obj_body == "obj_bell" else "obj_bell"
-        d.mocap_pos[self.mocap[other]] = (0, 0, -5)
+        self._update_ball()
+        for b in ("obj_bell", "obj_lantern"):
+            if b != self.obj_body:
+                d.mocap_pos[self.mocap[b]] = (0, 0, -5)
+        if self.obj_body is None:
+            return
         mid = self.mocap[self.obj_body]
         if self.obj_state == "hang":
             sway = 0.006 * math.sin(1.3 * self.t)

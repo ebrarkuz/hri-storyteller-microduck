@@ -5,6 +5,8 @@ World events  : identical in BOTH conditions (moving / static):
     cut    -> fade to black (FADE_OUT), teleport to the new set while black
               (BLACK), fade in (FADE_IN). Sky, light, camera change with the set.
     obj    -> story object: "fall" (drops from the branch) | "hang" | "hidden".
+    ball   -> v3 ball: "rollin" | "rest" (in front of Pıtır's `foot`) | "hidden".
+              Only Pıtır's kick (moving) makes it roll away.
 The static condition simply has no Pıtır gestures (the friend's reactions and
 all world events stay identical), so frame count, audio, camera, sets and
 timing are the same in both.
@@ -12,6 +14,7 @@ timing are the same in both.
 
 from __future__ import annotations
 
+import copy
 from dataclasses import dataclass
 
 import numpy as np
@@ -20,6 +23,8 @@ import gestures as G
 from world import CONTROL_DT, FPS, SETS, RobotFell, World
 
 PREROLL_S = 2.0
+KICK_TOUCH_M = 0.065       # ankle body -> ball centre (xy) distance that counts as the kick
+KICK_PEAK_S, KICK_REACH_M = 0.15, 0.14   # ...or at the swing's peak (measured) if the ball is in reach
 FADE_OUT, BLACK, FADE_IN = 0.5, 0.4, 0.5
 CUT_LEN = FADE_OUT + BLACK + FADE_IN
 
@@ -39,9 +44,10 @@ class REvent:
 @dataclass
 class WEvent:
     start: float
-    kind: str              # "cut" | "obj"
-    arg: str               # set name | obj state
+    kind: str              # "cut" | "obj" | "ball"
+    arg: str               # set name | obj state | ball state
     entrance: bool = False  # cut: Pıtır appears at its entrance pose (moving + giris follows)
+    foot: str = "right"    # ball: which foot it lies in front of
 
     @property
     def end(self) -> float:
@@ -74,7 +80,7 @@ class RobotTimeline:
         if self.active is None:
             for i, ev in enumerate(self.events):
                 if i not in self.done and ev.start <= t < ev.end:
-                    g = G.get(ev.gesture)
+                    g = copy.copy(G.get(ev.gesture))   # own state per robot (both may dance at once)
                     others = {n: o for n, o in self.w.robots.items() if n != self.name}
                     g.start(r, home=SETS[self.w.set_name][self.name], others=others)
                     self.active = (ev, g)
@@ -91,9 +97,21 @@ class RobotTimeline:
         elif cmd.mode == "ground_pick" and not g.state.get("picked"):
             r.request("ground_pick")
             g.state["picked"] = True
+        elif cmd.mode in ("kick_left", "kick_right") and not g.state.get("kicked"):
+            r.request(cmd.mode)
+            g.state["kicked"] = True
         if cmd.mode is None and r.mode == "sit" and r.sit_flag == 0.0:
             r.request("walk")                    # stood up: sitstand -> velstand
         r.set_command(cmd.twist, cmd.head, cmd.body)
+        if (cmd.world or "").startswith("ball_kick_") and self.name == "pitir" and self.w.ball_state == "rest":
+            foot = cmd.world.rsplit("_", 1)[1]
+            fp, bp = r.foot_pos(foot), self.w.ball_pos2()
+            d = np.hypot(fp[0] - bp[0], fp[1] - bp[1])
+            # the kick policy's swing is short (ankle body ~2-3 cm forward at ~0.12-0.15 s;
+            # the toe, not the ankle origin, meets the ball): touch, or the swing's peak time
+            # with the ball within reach
+            if d < KICK_TOUCH_M or (t - ev.start >= KICK_PEAK_S and d < KICK_REACH_M):
+                self.w.ball_event("kicked")
         if cmd.world == "obj_beak" and self.name == "pitir" and self.w.obj_state == "ground":
             if np.linalg.norm(r.mouth_pos()[:2] - np.asarray(self.w.obj_ground_pos()[:2])) < 0.07:
                 self.w.object_event("beak")
@@ -141,6 +159,9 @@ class StoryRun:
                 self._wdone.add(i)
             elif e.kind == "obj" and t >= e.start:
                 self.w.object_event(e.arg)
+                self._wdone.add(i)
+            elif e.kind == "ball" and t >= e.start:
+                self.w.ball_event(e.arg, e.foot)
                 self._wdone.add(i)
 
     def run(self, duration: float, on_frame=None, on_step=None, render=True) -> int:
