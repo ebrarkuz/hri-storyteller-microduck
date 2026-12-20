@@ -78,8 +78,9 @@ tr.link:hover td { background: #f4f7fc; }
 .legend .band::before { width: 14px; height: 10px; border-radius: 2px; background: rgba(25, 25, 25, 0.08); }
 
 /* Status: icon + label, never colour alone */
-.ok { color: var(--good-text); }
-.bad { color: var(--critical); }
+.ok { color: var(--good-text); white-space: nowrap; }
+.bad { color: var(--critical); white-space: nowrap; }
+.nowrap { white-space: nowrap; }
 .pill { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px;
   background: #f0f0f0; color: var(--ink-2); white-space: nowrap; }
 .pill.done { background: #e6f4e8; color: var(--good-text); }

@@ -45,6 +45,7 @@ const when = (iso) => (iso ? new Date(iso).toLocaleString("tr-TR", {
 const key = (condition, text) => h("span", { class: `key ${condition}` }, text ?? COND[condition]);
 const statusPill = (st) => h("span", { class: "pill " + (st === "bitti" ? "done" : st === "durduruldu" ? "stop" : "") }, st);
 const PREF = { gesture: "hareketli", static: "hareketsiz", same: "eşit" };
+const TIP_LABEL = { hareket: "hareket anı", hareketsiz: "hareketsiz an", neden: "neden", sira: "sıra", anafikir: "ana fikir" };
 
 async function api(path) {
   const r = await fetch(path);
@@ -124,14 +125,21 @@ document.getElementById("lock").addEventListener("click", async () => {
 });
 window.addEventListener("hashchange", route);
 
+// Correct answers without the main-idea question (H1 total in v4); older
+// sessions without question types show their plain total.
+function score(x) {
+  if (x.quiz_main !== null && x.quiz_main !== undefined && x.by_tip && x.by_tip.anafikir) {
+    return `${x.quiz_main}/${x.quiz_main_total} doğru`;
+  }
+  return x.quiz_correct === null || x.quiz_correct === undefined ? "quiz yok" : `${x.quiz_correct}/${x.quiz_total} doğru`;
+}
+
 // ---------- participant list ----------
 function videoCell(session) {
   if (!session) return "–";
   const a = session.attention;
   return [
-    h("span", {}, `Hikâye ${session.story} · `,
-      session.quiz_correct === null || session.quiz_correct === undefined ? "quiz yok"
-        : `${session.quiz_correct}/${session.quiz_total} doğru`),
+    h("span", {}, `Hikâye ${session.story} · `, score(session)),
     h("span", { class: "sub" }, `canlılık ${num(session.animacy)} · sevimlilik ${num(session.likeability)} · ekran ${a ? pct(a.screen_ratio) : "–"}`),
   ];
 }
@@ -203,7 +211,8 @@ async function detailPage(fileId) {
     h("div", { class: "card" }, h("h2", {}, "Katılımcı"),
       table(["Soru", "Cevap"], [...d.demographics.map((x) => [x.q, x.a || "–"]),
         ["Hangi anlatımı daha çok beğendi", d.preference_answer ? `${d.preference_answer} (${PREF[d.preference] || "–"})` : "–"],
-        ["Yorum", d.comment || "–"]])),
+        ["Neden / yorum", d.comment || "–"],
+        ...d.closing.map((x) => [x.q, x.a || "–"])])),
     h("div", { class: "card" }, h("h2", {}, "Kamera"),
       table(["", ""], [
         ["Kamera kaydı", d.camera.log || (d.camera.skipped ? "kamerasız devam edildi" : "bulunamadı")],
@@ -218,13 +227,21 @@ async function detailPage(fileId) {
 
 function sessionCard(x) {
   const a = x.attention;
+  const tips = x.by_tip || {};
+  const main = tips.anafikir;
   const tiles = [
-    tile("Doğru cevap", x.quiz_correct ?? "–", x.quiz_total ? `/ ${x.quiz_total}` : ""),
+    main ? tile("Doğru cevap, ana fikir hariç", x.quiz_main, `/ ${x.quiz_main_total}`)
+      : tile("Doğru cevap", x.quiz_correct ?? "–", x.quiz_total ? `/ ${x.quiz_total}` : ""),
+    ...Object.entries(TIP_LABEL).filter(([t]) => tips[t]).map(([t, label]) =>
+      (t === "anafikir" ? tile("Ana fikir", tips[t][0] === tips[t][1] ? "✓ doğru" : "✗ yanlış")
+        : tile(`Doğru: ${label}`, tips[t][0], `/ ${tips[t][1]}`))),
     tile("Canlılık", num(x.animacy), "/ 5"),
     tile("Sevimlilik", num(x.likeability), "/ 5"),
     tile("Ne kadar hareket etti", x.movement ?? "–", "/ 5"),
   ];
   if (x.condition === "gesture") tiles.push(tile("Hareket–anlatım uyumu", x.fit ?? "–", "/ 5"));
+  if (x.effort !== null && x.effort !== undefined) tiles.push(tile("Zihinsel çaba", x.effort, "/ 9"));
+  if (x.interest !== null && x.interest !== undefined) tiles.push(tile("İlgi", x.interest, "/ 7"));
   if (a) {
     tiles.push(tile("Ekrana bakma, tüm video", pct(a.screen_ratio)),
       tile("Ekrana bakma, jest anlarında", pct(a.window_ratio)),
@@ -263,11 +280,11 @@ function sessionCard(x) {
 
   if (x.quiz.length) {
     card.append(h("h3", {}, "Hikâye soruları (gösterilme sırasıyla)"),
-      table(["#", "Soru", "Verdiği cevap", "Doğru cevap", "Sonuç", "Süre", "Videoda"],
-        x.quiz.map((q) => [q.order, q.q, q.given ?? "–", q.correct === 1 ? "—" : (q.correct_text ?? "–"),
+      table(["#", "Tip", "Soru", "Verdiği cevap", "Doğru cevap", "Sonuç", "Süre", "Videoda"],
+        x.quiz.map((q) => [q.order, h("span", { class: "nowrap" }, q.tip_label || "–"), q.q, q.given ?? "–", q.correct === 1 ? "—" : (q.correct_text ?? "–"),
           h("span", { class: q.correct === 1 ? "ok" : "bad" }, q.correct === 1 ? "✓ doğru" : "✗ yanlış"),
           q.rt_ms ? `${num(q.rt_ms / 1000)} sn` : "–",
-          q.time !== null && q.time !== undefined ? `${Math.round(q.time)}. sn` : "–"]), [0, 5, 6]));
+          q.time !== null && q.time !== undefined ? `${Math.round(q.time)}. sn` : "–"]), [0, 6, 7]));
   }
   if (x.godspeed.length) {
     card.append(h("div", { class: "two" },
@@ -347,7 +364,8 @@ function lineChart({ lines, xMax, bands = [], onsets = [], marks = [], height = 
 }
 
 // One small chart per measure: a grey line per participant from static to gesture.
-const RANGES = { quiz_correct: [0, 13], animacy: [1, 5], likeability: [1, 5], movement: [1, 5],
+const RANGES = { quiz_correct: [0, 13], quiz_main: [0, 12], quiz_hareket: [0, 3], quiz_hareketsiz: [0, 5],
+  effort: [1, 9], interest: [1, 7], animacy: [1, 5], likeability: [1, 5], movement: [1, 5],
   screen_ratio: [0, 100], window_ratio: [0, 100] };
 
 function pairedChart(test, people) {
@@ -468,10 +486,10 @@ async function comparePage(everyone) {
     h("div", { class: "card" }, h("h2", {}, "Hangi anlatımı daha çok beğendi"),
       table(["Tercih", "Kişi"], [[key("gesture"), pref.gesture], [key("static"), pref.static], ["eşit", pref.same]], [1])),
     h("div", { class: "card" }, h("h2", {}, "Soru soru doğru oranı"),
-      table(["Soru", "Hareketli", "Hareketsiz"], d.items.map((it) => [
-        h("span", {}, h("strong", {}, it.id), " ", it.q),
+      table(["Soru", "Tip", "Hareketli", "Hareketsiz"], d.items.map((it) => [
+        h("span", {}, h("strong", {}, it.id), " ", it.q), h("span", { class: "nowrap" }, it.tip || "–"),
         it.gesture[1] ? `%${Math.round((100 * it.gesture[0]) / it.gesture[1])} (${it.gesture[0]}/${it.gesture[1]})` : "–",
-        it.static[1] ? `%${Math.round((100 * it.static[0]) / it.static[1])} (${it.static[0]}/${it.static[1]})` : "–"]), [1, 2]),
+        it.static[1] ? `%${Math.round((100 * it.static[0]) / it.static[1])} (${it.static[0]}/${it.static[1]})` : "–"]), [2, 3]),
       h("p", { class: "muted" }, "Soru metni değiştiyse eski ve yeni sürüm ayrı satırda görünür."))));
   app.replaceChildren(...parts);
 }
