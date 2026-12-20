@@ -225,7 +225,7 @@ def main():
     print(f"Deney ekrani: {url}\nVeri: {DATA}\nKapatmak icin Ctrl+C")
     threading.Thread(target=warm_up, daemon=True).start()
     if args.open:
-        webbrowser.open(url)
+        webbrowser.open(f"{url}/session")
     try:
         server.serve_forever()
     except KeyboardInterrupt:

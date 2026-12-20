@@ -313,6 +313,7 @@ function setup() {
       state.sessions = GROUPS[group.value].map(([story, condition], i) => ({
         session: i + 1, story, condition, video: videoFile(story, condition),
       }));
+      document.getElementById("top")?.remove();  // the participant sees no menu
       try { await document.documentElement.requestFullscreen(); } catch { /* F11 also works */ }
       resolve();
     });
@@ -326,8 +327,7 @@ function setup() {
       h("label", {}, "Kamera"), cam, camOut,
       h("div", { class: "actions left" }, camBtn),
       h("p", { class: "hint" }, "Katılımcı çekilmek isterse: Ctrl+Shift+Q."),
-      err, h("div", { class: "actions" },
-        h("button", { onclick: async () => { polling = false; await stopCamera(); location.href = "/"; } }, "Geri"), start)));
+      err, h("div", { class: "actions" }, start)));
   });
 }
 
@@ -572,7 +572,9 @@ function ending(aborted = false) {
     h("h1", {}, aborted ? "Oturum durduruldu" : C.texts.end_title),
     ...paras(aborted ? ["Katılımınız için teşekkür ederiz."] : [...C.texts.debrief_body, ...C.texts.end_body]),
     h("p", { class: "hint" }, `Kayıt: data/responses/${state.file_id}.json · Kamera kapatıldı.`),
-    h("div", { class: "actions" }, h("button", { onclick: () => { location.href = "/"; } }, "Deneyci bölümüne dön"))));
+    h("div", { class: "actions" },
+      h("button", { onclick: () => { location.href = "/#/katilimcilar"; } }, "Sonuçlara git"),
+      h("button", { class: "primary", onclick: () => { location.href = "/session"; } }, "Yeni deney başlat"))));
 }
 
 // Participant withdraws: experimenter presses Ctrl+Shift+Q.
@@ -586,6 +588,11 @@ document.addEventListener("keydown", async (e) => {
   await save("aborted");
   await stopCamera();
   ending(true);
+});
+
+// Leaving the setup page (menu links) must not leave the camera running.
+window.addEventListener("pagehide", () => {
+  if (!state.started_at) navigator.sendBeacon("/api/camera/stop");
 });
 
 window.addEventListener("beforeunload", (e) => {

@@ -76,7 +76,9 @@ function table(headers, rows, numeric = []) {
 // ---------- routing ----------
 async function route() {
   hideTip();
-  const hash = location.hash || "#/";
+  const hash = location.hash;
+  // The site opens on the new-session page; results live under #/katilimcilar.
+  if (!hash || hash === "#/") { location.replace("/session"); return; }
   const page = hash.startsWith("#/karsilastirma") ? "compare" : "list";
   document.querySelectorAll("[data-nav]").forEach((a) => a.classList.toggle("active", a.dataset.nav === page));
   app.replaceChildren(h("p", { class: "muted" }, "Yükleniyor… (ilk açılışta kamera kayıtları okunur, birkaç saniye sürebilir)"));
@@ -168,7 +170,7 @@ async function detailPage(fileId) {
   const d = await api(`/api/admin/participant/${encodeURIComponent(fileId)}`);
   const order = d.sessions.map((x) => `${x.story} ${COND[x.condition]}`).join(" → ");
   const parts = [
-    h("p", {}, h("a", { href: "#/" }, "← Katılımcılar")),
+    h("p", {}, h("a", { href: "#/katilimcilar" }, "← Katılımcılar")),
     h("div", { class: "headline" }, h("div", {},
       h("h1", {}, d.participant, " ", statusPill(d.status)),
       h("p", { class: "muted num" }, `${when(d.started_at)} · ${d.group}: ${order} · deneyci ${d.experimenter}`))),
