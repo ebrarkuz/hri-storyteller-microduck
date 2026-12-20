@@ -18,12 +18,12 @@ const videoFile = (story, condition) => `${story}_${condition === "gesture" ? "m
 const app = document.getElementById("app");
 let C; // content.json
 const state = {
-  version: 1,
+  version: 2,
   participant: "", group: "", experimenter: "", file_id: "",
   started_at: null, finished_at: null, aborted: false, last_stage: "",
   user_agent: navigator.userAgent,
   camera: { reachable_at_start: null, calibrated: false, calibration_attempts: 0, skipped: false },
-  demographics: {}, sessions: [], preference: null, comment: "",
+  demographics: {}, sessions: [], preference: null, comment: "", closing: {},
   events: [],
 };
 const rows = [];
@@ -170,9 +170,9 @@ function radios(name, options) {
   return { el, get: () => { const c = el.querySelector("input:checked"); return c ? Number(c.value) : null; } };
 }
 
-function scale(name, left, right) {
+function scale(name, left, right, n = 5) {
   const points = h("div", { class: "points" },
-    [1, 2, 3, 4, 5].map((v) => h("label", { class: "point" },
+    Array.from({ length: n }, (_, i) => i + 1).map((v) => h("label", { class: "point" },
       h("input", { type: "radio", name, value: String(v) }), String(v))));
   const el = h("div", { class: "scale" }, h("div", { class: "left" }, left), points, h("div", { class: "right" }, right));
   return { el, get: () => { const c = el.querySelector("input:checked"); return c ? Number(c.value) : null; } };
@@ -358,12 +358,20 @@ async function story(s, index) {
 async function quiz(s) {
   const data = await (await fetch(`/api/questions/${s.story}`)).json();
   const questions = data.questions.map((q, k) => ({ ...q, id: `${s.story}_q${k + 1}` }));
-  const order = shuffle(questions, seeded(`${state.participant}|${s.story}`));
+  // ANKET.md: questions in random order, but the order questions (sira) always come
+  // after the others (they would remind the other answers), and the main idea
+  // question (anafikir) comes last. Options are shuffled too; the events inside an
+  // order option keep their order (each option is one string).
+  const random = seeded(`${state.participant}|${s.story}`);
+  const late = { sira: 1, anafikir: 2 };
+  const order = [0, 1, 2].flatMap((g) => shuffle(questions.filter((q) => (late[q.tip] || 0) === g), random));
   s.quiz_order = order.map((q) => q.id);
   s.quiz = [];
-  await page({ title: C.texts.quiz_title, body: paras(C.texts.quiz_body), next: "Başla" });
+  const n = order.length;
+  await page({ title: C.texts.quiz_title, body: paras(C.texts.quiz_body.map((t) => t.replace("{n}", n))), next: "Başla" });
   for (const [k, q] of order.entries()) {
-    const r = radios(`quiz_${q.id}`, q.options);
+    const perm = shuffle(q.options.map((_, i) => i), random);   // shown position -> original index
+    const r = radios(`quiz_${q.id}`, perm.map((i) => q.options[i]));
     const t0 = performance.now();
     await page({
       progress: `Soru ${k + 1} / ${order.length}`,
@@ -371,16 +379,38 @@ async function quiz(s) {
       next: k + 1 < order.length ? "İleri" : "Bitir",
       check: () => (r.get() === null ? "Lütfen bir seçenek işaretleyin." : null),
     });
-    const answer = r.get();
+    const shown = r.get();
+    const answer = perm[shown];              // index in the JSON's options
     const rt = Math.round(performance.now() - t0);
     const correct = answer === q.answer ? 1 : 0;
-    s.quiz.push({ id: q.id, order: k + 1, answer, correct_answer: q.answer, correct, tip: q.tip, rt_ms: rt });
+    s.quiz.push({ id: q.id, order: k + 1, answer, shown_position: shown, option_order: perm,
+      correct_answer: q.answer, correct, tip: q.tip, kategori: q.kategori || "", jest: q.jest || "", rt_ms: rt });
     addRow(s, "quiz", q.id, q.q, q.options[answer], {
-      response_index: answer, correct, category: q.tip, order: k + 1, rt_ms: rt,
+      response_index: answer, shown_position: shown, correct, category: q.tip,
+      kategori: q.kategori || "", jest: q.jest || "", order: k + 1, rt_ms: rt,
     });
   }
   s.quiz_correct = s.quiz.reduce((sum, x) => sum + x.correct, 0);
+  // H1 total: every question except the main idea one (12 in v4; main idea reported apart)
+  s.quiz_correct_main = s.quiz.filter((x) => x.tip !== "anafikir").reduce((sum, x) => sum + x.correct, 0);
   await save(`quiz_${s.session}`);
+}
+
+// Mental effort (1-9) and interest (1-7), after each quiz (ANKET.md Bölüm 2).
+async function effort(s) {
+  const items = C.effort.items.map((it) => ({ it, r: scale(`ef_${s.session}_${it.id}`, it.left, it.right, it.points) }));
+  await page({
+    title: C.texts.effort_title,
+    body: items.map(({ it, r }) => h("div", { class: "field" }, h("h2", {}, it.q), r.el,
+      it.mid ? h("p", { class: "hint" }, it.mid) : null)),
+    check: () => (items.some(({ r }) => r.get() === null) ? "Lütfen her soruyu yanıtlayın." : null),
+  });
+  s.effort = {};
+  for (const { it, r } of items) {
+    s.effort[it.id] = r.get();
+    addRow(s, "effort", it.id, it.q, r.get(), { category: `1-${it.points}` });
+  }
+  await save(`effort_${s.session}`);
 }
 
 async function survey(s) {
@@ -442,15 +472,31 @@ function rest() {
 }
 
 async function preference() {
-  const r = radios("preference", C.texts.preference_options);
+  const T = C.texts;
+  const r = radios("preference", T.preference_options);
   const comment = h("textarea", {});
+  const heard = radios("heard", T.heard_options);
+  const av = radios("av", T.av_options);
+  const avDetail = h("textarea", {});
+  const purpose = h("textarea", {});
+  const field = (label, ...el) => h("div", { class: "field" }, h("div", { class: "label" }, label), ...el);
   await page({
-    title: C.texts.preference_title,
-    body: [h("div", { class: "field" }, h("div", { class: "label" }, C.texts.preference_q), r.el),
-      h("div", { class: "field" }, h("div", { class: "label" }, C.texts.comment_q), comment)],
+    title: T.preference_title,
+    body: [field(T.preference_q, r.el), field(T.comment_q, comment), field(T.heard_q, heard.el),
+      field(T.av_q, av.el), field(T.av_detail_q, avDetail), field(T.purpose_q, purpose)],
     next: "Bitir",
-    check: () => (r.get() === null ? "Lütfen bir seçenek işaretleyin." : null),
+    check: () => ([r, heard, av].some((x) => x.get() === null) ? "Lütfen işaretli soruların hepsini yanıtlayın."
+      : av.get() === 0 && !avDetail.value.trim() ? "Yaşadığınız sorunu kısaca açıklayın." : null),
   });
+  state.closing = {
+    heard_before: T.heard_options[heard.get()],
+    av_problem: T.av_options[av.get()], av_detail: avDetail.value.trim(),
+    purpose_guess: purpose.value.trim(),
+  };
+  addRow(null, "closing", "heard_before", T.heard_q, state.closing.heard_before, { response_index: heard.get() });
+  addRow(null, "closing", "av_problem", T.av_q, state.closing.av_problem, { response_index: av.get() });
+  addRow(null, "closing", "av_detail", T.av_detail_q, state.closing.av_detail);
+  addRow(null, "closing", "purpose_guess", T.purpose_q, state.closing.purpose_guess);
   const i = r.get();
   const condition = i < 2 ? state.sessions[i].condition : "same";
   state.preference = { answer: C.texts.preference_options[i], condition };
@@ -505,6 +551,7 @@ async function main() {
     if (state.aborted) return;
     await story(s, i);
     await quiz(s);
+    await effort(s);
     await survey(s);
     if (i === 0) await rest();
   }

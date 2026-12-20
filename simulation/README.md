@@ -1,4 +1,4 @@
-# Storytelling Microduck — deney videoları (v3)
+# Storytelling Microduck — deney videoları (v4)
 
 Microduck'ın MuJoCo simülasyonunda, hazır ONNX politikalarıyla (eğitim yok, CPU)
 HRI deneyi videoları üretir. Anlatıcı hikâyeyi anlatır, robot konuşmaz.
@@ -14,13 +14,24 @@ yaklaşık üçte ikisinde hareket halindedir (v2'de ~%25). Yeni jestler: **dans
 Kırmızı bir **top** sahneye yuvarlanır ve Pıtır ona vurur. Bulut (arkadaş) da dans eder. Her
 hikâyenin bir ana fikri vardır. Sorular hareket anlarını sorar.
 
-- **moving:** Pıtır hikâyeyi canlandırır. Sahneye yürüyerek girer, etrafına bakar, üzülür,
-  döner, arkadaşına selam verir, topa vurur, dans eder, eğilerek teşekkür eder, piknikte oturup yer.
-- **static:** Pıtır bütün video boyunca yerinde, ayakta dengede durur.
+**v4: iki farklı dünya, ölçücü sorular.** Hikâye A göl kıyısında kalır (S1 yuva, S2 büyük
+ağaç, S3 piknik). Hikâye B artık **ormanda** geçer: **S4** orman açıklığı (sabah, top
+çalıların arasından gelir), **S5** Bulut'un küçük evi (öğle; çiçekli bahçe, çit, posta kutusu),
+**S6** kamp ateşi (alacakaranlık; titreyen alevler, kütükler, sepette ballı çörekler). İki hikâyede
+Pıtır'ın 22 jesti ve Bulut'un 7 jesti türüne göre birebir aynıdır, ama her biri farklı bir olayın
+içinde geçer. Pas verilen top artık doğrudan Bulut'a doğru yuvarlanır. Her hikâyede 13 soru
+vardır: 3 hareket anı, 5 hareketsiz an, 2 neden-sonuç, 2 olay sırası, 1 ana fikir
+(ayrıntı: repo kökündeki `ANKET.md`).
 
-İki koşulda **her şey aynıdır**: ses, süre (kare kare), setler ve geçişler, kamera,
-ışık, gökyüzü, bulutlar, topun yuvarlanıp gelmesi ve arkadaşın tepkileri/dansı. Tek fark Pıtır'ın
-jestleridir (ve topu yalnızca Pıtır'ın tekmesi yuvarlar, static'te top ayağının önünde kalır).
+- **moving:** Pıtır hikâyeyi canlandırır (yürür, bakınır, üzülür, döner, selam verir, topa
+  vurur, dans eder, oturup yer). Bulut da tepki verir ve dans eder; top yuvarlanıp gelir.
+- **static (v4):** **Hiçbir robot hareket etmez**: ne Pıtır ne Bulut. İkisi de bütün video
+  boyunca yerinde, ayakta dengede durur (en büyük eğim 0,6°). Top yuvarlanmaz: geçtiği her
+  sette, set ekrana geldiği andan itibaren ilk konumunda (Pıtır'ın ayağının önünde) durur.
+
+İki koşulda aynı olanlar: ses, süre (kare kare), setler ve geçişler, kamera, ışık, gökyüzü,
+bulutlar, alevler. Fark: robotların bütün jestleri ve topun hareketi yalnızca moving'de
+(`plan.condition_events`).
 
 Tüm komutlar repo kökünden (`microduck_rl/`) çalıştırılır. Repodaki orijinal dosyalara
 dokunulmaz, her şey bu klasördedir. `pyproject.toml` da değişmedi: TTS ve Whisper paketleri
@@ -50,7 +61,7 @@ dosyaları değiştirilmez (Windows yaması hariç). TTS ve Whisper paketleri
 ```
 story/   (bu repoda: simulation/)
   setup/                 kurulum: hazır ONNX politikaları + Windows yaması
-  scene_world.xml        sahne (robotsuz): göl, üç set, ışıklar, kameralar, mocap süsler (bulut, değirmen, zil, fener, top)
+  scene_world.xml        sahne (robotsuz): göl (S1-S3) + orman (S4-S6) setleri, ışıklar, kameralar, mocap süsler (bulut, değirmen, zil, fener, top)
   world.py               iki robotlu dünya: robotları MjSpec ile ekler, BAM aktüatör, her robota kendi politika durumu
   gestures.py            jest kütüphanesi (v1 ve v2 ortak)
   engine_world.py        v2 zaman çizgisi: robot olayları + dünya olayları (sahne geçişi, zil), 30 fps kareler
@@ -58,7 +69,7 @@ story/   (bu repoda: simulation/)
   plan.py                kelime zamanları + plan JSON -> olay zamanları (≥ 6 sn kuralı, geçiş kontrolü)
   story_render.py        ANA KOMUT: bir hikâye videosu
   dry_run.py             render etmeden tüm hikâyeyi simüle eder (~20 sn): düşme, eğim, konum hatası
-  make_questions.py      soru taslağı (md) + 5/5 doğrulaması
+  make_questions.py      soru taslağı (md) + hareket / hareketsiz an doğrulaması
   make_extras.py         calibration.mp4 + attention_*.mp4
   check_outputs.py       süre/kare kontrolü + kontrol kareleri + "jest dışında aynı sahne" kontrolü
   test_world_gestures.py v2 jest testleri (giris, selam_arkadas, yemek, yerden_alma, sahne geçişi)
@@ -70,7 +81,7 @@ story/   (bu repoda: simulation/)
     story_X.mp3, story_X_words.json geçici TTS + kelime zamanları
     story_X_plan.json               PLAN: setler, sahne geçişleri, top, Pıtır ve arkadaş jestleri
     story_X_questions.json / .md    soru kaynağı / otomatik taslak
-    v1/, v2/                        önceki sürümlerin hikâyeleri, planları ve soruları
+    v1/, v2/, v3/                   önceki sürümlerin hikâyeleri, planları ve soruları
   out/
     A_moving.mp4  A_static.mp4  B_moving.mp4  B_static.mp4
     A_gestures.csv  B_gestures.csv
@@ -116,6 +127,10 @@ uv run python story/check_outputs.py
 ```
 
 - `story_object`: `bell` / `lantern` (v2 zili/feneri) ya da `none`.
+- `plates` (v4): moving videoda tabakların konumu, ör. `{"S3_pitir": [x, y], "S3_friend": [x, y]}`.
+  Dans robotları birkaç cm kaydırdığı için tabak, robotun `yemek` jestine oturduğu gerçek konumun
+  8,5 cm önüne konur (simülasyon deterministik, konum bir prova ile ölçülür). static'te tabaklar
+  `scene_world.xml`'deki yerlerinde durur.
 - `ball`: `rollin` (yandan yuvarlanıp Pıtır'ın `foot` ayağının önünde durur), `rest`, `hidden`.
   Top, Pıtır'ın o anki gerçek konumuna göre yerleşir (jestler birkaç cm kaydırır, tekme topu
   ancak eğitildiği yerde bulur). Sahne geçişinde top kaybolur.
@@ -125,8 +140,8 @@ uv run python story/check_outputs.py
   için `offset` kullanılır (tetikleyiciye göre saniye).
 - **Kurallar:** iki Pıtır jesti arası ≥ `min_gap_s` (v3: 0,3 sn; v2: 6 sn). İhlal eden jest
   atlanır, `--strict` ile hata verir. Hiçbir jest bir sahne geçişini kesemez (hata). Arkadaş jestleri ≥ 6 sn kuralından
-  muaftır, ama yalnızca Pıtır'ın jest anlarına yakın yerleştirilir: böylece "hareketsiz"
-  anlarda iki videoda da ekranda hiçbir şey hareket etmez.
+  muaftır, ama hareketsiz an sorularının cevabının geçtiği yerden ≥ 1 sn uzak tutulur
+  (`make_questions.py` bunu denetler). Aynı robotun iki jesti üst üste binemez.
 - Sahne geçişi: 0,5 sn karar, 0,4 sn siyah (robotlar bu sırada yeni sete taşınır),
   0,5 sn açılır.
 
@@ -134,9 +149,9 @@ uv run python story/check_outputs.py
 
 - 1280×720, 30 fps, H.264 + AAC. Video = 1 sn sessizlik + ses + 2,5 sn sessizlik (v3: son jest
   son kelimeden sonra biter).
-- Her setin kendi sabit kamerası vardır (`cam_S1/S2/S3`), iki koşulda aynıdır.
+- Her setin kendi sabit kamerası vardır (`cam_S1` … `cam_S6`), iki koşulda aynıdır.
 - Başlangıçta kaydedilmeyen 2 sn ısınma vardır. moving'de Pıtır bu sırada sahnenin
-  70 cm gerisinde bekler ve video `giris` ile başlar. static'te yerinde durur.
+  70 cm gerisinde bekler ve video `giris` ile başlar. static'te yerinde durur (Bulut da).
 - Hareket anı penceresi = Pıtır jest başlangıcı −1 sn … +3 sn.
 - "Hareketsiz" soru anı, her Pıtır penceresinden VE ekrandaki her hareketten (Pıtır'ın
   tüm jest süresi, arkadaş jesti, sahne geçişi, zilin düşüşü) en az 1 sn uzaktadır.
@@ -145,34 +160,40 @@ uv run python story/check_outputs.py
 `X_gestures.csv` sütunları: `jest_adi, robot, sahne, baslangic_sn, bitis_sn,
 tetikleyici_kelime, tetikleyici_sn, pencere_basi, pencere_sonu`.
 
-- `robot = pitir`: yalnızca moving videoda vardır, pencere sütunları doludur.
-- `robot = friend`: arkadaş jestidir, iki videoda da vardır.
-- `robot = dunya`: sahne geçişi (`sahne_gecisi_S2`), nesne olayı (`nesne_fall`) ya da top olayıdır
-  (`top_rollin`), iki videoda da vardır.
+- `robot = pitir` / `friend`: yalnızca moving videoda vardır (v4); Pıtır satırlarında pencere sütunları doludur.
+- `robot = dunya`: sahne geçişi (`sahne_gecisi_S2`, iki videoda da) ya da top olayıdır
+  (`top_rollin`, `top_kicked`: yalnızca moving; static'te top her sette yerinde durur).
 
-## Hikâyeler (v3)
+## Hikâyeler (v4)
 
-İki hikâye aynı iskeleti izler: aynı setler, benzer jestler benzer sırada. Her hikâyenin bir
-ana fikri vardır. Bütün sorular **hareket anlarını** sorar ve cevap anlatıcının sesinde de geçer
-(static grup da duyar; moving grupta robot ayrıca gösterir). `make_questions.py` her sorunun
-Pıtır'ın bir jestine denk geldiğini doğrular (v3: dans/dönme gibi uzun jestlerin tamamı sayılır).
+İki hikâye artık farklı dünyalarda ve farklı olaylarla ilerler; ortak cümle yoktur. Jest
+türleri ve sayıları iki hikâyede birebir aynıdır (Pıtır 22, Bulut 7; 2 sahne geçişi, 2 top).
+Metnin anlattığı hareketler videoda da vardır: Pıtır ortadaki sahneye yürüyerek gelir (`giris`,
+sahne geçişinde `"entrance": true`), oturup kalkar (`oturma`), sonda Bulut da oturup yer.
+Her hikâyeye bilinçli olarak **hareketsiz bölümler** eklendi: hareketsiz an sorularının cevabı
+Pıtır ve Bulut dururken yalnızca seste geçer. `make_questions.py` her hareket anı sorusunun bir
+Pıtır jestine denk geldiğini, her hareketsiz an sorusunun da ekrandaki her hareketten (iki
+robotun jestleri, top, sahne geçişi) en az 1 sn uzak olduğunu doğrular.
 
 | | A: Pıtır'ın İlk Dansı | B: Pıtır ve Kırmızı Top |
 |---|---|---|
-| ana fikir | hata yapmaktan korkma, pes etmeden dene | paylaşınca oyun da mutluluk da büyür |
-| kelime | 376 | 372 |
-| TTS süresi (+35 %) | 147,5 sn | 142,6 sn |
-| Pıtır jesti / arkadaş jesti | 24 / 6 | 23 / 6 |
-| Pıtır'ın hareket oranı | %67 | %68 |
-| soru dağılımı | 10 hareket | 10 hareket |
+| dünya | göl: S1 yuva → S2 büyük ağaç → S3 piknik | orman: S4 açıklık → S5 Bulut'un evi → S6 kamp ateşi |
+| ana fikir | ilk seferde yapamazsak pes etmeyip yeniden denemeliyiz | paylaşınca oyun da mutluluk da büyür |
+| kelime | 466 | 467 |
+| TTS süresi (+35 %) | 179,7 sn | 185,1 sn |
+| video | 183,9 sn | 189,3 sn |
+| soru | 3 hareket + 5 hareketsiz + 2 neden + 2 sıra + 1 ana fikir | aynı |
 
-Akış A: S1'de Pıtır dans şenliğini duyar, dans bilmediği için üzülür, döner ve başı döner.
-S2'de Bulut dans eder ve adımları öğretir (selam + üç adım). Pıtır topa sağ ayağıyla vurur.
-S3'te ikisi birlikte dans eder, Pıtır eğilerek teşekkür eder, oturup mısır gagalar.
+Akış A: S1'de Pıtır dans şenliğini duyar, dans bilmediği için üzülür, sırrı dinlemeden döner
+ve başı döner. S2'ye yürüyerek gelir; Bulut dans ederek adımları öğretir, Pıtır sayarak üç adım yürür, Bulut'un
+yuvarladığı topa önce sağ, sonra sol ayağıyla vurur (top Bulut'a gider). S3'te ay ışığında
+Pıtır çimenlere oturup sırasını bekler, birlikte dans ederler, Pıtır eğilerek teşekkür eder,
+ikisi oturup mısır ekmeği gagalar.
 
-Akış B: S1'de top yuvarlanarak gelir, Pıtır sol ayağıyla vurur, döner, yalnız oynamaktan
-sıkılır. S2'de önce topu Bulut'la paylaşmaz, sonra pişman olur, topu sağ ayağıyla Bulut'a
-atar, Bulut dans eder. S3'te birlikte dans ederler, çöreği paylaşırlar.
+Akış B: S4'te (orman) top çalıların arasından gelir, Pıtır notu umursamaz, topa sol ayağıyla
+vurur, döner, yalnız oynamaktan sıkılır, yosunlara oturup dinlenir. S5'e (Bulut'un evi) yürüyerek gelir, topu Bulut'la paylaşmaz, Bulut
+üzülür, Pıtır notu hatırlayıp özür diler ve topu sağ ayağıyla Bulut'a atar; Bulut dans eder.
+S6'da (kamp ateşi) birlikte dans ederler, ateşin başında ballı çöreği paylaşırlar.
 
 ## Jest kütüphanesi (v2'de yeni olanlar kalın)
 

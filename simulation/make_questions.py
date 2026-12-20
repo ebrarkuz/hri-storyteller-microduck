@@ -10,7 +10,10 @@ windows [start - 1 s, start + 3 s] and with EVERY moving thing on screen:
               motion span (Pıtır's whole gesture, friend gestures, scene cuts,
               the object falling) -- so the moment is still in both videos
   SINIRDA     anything else -> rewrite the sentence or move the anchor
-Writes story/stories/story_<X>_questions.md. Edit the JSON source, then rerun.
+v4 question types (tip): hareket / hareketsiz are checked against the class above;
+neden questions are timed and their class is only reported; sira and anafikir have no
+anchor (anchor null) and no time. Writes story/stories/story_<X>_questions.md.
+Edit the JSON source, then rerun.
 """
 
 from __future__ import annotations
@@ -39,6 +42,11 @@ def classify(s, e, windows, spans):
     return ("hareketsiz" if d >= MARGIN_S else "SINIRDA"), g, d
 
 
+def _ok(r) -> bool:
+    """hareket / hareketsiz must land in their class; other tips are not checked."""
+    return r["tip"] not in ("hareket", "hareketsiz") or r["kind"] == r["tip"]
+
+
 def build(story: str, words_path: str | None = None) -> tuple[str, list[dict]]:
     events, world, _, words = plan_story(story, words_path)
     # v3: a window covers the gesture's whole span too (dans 12 s, donme 6.5 s: the
@@ -50,6 +58,9 @@ def build(story: str, words_path: str | None = None) -> tuple[str, list[dict]]:
         qs = json.load(f)["questions"]
     rows = []
     for i, q in enumerate(qs, 1):
+        if not q.get("anchor"):
+            rows.append({**q, "n": i, "t0": None, "t1": None, "kind": "—", "near": None, "dist": None})
+            continue
         k = find_phrase(words, q["anchor"])
         n = len([t for t in q["anchor"].split() if t.strip()])
         s = words[k]["start"] + LEAD_IN_S
@@ -61,27 +72,33 @@ def build(story: str, words_path: str | None = None) -> tuple[str, list[dict]]:
          "Otomatik üretildi (`story/make_questions.py`). Kaynak: "
          f"`story_{story}_questions.json`. Zamanlar **videonun** zaman çizgisine göredir "
          f"(baştaki {LEAD_IN_S:.0f} sn sessizlik dahil); hareket penceresi = jest başlangıcı −1 sn … +3 sn.", ""]
-    n_m = sum(r["kind"] == "hareket" for r in rows)
-    n_s = sum(r["kind"] == "hareketsiz" for r in rows)
-    L += [f"**Dağılım:** {n_m} hareket anı / {n_s} hareketsiz an"
-          + ("" if n_m + n_s == len(rows) else f" / {len(rows) - n_m - n_s} SINIRDA"), ""]
+    tips = {}
+    for r in rows:
+        tips[r["tip"]] = tips.get(r["tip"], 0) + 1
+    bad = [r["n"] for r in rows if not _ok(r)]
+    L += ["**Soru tipleri:** " + ", ".join(f"{k} {v}" for k, v in tips.items())
+          + (f" · ⚠ amaçlanan anla uyuşmayan: {bad}" if bad else " · tüm hareket/hareketsiz anlar doğrulandı"), ""]
     letters = "ABCD"
     for r in rows:
-        mism = "" if r["kind"] == r["tip"] else f" ⚠ amaçlanan: {r['tip']}"
-        where = (f"`{r['near']}` jesti penceresinde" if r["kind"] == "hareket"
+        mism = "" if _ok(r) else f" ⚠ amaçlanan: {r['tip']}"
+        where = ("" if r["t0"] is None else
+                 f"`{r['near']}` jesti penceresinde" if r["kind"] == "hareket"
                  else f"en yakın hareket: `{r['near']}`, {r['dist']:.1f} sn uzakta")
         L += [f"### {r['n']}. {r['q']}", ""]
         for j, o in enumerate(r["options"]):
             L.append(f"- {letters[j]}) {o}" + ("  ✔" if j == r["answer"] else ""))
-        L += ["", f"Doğru cevap: **{letters[r['answer']]}** · Tür: **{r['kind']}**{mism} · "
-              f"Geçtiği an: **{r['t0']:.1f}–{r['t1']:.1f} sn** (\"{r['anchor']}\") · {where}", ""]
+        when = ("" if r["t0"] is None else
+                f" · An: **{r['kind']}**{mism} · Geçtiği an: **{r['t0']:.1f}–{r['t1']:.1f} sn** "
+                f"(\"{r['anchor']}\") · {where}")
+        L += ["", f"Doğru cevap: **{letters[r['answer']]}** · Soru tipi: **{r['tip']}**{when}", ""]
     L += ["## Zaman çizelgesi", "",
-          "Pıtır jestleri yalnızca *hareketli* videoda; arkadaş jestleri ve sahne olayları **iki videoda da** var.", "",
+          "Bütün jestler (Pıtır ve Bulut) ve top yalnızca *hareketli* videoda; *hareketsiz* videoda "
+          "hiçbir robot kıpırdamaz, top her sette ilk konumunda durur. Sahne geçişleri iki videoda da var.", "",
           "| olay | robot | başlangıç | bitiş | pencere | tetikleyici |", "|---|---|---|---|---|---|"]
     rows_t = [(e.start, f"| {e.gesture} | {e.robot} | {e.start:.1f} | {e.end:.1f} | "
                + (f"{e.window[0]:.1f}–{e.window[1]:.1f}" if e.robot == "pitir" else "—") + f" | {e.trigger} |")
               for e in events]
-    rows_t += [(w.start, f"| {'sahne geçişi → ' + w.arg if w.kind == 'cut' else 'nesne: ' + w.arg} | dünya | "
+    rows_t += [(w.start, f"| {'sahne geçişi → ' + w.arg if w.kind == 'cut' else w.kind + ': ' + w.arg} | dünya | "
                 f"{w.start:.1f} | {w.end:.1f} | — | {w.trigger} |") for w in world]
     L += [r for _, r in sorted(rows_t)]
     return "\n".join(L) + "\n", rows
@@ -97,8 +114,11 @@ def main():
     with open(out, "w", encoding="utf-8") as f:
         f.write(md)
     for r in rows:
-        flag = "" if r["kind"] == r["tip"] else "   <-- amaclanan: " + r["tip"]
-        print(f"{r['n']:2d} {r['kind']:10s} {r['t0']:6.1f}s  {r['anchor']}{flag}")
+        if r["t0"] is None:
+            print(f"{r['n']:2d} {r['tip']:10s}    —     {r['q']}")
+            continue
+        flag = "" if _ok(r) else "   <-- amaclanan: " + r["tip"]
+        print(f"{r['n']:2d} {r['tip']:10s} {r['kind']:10s} {r['t0']:6.1f}s {r['dist']:4.1f}  {r['anchor']}{flag}")
     print(out)
 
 

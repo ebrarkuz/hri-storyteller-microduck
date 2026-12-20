@@ -8,7 +8,7 @@
 - saves PNG frames to story/out/check/: for every event of every story (Pıtır
   and friend gestures, scene cuts, object events), the moving frame at
   mid-event next to the static frame at the same time, plus first/last frames.
-- static vs moving outside Pıtır's gestures: frames sampled where NO Pıtır
+- static vs moving outside robot gestures and ball events: frames sampled where NO Pıtır
   gesture is active must show the same set (mean abs. difference reported).
 """
 
@@ -80,8 +80,14 @@ def main():
             iio.imwrite(os.path.join(CHECK, f"{story}_{t:06.1f}s_{r.get('robot', 'pitir')}_{r['jest_adi']}.png"), pair)
         # same set/camera/sky outside Pıtır's gestures (difference = Pıtır's small pose
         # offsets only; a wrong set would give a large difference)
+        # v4: static has no robot motion at all and a still ball, so skip every robot
+        # gesture and every ball event (until the next cut) as well
+        cuts = sorted(float(r["baslangic_sn"]) for r in rows if r["jest_adi"].startswith("sahne_gecisi"))
         busy = [(float(r["baslangic_sn"]) - 0.5, float(r["bitis_sn"]) + 0.5) for r in rows
-                if r.get("robot", "pitir") == "pitir"]
+                if r.get("robot", "pitir") in ("pitir", "friend")]
+        busy += [(float(r["baslangic_sn"]) - 0.5,
+                  next((c for c in cuts if c > float(r["baslangic_sn"])), m["seconds"]) + 1.5)
+                 for r in rows if r["jest_adi"].startswith("top_")]
         diffs = []
         for t in np.arange(2.0, m["seconds"] - 1, 10.0):
             if any(a <= t <= b for a, b in busy):

@@ -6,6 +6,10 @@
            S1 yuva   (0,   0)  lake shore, nest, reeds, willow     - morning
            S2 yol    (0,  10)  big tree with the hanging object, mill - noon
            S3 piknik (0, -10)  picnic blanket at the lake          - sunset
+         v4, story B (forest): no lake in sight from these
+           S4 orman  (0,  30)  forest clearing, bushes, log, mushrooms - morning
+           S5 ev     (0,  40)  Bulut's small house, fence, flower bed  - noon
+           S6 ateş   (0,  50)  campfire (mocap flames), stumps, stars  - dusk
          All decor is visual only (contype/conaffinity 0). Animated decor (clouds,
          mill blades, the story object) are mocap bodies driven by world.py. -->
     <compiler angle="radian" />
@@ -66,6 +70,24 @@
         <material name="copper" rgba="0.80 0.47 0.25 1" specular="0.8" shininess="0.8" />
         <material name="glow" rgba="1.0 0.85 0.45 1" emission="0.9" />
         <material name="string" rgba="0.35 0.30 0.25 1" />
+        <!-- v4: forest / house / campfire -->
+        <material name="moss" rgba="0.42 0.58 0.34 1" specular="0" />
+        <material name="pine" rgba="0.26 0.48 0.30 1" specular="0" emission="0.12" />
+        <material name="pine2" rgba="0.32 0.55 0.34 1" specular="0" emission="0.12" />
+        <material name="bush" rgba="0.40 0.62 0.36 1" specular="0" emission="0.1" />
+        <material name="log" rgba="0.52 0.38 0.26 1" specular="0" />
+        <material name="logend" rgba="0.80 0.66 0.46 1" specular="0" />
+        <material name="door" rgba="0.48 0.30 0.20 1" specular="0" />
+        <material name="window" rgba="0.62 0.80 0.92 1" specular="0.4" emission="0.15" />
+        <material name="fence" rgba="0.90 0.86 0.78 1" specular="0" />
+        <material name="flower_r" rgba="0.92 0.28 0.32 1" specular="0" emission="0.15" />
+        <material name="flower_y" rgba="0.98 0.84 0.26 1" specular="0" emission="0.15" />
+        <material name="flower_p" rgba="0.68 0.42 0.86 1" specular="0" emission="0.15" />
+        <material name="mailbox" rgba="0.30 0.50 0.75 1" specular="0.2" />
+        <material name="flame" rgba="1.0 0.55 0.12 0.92" emission="1.0" specular="0" />
+        <material name="flame2" rgba="1.0 0.85 0.30 0.92" emission="1.0" specular="0" />
+        <material name="ember" rgba="0.95 0.35 0.10 1" emission="0.7" specular="0" />
+        <material name="star" rgba="1 1 0.92 1" emission="1.0" specular="0" />
     </asset>
 
     <worldbody>
@@ -79,6 +101,15 @@
             diffuse="0.60 0.58 0.54" specular="0 0 0" castshadow="true" bulbradius="0.25" />
         <light name="key_S3" pos="1.2 -11.1 1.6" dir="-0.50 0.45 -0.74" cutoff="30" exponent="1"
             diffuse="0.70 0.48 0.30" specular="0 0 0" castshadow="true" bulbradius="0.25" />
+        <light name="key_S4" pos="1.2 28.9 1.9" dir="-0.45 0.42 -0.79" cutoff="28" exponent="1"
+            diffuse="0.55 0.53 0.44" specular="0 0 0" castshadow="true" bulbradius="0.25" />
+        <light name="key_S5" pos="1.3 38.9 2.0" dir="-0.48 0.42 -0.77" cutoff="32" exponent="1"
+            diffuse="0.60 0.58 0.54" specular="0 0 0" castshadow="true" bulbradius="0.25" />
+        <light name="key_S6" pos="1.2 48.9 1.6" dir="-0.50 0.45 -0.74" cutoff="30" exponent="1"
+            diffuse="0.52 0.40 0.32" specular="0 0 0" castshadow="true" bulbradius="0.25" />
+        <!-- campfire glow (world.py turns on key_<set>_* together with key_<set>) -->
+        <light name="key_S6_fire" pos="-0.30 50.24 0.22" dir="1 0 -0.25" cutoff="80" exponent="2"
+            diffuse="0.75 0.38 0.12" specular="0 0 0" castshadow="false" attenuation="0.3 0 2.5" />
         <light name="fill" pos="0 0 4" dir="0 0 -1" directional="true"
             diffuse="0.22 0.22 0.24" specular="0 0 0" castshadow="false" />
 
@@ -89,6 +120,12 @@
         <camera name="cam_S2" mode="targetbody" target="tgt_S2" pos="0.64 9.86 0.22" fovy="45" />
         <body name="tgt_S3" pos="0.04 -9.84 0.12" />
         <camera name="cam_S3" mode="targetbody" target="tgt_S3" pos="0.64 -10.12 0.20" fovy="45" />
+        <body name="tgt_S4" pos="-0.10 30.02 0.13" />
+        <camera name="cam_S4" mode="targetbody" target="tgt_S4" pos="0.56 29.76 0.20" fovy="45" />
+        <body name="tgt_S5" pos="-0.08 40.17 0.20" />
+        <camera name="cam_S5" mode="targetbody" target="tgt_S5" pos="0.64 39.86 0.22" fovy="45" />
+        <body name="tgt_S6" pos="0.04 50.16 0.12" />
+        <camera name="cam_S6" mode="targetbody" target="tgt_S6" pos="0.64 49.88 0.20" fovy="45" />
         <!-- close single-robot camera for the attention clips (same framing as v1) -->
         <body name="tgt_close" pos="0 0 0.125" />
         <camera name="cam_close" mode="targetbody" target="tgt_close" pos="0.50 -0.18 0.175" fovy="40" />
@@ -194,14 +231,224 @@
         <geom class="decor" type="sphere" size="0.016" pos="0.16 -10.00 0.017" material="apple" />
         <geom class="decor" type="sphere" size="0.016" pos="0.19 -9.97 0.017" material="apple" />
         <!-- cookie plate right in front of Pitir's seated beak (pecked in "yemek") -->
-        <geom class="decor" type="cylinder" size="0.036 0.0025" pos="0.085 -10.0 0.004" material="cup" />
-        <geom class="decor" type="cylinder" size="0.016 0.004" pos="0.078 -10.012 0.009" material="cookie" />
-        <geom class="decor" type="cylinder" size="0.016 0.004" pos="0.095 -9.99 0.013" material="cookie" />
+        <body name="plate_S3_pitir" mocap="true" pos="0.085 -10.0 0">
+            <geom class="decor" type="cylinder" size="0.036 0.0025" pos="0 0 0.004" material="cup" />
+            <geom class="decor" type="cylinder" size="0.016 0.004" pos="-0.007 -0.012 0.009" material="cookie" />
+            <geom class="decor" type="cylinder" size="0.016 0.004" pos="0.010 0.010 0.013" material="cookie" />
+        </body>
+        <!-- v4: Bulut's plate too (friend also sits and pecks in "yemek"); plates are mocap: in moving, world.py moves them to where the robots actually sit (plan "plates") -->
+        <body name="plate_S3_friend" mocap="true" pos="0.046 -9.7315 0">
+            <geom class="decor" type="cylinder" size="0.036 0.0025" pos="0 0 0.004" material="cup" />
+            <geom class="decor" type="cylinder" size="0.016 0.004" pos="-0.007 -0.012 0.009" material="cookie" />
+        </body>
         <geom class="decor" type="cylinder" size="0.012 0.016" pos="0.24 -9.80 0.017" material="cup" />
         <geom class="decor" type="cylinder" size="0.012 0.016" pos="0.24 -9.74 0.017" material="cup" />
         <geom class="decor" type="cylinder" size="0.06 0.5" pos="-1.9 -11.9 0.5" material="bark" />
         <geom class="decor" type="sphere" size="0.5" pos="-1.9 -11.9 1.15" material="leaf" />
         <geom class="decor" type="ellipsoid" size="0.28 0.24 0.15" pos="-1.1 -11.0 0.06" material="leaf2" />
+
+        <!-- ============ S4: orman açıklığı (story B, morning) ============ -->
+        <geom class="decor" type="ellipsoid" size="2.6 3.2 0.001" pos="-1.2 30.2 0.0009" material="moss" />
+        <geom class="decor" type="cylinder" size="0.045 0.275" pos="-0.95 30.75 0.275" material="log" />
+        <geom class="decor" type="ellipsoid" size="0.352 0.352 0.220" pos="-0.95 30.75 0.495" material="pine" />
+        <geom class="decor" type="ellipsoid" size="0.275 0.275 0.220" pos="-0.95 30.75 0.770" material="pine" />
+        <geom class="decor" type="ellipsoid" size="0.176 0.176 0.220" pos="-0.95 30.75 1.012" material="pine" />
+        <geom class="decor" type="cylinder" size="0.045 0.350" pos="-1.35 29.45 0.350" material="log" />
+        <geom class="decor" type="ellipsoid" size="0.448 0.448 0.280" pos="-1.35 29.45 0.630" material="pine2" />
+        <geom class="decor" type="ellipsoid" size="0.350 0.350 0.280" pos="-1.35 29.45 0.980" material="pine2" />
+        <geom class="decor" type="ellipsoid" size="0.224 0.224 0.280" pos="-1.35 29.45 1.288" material="pine2" />
+        <geom class="decor" type="cylinder" size="0.045 0.425" pos="-1.9 30.15 0.425" material="log" />
+        <geom class="decor" type="ellipsoid" size="0.544 0.544 0.340" pos="-1.9 30.15 0.765" material="pine" />
+        <geom class="decor" type="ellipsoid" size="0.425 0.425 0.340" pos="-1.9 30.15 1.190" material="pine" />
+        <geom class="decor" type="ellipsoid" size="0.272 0.272 0.340" pos="-1.9 30.15 1.564" material="pine" />
+        <geom class="decor" type="cylinder" size="0.045 0.375" pos="-2.3 31.3 0.375" material="log" />
+        <geom class="decor" type="ellipsoid" size="0.480 0.480 0.300" pos="-2.3 31.3 0.675" material="pine2" />
+        <geom class="decor" type="ellipsoid" size="0.375 0.375 0.300" pos="-2.3 31.3 1.050" material="pine2" />
+        <geom class="decor" type="ellipsoid" size="0.240 0.240 0.300" pos="-2.3 31.3 1.380" material="pine2" />
+        <geom class="decor" type="cylinder" size="0.045 0.400" pos="-2.6 28.9 0.400" material="log" />
+        <geom class="decor" type="ellipsoid" size="0.512 0.512 0.320" pos="-2.6 28.9 0.720" material="pine" />
+        <geom class="decor" type="ellipsoid" size="0.400 0.400 0.320" pos="-2.6 28.9 1.120" material="pine" />
+        <geom class="decor" type="ellipsoid" size="0.256 0.256 0.320" pos="-2.6 28.9 1.472" material="pine" />
+        <geom class="decor" type="cylinder" size="0.045 0.500" pos="-3.2 30.6 0.500" material="log" />
+        <geom class="decor" type="ellipsoid" size="0.640 0.640 0.400" pos="-3.2 30.6 0.900" material="pine2" />
+        <geom class="decor" type="ellipsoid" size="0.500 0.500 0.400" pos="-3.2 30.6 1.400" material="pine2" />
+        <geom class="decor" type="ellipsoid" size="0.320 0.320 0.400" pos="-3.2 30.6 1.840" material="pine2" />
+        <geom class="decor" type="cylinder" size="0.045 0.450" pos="-3.6 32.2 0.450" material="log" />
+        <geom class="decor" type="ellipsoid" size="0.576 0.576 0.360" pos="-3.6 32.2 0.810" material="pine" />
+        <geom class="decor" type="ellipsoid" size="0.450 0.450 0.360" pos="-3.6 32.2 1.260" material="pine" />
+        <geom class="decor" type="ellipsoid" size="0.288 0.288 0.360" pos="-3.6 32.2 1.656" material="pine" />
+        <geom class="decor" type="cylinder" size="0.045 0.325" pos="-1.6 32.0 0.325" material="log" />
+        <geom class="decor" type="ellipsoid" size="0.416 0.416 0.260" pos="-1.6 32.0 0.585" material="pine2" />
+        <geom class="decor" type="ellipsoid" size="0.325 0.325 0.260" pos="-1.6 32.0 0.910" material="pine2" />
+        <geom class="decor" type="ellipsoid" size="0.208 0.208 0.260" pos="-1.6 32.0 1.196" material="pine2" />
+        <geom class="decor" type="cylinder" size="0.045 0.525" pos="-4.2 29.4 0.525" material="log" />
+        <geom class="decor" type="ellipsoid" size="0.672 0.672 0.420" pos="-4.2 29.4 0.945" material="pine" />
+        <geom class="decor" type="ellipsoid" size="0.525 0.525 0.420" pos="-4.2 29.4 1.470" material="pine" />
+        <geom class="decor" type="ellipsoid" size="0.336 0.336 0.420" pos="-4.2 29.4 1.932" material="pine" />
+        <geom class="decor" type="cylinder" size="0.045 0.575" pos="-5.0 31.0 0.575" material="log" />
+        <geom class="decor" type="ellipsoid" size="0.736 0.736 0.460" pos="-5.0 31.0 1.035" material="pine2" />
+        <geom class="decor" type="ellipsoid" size="0.575 0.575 0.460" pos="-5.0 31.0 1.610" material="pine2" />
+        <geom class="decor" type="ellipsoid" size="0.368 0.368 0.460" pos="-5.0 31.0 2.116" material="pine2" />
+        <geom class="decor" type="cylinder" size="0.045 0.550" pos="-5.4 28.6 0.550" material="log" />
+        <geom class="decor" type="ellipsoid" size="0.704 0.704 0.440" pos="-5.4 28.6 0.990" material="pine" />
+        <geom class="decor" type="ellipsoid" size="0.550 0.550 0.440" pos="-5.4 28.6 1.540" material="pine" />
+        <geom class="decor" type="ellipsoid" size="0.352 0.352 0.440" pos="-5.4 28.6 2.024" material="pine" />
+        <geom class="decor" type="cylinder" size="0.045 0.500" pos="-4.6 33.0 0.500" material="log" />
+        <geom class="decor" type="ellipsoid" size="0.640 0.640 0.400" pos="-4.6 33.0 0.900" material="pine" />
+        <geom class="decor" type="ellipsoid" size="0.500 0.500 0.400" pos="-4.6 33.0 1.400" material="pine" />
+        <geom class="decor" type="ellipsoid" size="0.320 0.320 0.400" pos="-4.6 33.0 1.840" material="pine" />
+        <geom class="decor" type="cylinder" size="0.06 0.300" pos="-1.1 28.7 0.300" material="bark" />
+        <geom class="decor" type="sphere" size="0.338" pos="-1.1 28.7 0.750" material="leaf2" />
+        <!-- the bush the ball rolls out of (robot's left), more bushes, a log, mushrooms, a stone -->
+        <geom class="decor" type="ellipsoid" size="0.11 0.10 0.075" pos="0.10 30.62 0.05" material="bush" />
+        <geom class="decor" type="ellipsoid" size="0.08 0.07 0.06" pos="0.00 30.70 0.04" material="bush" />
+        <geom class="decor" type="ellipsoid" size="0.16 0.12 0.09" pos="-0.55 29.55 0.06" material="bush" />
+        <geom class="decor" type="ellipsoid" size="0.14 0.12 0.08" pos="-0.70 30.55 0.05" material="bush" />
+        <geom class="decor" type="capsule" size="0.035 0.16" pos="-0.40 30.25 0.035" euler="1.5708 0 0.3" material="log" />
+        <geom class="decor" type="cylinder" size="0.036 0.002" pos="-0.352 30.10 0.035" euler="1.5708 0 0.3" material="logend" />
+        <geom class="decor" type="cylinder" size="0.012 0.02" pos="-0.25 29.80 0.02" material="stem" />
+        <geom class="decor" type="ellipsoid" size="0.028 0.028 0.014" pos="-0.25 29.80 0.042" material="mushroom" />
+        <geom class="decor" type="cylinder" size="0.009 0.015" pos="-0.29 29.74 0.015" material="stem" />
+        <geom class="decor" type="ellipsoid" size="0.02 0.02 0.01" pos="-0.29 29.74 0.031" material="mushroom" />
+        <geom class="decor" type="ellipsoid" size="0.07 0.06 0.035" pos="-0.30 30.55 0.018" material="stone" />
+        <geom class="decor" type="ellipsoid" size="4 9 1.1" pos="-12 32 -0.3" material="hill" />
+        <!-- ============ S5: Bulut'un evi (story B, noon) ============ -->
+        <geom class="decor" type="box" size="1.2 0.09 0.0008" pos="-0.25 40.50 0.0008" euler="0 0 -0.35" material="path" />
+        <body name="house" pos="-1.05 40.80 0">
+            <geom class="decor" type="box" size="0.42 0.38 0.30" pos="0 0 0.30" material="wall" />
+            <geom class="decor" type="box" size="0.46 0.31 0.31" pos="0 0 0.60" euler="0.7854 0 0" material="roof" />
+            <geom class="decor" type="box" size="0.05 0.05 0.14" pos="-0.12 0.22 0.92" material="stone" />
+            <geom class="decor" type="box" size="0.006 0.075 0.14" pos="0.423 -0.12 0.14" material="door" />
+            <geom class="decor" type="sphere" size="0.008" pos="0.43 -0.07 0.14" material="silver" />
+            <geom class="decor" type="box" size="0.006 0.07 0.06" pos="0.423 0.16 0.36" material="window" />
+            <geom class="decor" type="box" size="0.007 0.072 0.006" pos="0.424 0.16 0.36" material="fence" />
+            <geom class="decor" type="box" size="0.007 0.006 0.062" pos="0.424 0.16 0.36" material="fence" />
+        </body>
+        <geom class="decor" type="cylinder" size="0.003 0.02" pos="-0.570 40.500 0.02" material="reed" />
+        <geom class="decor" type="sphere" size="0.016" pos="-0.570 40.500 0.045" material="flower_r" />
+        <geom class="decor" type="cylinder" size="0.003 0.02" pos="-0.530 40.575 0.02" material="reed" />
+        <geom class="decor" type="sphere" size="0.016" pos="-0.530 40.575 0.045" material="flower_y" />
+        <geom class="decor" type="cylinder" size="0.003 0.02" pos="-0.570 40.650 0.02" material="reed" />
+        <geom class="decor" type="sphere" size="0.016" pos="-0.570 40.650 0.045" material="flower_p" />
+        <geom class="decor" type="cylinder" size="0.003 0.02" pos="-0.530 40.725 0.02" material="reed" />
+        <geom class="decor" type="sphere" size="0.016" pos="-0.530 40.725 0.045" material="flower_r" />
+        <geom class="decor" type="cylinder" size="0.003 0.02" pos="-0.570 40.800 0.02" material="reed" />
+        <geom class="decor" type="sphere" size="0.016" pos="-0.570 40.800 0.045" material="flower_y" />
+        <geom class="decor" type="cylinder" size="0.003 0.02" pos="-0.530 40.875 0.02" material="reed" />
+        <geom class="decor" type="sphere" size="0.016" pos="-0.530 40.875 0.045" material="flower_p" />
+        <geom class="decor" type="cylinder" size="0.003 0.02" pos="-0.570 40.950 0.02" material="reed" />
+        <geom class="decor" type="sphere" size="0.016" pos="-0.570 40.950 0.045" material="flower_r" />
+        <geom class="decor" type="cylinder" size="0.003 0.02" pos="-0.530 41.025 0.02" material="reed" />
+        <geom class="decor" type="sphere" size="0.016" pos="-0.530 41.025 0.045" material="flower_y" />
+        <geom class="decor" type="cylinder" size="0.003 0.02" pos="-0.570 41.100 0.02" material="reed" />
+        <geom class="decor" type="sphere" size="0.016" pos="-0.570 41.100 0.045" material="flower_p" />
+        <geom class="decor" type="ellipsoid" size="0.06 0.33 0.012" pos="-0.55 40.80 0.006" material="nest" />
+        <geom class="decor" type="box" size="0.008 0.008 0.05" pos="-0.420 41.32 0.05" material="fence" />
+        <geom class="decor" type="box" size="0.008 0.008 0.05" pos="-0.530 41.32 0.05" material="fence" />
+        <geom class="decor" type="box" size="0.008 0.008 0.05" pos="-0.640 41.32 0.05" material="fence" />
+        <geom class="decor" type="box" size="0.008 0.008 0.05" pos="-0.750 41.32 0.05" material="fence" />
+        <geom class="decor" type="box" size="0.008 0.008 0.05" pos="-0.860 41.32 0.05" material="fence" />
+        <geom class="decor" type="box" size="0.008 0.008 0.05" pos="-0.970 41.32 0.05" material="fence" />
+        <geom class="decor" type="box" size="0.008 0.008 0.05" pos="-1.080 41.32 0.05" material="fence" />
+        <geom class="decor" type="box" size="0.008 0.008 0.05" pos="-1.190 41.32 0.05" material="fence" />
+        <geom class="decor" type="box" size="0.40 0.004 0.008" pos="-0.80 41.32 0.07" material="fence" />
+        <geom class="decor" type="cylinder" size="0.008 0.07" pos="-0.30 39.70 0.07" material="log" />
+        <geom class="decor" type="box" size="0.035 0.022 0.022" pos="-0.30 39.70 0.155" material="mailbox" />
+        <geom class="decor" type="cylinder" size="0.06 0.360" pos="-2.4 41.9 0.360" material="bark" />
+        <geom class="decor" type="sphere" size="0.405" pos="-2.4 41.9 0.900" material="leaf" />
+        <geom class="decor" type="cylinder" size="0.06 0.320" pos="-2.7 39.3 0.320" material="bark" />
+        <geom class="decor" type="sphere" size="0.360" pos="-2.7 39.3 0.800" material="leaf2" />
+        <geom class="decor" type="cylinder" size="0.045 0.450" pos="-3.4 40.8 0.450" material="log" />
+        <geom class="decor" type="ellipsoid" size="0.576 0.576 0.360" pos="-3.4 40.8 0.810" material="pine2" />
+        <geom class="decor" type="ellipsoid" size="0.450 0.450 0.360" pos="-3.4 40.8 1.260" material="pine2" />
+        <geom class="decor" type="ellipsoid" size="0.288 0.288 0.360" pos="-3.4 40.8 1.656" material="pine2" />
+        <geom class="decor" type="cylinder" size="0.045 0.500" pos="-4.2 42.4 0.500" material="log" />
+        <geom class="decor" type="ellipsoid" size="0.640 0.640 0.400" pos="-4.2 42.4 0.900" material="pine" />
+        <geom class="decor" type="ellipsoid" size="0.500 0.500 0.400" pos="-4.2 42.4 1.400" material="pine" />
+        <geom class="decor" type="ellipsoid" size="0.320 0.320 0.400" pos="-4.2 42.4 1.840" material="pine" />
+        <geom class="decor" type="ellipsoid" size="0.25 0.2 0.12" pos="-1.7 39.8 0.06" material="bush" />
+        <geom class="decor" type="ellipsoid" size="4 9 1.0" pos="-12 42 -0.3" material="hill" />
+        <!-- ============ S6: kamp ateşi (story B, dusk) ============ -->
+        <geom class="decor" type="ellipsoid" size="2.2 2.8 0.001" pos="-1.0 50.2 0.0009" material="moss" />
+        <geom class="decor" type="ellipsoid" size="0.03 0.025 0.02" pos="-0.230 50.240 0.012" material="stone" />
+        <geom class="decor" type="ellipsoid" size="0.03 0.025 0.02" pos="-0.256 50.304 0.012" material="stone" />
+        <geom class="decor" type="ellipsoid" size="0.03 0.025 0.02" pos="-0.320 50.330 0.012" material="stone" />
+        <geom class="decor" type="ellipsoid" size="0.03 0.025 0.02" pos="-0.384 50.304 0.012" material="stone" />
+        <geom class="decor" type="ellipsoid" size="0.03 0.025 0.02" pos="-0.410 50.240 0.012" material="stone" />
+        <geom class="decor" type="ellipsoid" size="0.03 0.025 0.02" pos="-0.384 50.176 0.012" material="stone" />
+        <geom class="decor" type="ellipsoid" size="0.03 0.025 0.02" pos="-0.320 50.150 0.012" material="stone" />
+        <geom class="decor" type="ellipsoid" size="0.03 0.025 0.02" pos="-0.256 50.176 0.012" material="stone" />
+        <geom class="decor" type="capsule" size="0.012 0.06" pos="-0.32 50.240 0.02" euler="1.5708 0 0.6" material="log" />
+        <geom class="decor" type="capsule" size="0.012 0.06" pos="-0.32 50.240 0.026" euler="1.5708 0 -0.6" material="log" />
+        <geom class="decor" type="ellipsoid" size="0.05 0.05 0.008" pos="-0.32 50.240 0.008" material="ember" />
+        <!-- flames: mocap, world.py makes them flicker -->
+        <body name="flame0" mocap="true" pos="-0.32 50.240 0.05"><geom class="decor" type="ellipsoid" size="0.035 0.035 0.06" material="flame" /></body>
+        <body name="flame1" mocap="true" pos="-0.30 50.260 0.07"><geom class="decor" type="ellipsoid" size="0.022 0.022 0.05" material="flame2" /></body>
+        <body name="flame2" mocap="true" pos="-0.34 50.220 0.06"><geom class="decor" type="ellipsoid" size="0.02 0.02 0.045" material="flame" /></body>
+        <!-- stumps to sit on, the squirrel's stump, the basket of honey buns -->
+        <geom class="decor" type="cylinder" size="0.05 0.03" pos="-0.55 49.85 0.03" material="log" />
+        <geom class="decor" type="cylinder" size="0.051 0.002" pos="-0.55 49.85 0.061" material="logend" />
+        <geom class="decor" type="cylinder" size="0.06 0.05" pos="-0.75 50.65 0.05" material="log" />
+        <geom class="decor" type="cylinder" size="0.061 0.002" pos="-0.75 50.65 0.101" material="logend" />
+        <geom class="decor" type="capsule" size="0.03 0.15" pos="-0.10 50.55 0.03" euler="1.5708 0 1.2" material="log" />
+        <body name="basket_S6" pos="0.15 50.40 0">
+            <geom class="decor" type="cylinder" size="0.045 0.03" pos="0 0 0.03" material="basket" />
+            <geom class="decor" type="capsule" size="0.004 0.04" pos="0 0 0.075" euler="1.5708 0 0" material="basket" />
+            <geom class="decor" type="cylinder" size="0.014 0.006" pos="0.01 0.005 0.062" material="cookie" />
+        </body>
+        <!-- bun plate right in front of Pitir's seated beak (pecked in "yemek"), as in S3 -->
+        <body name="plate_S6_pitir" mocap="true" pos="0.085 50.0 0">
+            <geom class="decor" type="cylinder" size="0.036 0.0025" pos="0 0 0.004" material="cup" />
+            <geom class="decor" type="cylinder" size="0.016 0.004" pos="-0.007 -0.012 0.009" material="cookie" />
+            <geom class="decor" type="cylinder" size="0.016 0.004" pos="0.010 0.010 0.013" material="cookie" />
+        </body>
+        <body name="plate_S6_friend" mocap="true" pos="0.046 50.2685 0">
+            <geom class="decor" type="cylinder" size="0.036 0.0025" pos="0 0 0.004" material="cup" />
+            <geom class="decor" type="cylinder" size="0.016 0.004" pos="-0.007 -0.012 0.009" material="cookie" />
+        </body>
+        <geom class="decor" type="cylinder" size="0.045 0.375" pos="-1.3 49.3 0.375" material="log" />
+        <geom class="decor" type="ellipsoid" size="0.480 0.480 0.300" pos="-1.3 49.3 0.675" material="pine" />
+        <geom class="decor" type="ellipsoid" size="0.375 0.375 0.300" pos="-1.3 49.3 1.050" material="pine" />
+        <geom class="decor" type="ellipsoid" size="0.240 0.240 0.300" pos="-1.3 49.3 1.380" material="pine" />
+        <geom class="decor" type="cylinder" size="0.045 0.425" pos="-1.6 51.0 0.425" material="log" />
+        <geom class="decor" type="ellipsoid" size="0.544 0.544 0.340" pos="-1.6 51.0 0.765" material="pine2" />
+        <geom class="decor" type="ellipsoid" size="0.425 0.425 0.340" pos="-1.6 51.0 1.190" material="pine2" />
+        <geom class="decor" type="ellipsoid" size="0.272 0.272 0.340" pos="-1.6 51.0 1.564" material="pine2" />
+        <geom class="decor" type="cylinder" size="0.045 0.500" pos="-2.4 50.0 0.500" material="log" />
+        <geom class="decor" type="ellipsoid" size="0.640 0.640 0.400" pos="-2.4 50.0 0.900" material="pine" />
+        <geom class="decor" type="ellipsoid" size="0.500 0.500 0.400" pos="-2.4 50.0 1.400" material="pine" />
+        <geom class="decor" type="ellipsoid" size="0.320 0.320 0.400" pos="-2.4 50.0 1.840" material="pine" />
+        <geom class="decor" type="cylinder" size="0.045 0.525" pos="-2.9 51.8 0.525" material="log" />
+        <geom class="decor" type="ellipsoid" size="0.672 0.672 0.420" pos="-2.9 51.8 0.945" material="pine2" />
+        <geom class="decor" type="ellipsoid" size="0.525 0.525 0.420" pos="-2.9 51.8 1.470" material="pine2" />
+        <geom class="decor" type="ellipsoid" size="0.336 0.336 0.420" pos="-2.9 51.8 1.932" material="pine2" />
+        <geom class="decor" type="cylinder" size="0.045 0.500" pos="-3.3 48.6 0.500" material="log" />
+        <geom class="decor" type="ellipsoid" size="0.640 0.640 0.400" pos="-3.3 48.6 0.900" material="pine2" />
+        <geom class="decor" type="ellipsoid" size="0.500 0.500 0.400" pos="-3.3 48.6 1.400" material="pine2" />
+        <geom class="decor" type="ellipsoid" size="0.320 0.320 0.400" pos="-3.3 48.6 1.840" material="pine2" />
+        <geom class="decor" type="cylinder" size="0.045 0.600" pos="-4.2 50.6 0.600" material="log" />
+        <geom class="decor" type="ellipsoid" size="0.768 0.768 0.480" pos="-4.2 50.6 1.080" material="pine" />
+        <geom class="decor" type="ellipsoid" size="0.600 0.600 0.480" pos="-4.2 50.6 1.680" material="pine" />
+        <geom class="decor" type="ellipsoid" size="0.384 0.384 0.480" pos="-4.2 50.6 2.208" material="pine" />
+        <geom class="decor" type="cylinder" size="0.045 0.300" pos="-1.1 52.0 0.300" material="log" />
+        <geom class="decor" type="ellipsoid" size="0.384 0.384 0.240" pos="-1.1 52.0 0.540" material="pine" />
+        <geom class="decor" type="ellipsoid" size="0.300 0.300 0.240" pos="-1.1 52.0 0.840" material="pine" />
+        <geom class="decor" type="ellipsoid" size="0.192 0.192 0.240" pos="-1.1 52.0 1.104" material="pine" />
+        <geom class="decor" type="ellipsoid" size="4 9 1.0" pos="-12 52 -0.3" material="hill" />
+
+        <!-- first stars: mocap, world.py shows them only in S6 -->
+        <body name="stars" mocap="true" pos="0 0 -50">
+            <geom class="decor" type="sphere" size="0.12" pos="-24 -6.0 7.5" material="star" />
+            <geom class="decor" type="sphere" size="0.12" pos="-24 -3.0 10" material="star" />
+            <geom class="decor" type="sphere" size="0.12" pos="-24 0.0 8.5" material="star" />
+            <geom class="decor" type="sphere" size="0.12" pos="-24 3.0 11" material="star" />
+            <geom class="decor" type="sphere" size="0.12" pos="-24 6.0 7.8" material="star" />
+            <geom class="decor" type="sphere" size="0.12" pos="-24 -1.5 12.5" material="star" />
+            <geom class="decor" type="sphere" size="0.12" pos="-24 4.5 9.3" material="star" />
+            <geom class="decor" type="sphere" size="0.12" pos="-24 1.5 13" material="star" />
+            <geom class="decor" type="sphere" size="0.12" pos="-24 -4.5 11.5" material="star" />
+            <geom class="decor" type="sphere" size="0.12" pos="-24 8.0 10.5" material="star" />
+        </body>
 
         <!-- ============ clouds (mocap, drift slowly; world.py moves them) ============ -->
         <body name="cloud0" mocap="true" pos="-25 -12 7"><geom class="decor" type="ellipsoid" size="2.4 1.2 0.6" material="cloud" /><geom class="decor" type="ellipsoid" size="1.4 1.0 0.7" pos="0.8 0.6 0.3" material="cloud" /></body>

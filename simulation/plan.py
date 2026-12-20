@@ -165,3 +165,30 @@ def set_at(plan: dict, world: list[PlannedWorld], t: float) -> str:
 
 def video_duration(audio_seconds: float) -> float:
     return LEAD_IN_S + audio_seconds + TAIL_S
+
+
+def condition_events(planned, world_ev, plan: dict, condition: str):
+    """-> (robot events, world events) that a video of `condition` plays.
+
+    moving: every gesture (Pıtır's and the friend's) and every world event.
+    static (v4): NO robot moves at all, not even the friend. Cuts stay (the camera and
+    the set change in both videos). The ball does not roll: in every set it already
+    lies at its first spot from the moment the set appears (placed while the frame is
+    black) and stays there; later ball events of that set are dropped."""
+    from engine_world import FADE_OUT, REvent, WEvent
+    if condition == "moving":
+        rev = [REvent(p.start, p.gesture, p.robot, p.trigger) for p in planned]
+        wev = [WEvent(x.start, x.kind, x.arg, entrance=x.entrance, foot=x.foot) for x in world_ev]
+        return rev, wev
+    wev, seg_start, seg_has_ball = [], 0.0, False
+    for x in sorted(world_ev, key=lambda w: w.start):
+        if x.kind == "cut":
+            wev.append(WEvent(x.start, "cut", x.arg))
+            seg_start, seg_has_ball = x.start + FADE_OUT + 0.02, False
+        elif x.kind == "ball":
+            if not seg_has_ball:
+                wev.append(WEvent(seg_start, "ball", "rest", foot=x.foot))
+                seg_has_ball = True
+        else:
+            wev.append(WEvent(x.start, x.kind, x.arg))
+    return [], wev

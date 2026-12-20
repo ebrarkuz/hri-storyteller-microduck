@@ -22,7 +22,7 @@ Chrome'da `http://127.0.0.1:8780` açılır. Sonra:
 
 1. Deneyci ekranında kodu (P01), grubu (G1–G4) ve deneyciyi seçin. "Kamera programı açık, yüz görünüyor" yazısını görün.
 2. "Oturumu başlat" → ekran tam ekrana geçer, katılımcıya bırakın.
-3. Akış: onam → demografik → kalibrasyon (ses kontrolü) videosu → 1. hikâye → 10 soru → robot anketi → 1 dk mola → 2. hikâye → 10 soru → robot anketi → tercih → teşekkür ve çalışmanın amacı.
+3. Akış (`ANKET.md`): onam → demografik → kalibrasyon (ses kontrolü) videosu → 1. hikâye → 13 soru (12 + ana fikir; sıra soruları sonda, ana fikir en sonda; soru ve şık sırası katılımcıya göre karışık) → zihinsel çaba (1–9) ve ilgi (1–7) → robot anketi ("turuncu robot (Pıtır)") + kontrol → 1 dk mola → 2. hikâye → aynı adımlar → kapanış (tercih, neden, hikâyeyi daha önce duydu mu, ses/görüntü sorunu, çalışmanın amacı tahmini) → teşekkür ve çalışmanın amacı.
    Kalibrasyon videosunda ve molada 15 sn sonra "Atla" düğmesi çıkar. Hikâye videoları atlanamaz.
 4. Bitince kamera programını 1. terminalde **Ctrl+C** ile kapatın.
 5. Yeni katılımcı: kamera programını yeni kodla başlatın, ekranda "Yeni oturum".
@@ -44,7 +44,7 @@ Her deneyci 8 katılımcısından her gruba 2 kişi koyar.
 ## Kayıtlar
 
 `data/responses/<kod>_<tarih_saat>.json` ve `.csv` (her aşamadan sonra güncellenir; `data/` git'e gitmez).
-CSV'de her cevap bir satırdır: `block` = consent / demographics / quiz / godspeed / control / closing.
+CSV'de her cevap bir satırdır: `block` = consent / demographics / quiz / effort / godspeed / control / closing. Quiz satırlarında `response_index` JSON'daki şık numarasıdır (karıştırmadan bağımsız), `shown_position` ekranda gösterilen sıradır; `category` = soru tipi (hareket / hareketsiz / neden / sira / anafikir), `kategori` ve `jest` hareket anı sorularında doludur.
 Hikâye sorularında `correct` (1/0), `category` (hareket / hareketsiz), `order` (gösterilme sırası) ve
 `rt_ms` (cevap süresi) vardır. Godspeed'de `category` = animacy / likeability, puan 1–5 (sol = 1).
 `time` sütunu UTC'dir.

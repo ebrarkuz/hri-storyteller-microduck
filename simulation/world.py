@@ -53,6 +53,13 @@ SETS = {
            "pitir": (0.0, 10.0, 0.0), "friend": (-0.02, 10.34, -1.0)},
     "S3": {"camera": "cam_S3", "light": "key_S3", "sky": "sunset",
            "pitir": (0.0, -10.0, 0.0), "friend": (0.0, -9.66, -1.0)},
+    # v4, story B: forest -> Bulut's house -> campfire
+    "S4": {"camera": "cam_S4", "light": "key_S4", "sky": "morning",
+           "pitir": (0.0, 30.0, 0.0), "friend": None},
+    "S5": {"camera": "cam_S5", "light": "key_S5", "sky": "noon",
+           "pitir": (0.0, 40.0, 0.0), "friend": (-0.02, 40.34, -1.0)},
+    "S6": {"camera": "cam_S6", "light": "key_S6", "sky": "dusk",
+           "pitir": (0.0, 50.0, 0.0), "friend": (0.0, 50.34, -1.0)},
     "close": {"camera": "cam_close", "light": "key_S1", "sky": "morning",
               "pitir": (0.0, 0.0, 0.0), "friend": None},
 }
@@ -61,6 +68,7 @@ SKY = {   # (zenith, horizon), haze, headlight ambient
     "morning": ((0.60, 0.78, 0.93), (1.00, 0.94, 0.82), (0.98, 0.93, 0.82), (0.42, 0.40, 0.36)),
     "noon":    ((0.47, 0.70, 0.95), (0.90, 0.95, 0.98), (0.90, 0.94, 0.97), (0.45, 0.45, 0.43)),
     "sunset":  ((0.56, 0.55, 0.80), (1.00, 0.74, 0.50), (1.00, 0.78, 0.58), (0.44, 0.36, 0.32)),
+    "dusk":    ((0.20, 0.22, 0.44), (0.86, 0.56, 0.46), (0.62, 0.46, 0.46), (0.34, 0.30, 0.33)),
 }
 # hanging object on the S2 branch tip (world frame) and where it lands
 OBJ_HANG = (-0.24, 10.16, 0.43)
@@ -71,9 +79,13 @@ BALL_R = ip.BALL_RADIUS
 BALL_DX, BALL_DY = ip.BALL_OFFSET_X, ip.BALL_OFFSET_ABS_Y
 BALL_ROLLIN_S, BALL_ROLLIN_FROM = 1.2, 0.45     # rolls in from this far (m) to the robot's side
 BALL_KICK_S, BALL_KICK_D = 1.6, 0.30            # kicked: rolls this far (m) in this time, easing out
+BALL_STOP_BEFORE, BALL_PASS_MAX = 0.08, 0.45     # pass to the friend: stops this short of its feet
 BALL_KICK_ANGLE = math.radians(75)              # ...angled inward (inside-foot pass: towards the other foot's
                                                 # side, in S2 towards the friend) so it stays in shot
 KICK_S = 2.0                                     # kick policy runs this long, then back to velstand
+
+
+FLAMES = ((-0.32, 50.24, 0.05), (-0.30, 50.26, 0.07), (-0.34, 50.22, 0.06))   # = scene_world.xml
 
 
 class RobotFell(RuntimeError):
@@ -283,6 +295,7 @@ class World:
         self.mocap = {mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_BODY, b): int(m.body_mocapid[b])
                       for b in range(m.nbody) if m.body_mocapid[b] >= 0}
         self.cloud0 = {k: self.data.mocap_pos[v].copy() for k, v in self.mocap.items() if k.startswith("cloud")}
+
         self.story_object = story_object
         self.obj_body = {"bell": "obj_bell", "lantern": "obj_lantern"}.get(story_object)
         self.ball_state, self.ball_t0 = "hidden", 0.0
@@ -300,9 +313,23 @@ class World:
         self.fade = 0.0             # 0 = clear, 1 = black (applied to frames)
         self.reset("S1")
 
+    def set_plates(self, plates: dict):
+        """v4: move the cookie plates (mocap plate_<set>_<robot>) to the given (x, y).
+        Used only in the moving video: dancing shifts the robots a few cm, so the plan
+        ("plates") puts each plate where that robot really sits down to peck. In the static
+        video the plates stay at their scene_world.xml spots in front of the home poses."""
+        self._plates = dict(plates)      # reset() re-applies them (mj_resetData clears mocap)
+        self._apply_plates()
+
+    def _apply_plates(self):
+        for name, (x, y) in getattr(self, "_plates", {}).items():
+            mid = self.mocap["plate_" + name]
+            self.data.mocap_pos[mid] = (x, y, self.data.mocap_pos[mid][2])
+
     # ------------------------------------------------------------ setup
     def reset(self, set_name: str = "S1", pitir_pose=None):
         mujoco.mj_resetData(self.model, self.data)
+        self._apply_plates()
         self.model.dof_frictionloss[:] = self._fric0      # BAM rewrites these every step
         self.model.dof_damping[:] = self._damp0
         for r in self.robots.values():
@@ -326,7 +353,7 @@ class World:
         for i in range(m.nlight):
             n = mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_LIGHT, i)
             if n.startswith("key_"):
-                m.light_active[i] = int(n == s["light"])
+                m.light_active[i] = int(n == s["light"] or n.startswith(s["light"] + "_"))
         self.set_sky(s["sky"])
         self.ball_state = "hidden"           # a ball never crosses a cut (plan places it again)
         self.set_name = set_name
@@ -378,10 +405,20 @@ class World:
             self.ball_from = (rest[0] - math.sin(yaw) * side * BALL_ROLLIN_FROM,
                               rest[1] + math.cos(yaw) * side * BALL_ROLLIN_FROM)
         if what == "kicked":
-            side = 1.0 if getattr(self, "ball_foot", "right") == "right" else -1.0   # + = robot's left
-            yaw = self.robots["pitir"].yaw() + side * BALL_KICK_ANGLE
             self.ball_from = self.ball_pos2()
-            self.ball_dir = (math.cos(yaw), math.sin(yaw))
+            self.ball_dist = BALL_KICK_D
+            fr = self.robots.get("friend")
+            if fr is not None and SETS[self.set_name].get("friend") is not None:
+                # a pass: straight to the friend's feet (in shot, and what the story says)
+                fp = fr.pos()
+                dx, dy = fp[0] - self.ball_from[0], fp[1] - self.ball_from[1]
+                d = math.hypot(dx, dy)
+                self.ball_dir = (dx / d, dy / d)
+                self.ball_dist = max(0.10, min(d - BALL_STOP_BEFORE, BALL_PASS_MAX))
+            else:
+                side = 1.0 if getattr(self, "ball_foot", "right") == "right" else -1.0   # + = robot's left
+                yaw = self.robots["pitir"].yaw() + side * BALL_KICK_ANGLE
+                self.ball_dir = (math.cos(yaw), math.sin(yaw))
         self.ball_state, self.ball_t0 = what, self.t
 
     def ball_pos2(self):
@@ -417,7 +454,7 @@ class World:
                 self.ball_state = "rest"
         else:                                                    # kicked
             u = min(tau / BALL_KICK_S, 1.0)
-            s = BALL_KICK_D * (1 - (1 - u) ** 2)
+            s = getattr(self, "ball_dist", BALL_KICK_D) * (1 - (1 - u) ** 2)
             p = (self.ball_from[0] + self.ball_dir[0] * s, self.ball_from[1] + self.ball_dir[1] * s)
         if prev[0] > -100 and d.mocap_pos[mid][2] > 0:
             self._roll(prev, p)
@@ -459,6 +496,13 @@ class World:
             d.mocap_pos[self.mocap[k]] = (p0[0], y, p0[2])
         a = 0.6 * self.t                             # mill blades
         d.mocap_quat[self.mocap["mill_hub"]] = (math.cos(a / 2), math.sin(a / 2), 0, 0)
+        # campfire flames: deterministic flicker (height bob + sway), stars only at dusk
+        for k, (x0, y0, z0) in enumerate(FLAMES):
+            t = self.t
+            dz = 0.010 * math.sin(11.0 * t + 1.7 * k) + 0.006 * math.sin(17.3 * t + 0.9 * k)
+            dx = 0.004 * math.sin(7.1 * t + 2.3 * k)
+            d.mocap_pos[self.mocap[f"flame{k}"]] = (x0 + dx, y0, z0 + dz)
+        d.mocap_pos[self.mocap["stars"]] = (0, 50, 0) if self.set_name == "S6" else (0, 0, -50)
         self._update_object()
 
     # ------------------------------------------------------------ stepping

@@ -13,7 +13,7 @@ from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from engine_world import REvent, StoryRun, WEvent  # noqa: E402
-from plan import plan_story, video_duration  # noqa: E402
+from plan import condition_events, plan_story, video_duration  # noqa: E402
 from story_render import audio_duration  # noqa: E402
 from world import FPS, SETS, World, wrap_angle  # noqa: E402
 from plan import STORIES  # noqa: E402
@@ -26,11 +26,11 @@ def main():
     a = ap.parse_args()
     planned, world_ev, plan, _ = plan_story(a.story)
     dur = round(video_duration(audio_duration(os.path.join(STORIES, f"story_{a.story}.mp3"))) * FPS) / FPS
-    rev = [REvent(p.start, p.gesture, p.robot, p.trigger) for p in planned
-           if a.condition == "moving" or p.robot != "pitir"]
-    wev = [WEvent(x.start, x.kind, x.arg, entrance=x.entrance and a.condition == "moving", foot=x.foot) for x in world_ev]
+    rev, wev = condition_events(planned, world_ev, plan, a.condition)
     fp = next((e for e in rev if e.robot == "pitir"), None)
     w = World(story_object=plan.get("story_object", "bell"), render=False)
+    if a.condition == "moving":
+        w.set_plates(plan.get("plates", {}))
     run = StoryRun(w, plan.get("first_set", "S1"), rev, wev,
                    pitir_entrance=bool(fp and fp.gesture == "giris" and fp.start < 0.05))
     tilt = defaultdict(float)

@@ -1,8 +1,18 @@
 {
- "_info": "v3 plani (hareketli hikaye). Ayrintilar story_A_plan.json'da. Top: S1'de sol ayagin onune yuvarlanir (sol tekme), S2'de sag ayagin onune (sag tekme, Bulut'a dogru).",
+ "_info": "v4 plani. Pitir jesti tetikleyiciden lead_s once baslar (offset verilmisse tetikleyici+offset); friend jestleri ve dunya olaylari offset ile. Iki hikayede Pitir jest dagilimi (20 jest) ve arkadas jest dagilimi (6 jest) birebir ayni. world: cut (sahne gecisi), ball (top: rollin, foot). static kosulda HICBIR robot hareket etmez; top her sette ilk konumunda sabit durur (plan.condition_events). B: orman (S4) -> Bulut'un evi (S5) -> kamp atesi (S6).",
  "lead_s": 0.3,
  "min_gap_s": 0.3,
- "first_set": "S1",
+ "plates": {
+  "S6_pitir": [
+   0.0171,
+   49.9154
+  ],
+  "S6_friend": [
+   -0.0656,
+   50.2882
+  ]
+ },
+ "first_set": "S4",
  "story_object": "none",
  "world": [
   {
@@ -14,9 +24,10 @@
   },
   {
    "kind": "cut",
-   "set": "S2",
+   "set": "S5",
    "trigger": "Öğle vakti",
-   "offset": -1.5
+   "offset": -1.5,
+   "entrance": true
   },
   {
    "kind": "ball",
@@ -27,7 +38,7 @@
   },
   {
    "kind": "cut",
-   "set": "S3",
+   "set": "S6",
    "trigger": "Akşam olunca",
    "offset": -1.5
   }
@@ -40,42 +51,50 @@
   },
   {
    "gesture": "yukari_bakma",
-   "trigger": "serin havasını içine",
-   "offset": 0.5
+   "trigger": "bakmak için başını kaldırdı"
   },
   {
    "gesture": "yere_bakma",
-   "trigger": "eğilip topa dikkatle"
+   "trigger": "eğilip topu dikkatle inceledi"
   },
   {
    "gesture": "heyecan",
-   "trigger": "Sevinçle kıpır kıpır"
+   "trigger": "sevinçle kıpır kıpır oldu"
   },
   {
    "gesture": "tekme_sol",
-   "trigger": "sol ayağıyla"
+   "trigger": "sol ayağıyla vurdu"
   },
   {
    "gesture": "donme",
-   "trigger": "yerinde bir tur"
+   "trigger": "yerinde bir tur döndü"
   },
   {
    "gesture": "uzgun",
-   "trigger": "Başını önüne eğdi"
+   "trigger": "Başını önüne eğdi ve üzgünce"
+  },
+  {
+   "gesture": "oturma",
+   "trigger": "yosunların üstüne oturdu"
+  },
+  {
+   "gesture": "giris",
+   "trigger": "Öğle vakti",
+   "offset": 0.0
   },
   {
    "gesture": "etrafa_bakma",
-   "trigger": "ve etrafına bakındı"
+   "trigger": "etrafına bakındı"
   },
   {
    "gesture": "heyecan",
    "robot": "friend",
-   "trigger": "çok heveslendi",
-   "offset": 0.0
+   "trigger": "heyecanla yerinde hopladı",
+   "offset": -0.3
   },
   {
    "gesture": "bas_hayir",
-   "trigger": "başını iki yana"
+   "trigger": "başını iki yana sallayıp"
   },
   {
    "gesture": "uzgun",
@@ -93,17 +112,23 @@
   },
   {
    "gesture": "selam_arkadas",
-   "trigger": "eğilip selam verdi"
+   "trigger": "dönüp eğilerek özür"
   },
   {
    "gesture": "bak_ve_salla",
    "robot": "friend",
-   "trigger": "eğilip selam verdi",
+   "trigger": "eğilerek özür diledi",
    "offset": 1.4
   },
   {
    "gesture": "tekme_sag",
-   "trigger": "sağ ayağıyla"
+   "trigger": "sağ ayağıyla hafifçe"
+  },
+  {
+   "gesture": "bak_ve_salla",
+   "robot": "friend",
+   "trigger": "Bulut topu durdurup",
+   "offset": 0.0
   },
   {
    "gesture": "bas_sallama",
@@ -117,54 +142,40 @@
   },
   {
    "gesture": "egilme",
-   "trigger": "Pıtır öne eğildi"
+   "trigger": "öne eğilip hayranlıkla"
   },
   {
    "gesture": "yurume_ileri",
-   "trigger": "üç adım ileri yürüdü"
-  },
-  {
-   "gesture": "yere_bakma",
-   "trigger": "örtüye bakıp",
-   "offset": -0.7
+   "trigger": "tıpış tıpış yürüyüp"
   },
   {
    "gesture": "dans",
-   "trigger": "birlikte dans etmeye"
+   "trigger": "birlikte dans ettiler"
   },
   {
    "gesture": "dans",
    "robot": "friend",
-   "trigger": "birlikte dans etmeye",
+   "trigger": "birlikte dans ettiler",
    "offset": -0.3
   },
   {
-   "gesture": "egilme",
-   "trigger": "eğilerek ördeklere"
+   "gesture": "yemek",
+   "trigger": "ateşin başına oturup"
   },
   {
    "gesture": "yemek",
-   "trigger": "örtünün üstüne oturdu"
-  },
-  {
-   "gesture": "bak_ve_salla",
    "robot": "friend",
-   "trigger": "örtünün üstüne oturdu",
-   "offset": 4.5
+   "trigger": "ateşin başına oturup",
+   "offset": -0.3
   },
   {
    "gesture": "yukari_bakma",
-   "trigger": "gökyüzüne baktı",
-   "offset": -0.1
-  },
-  {
-   "gesture": "bas_sallama",
-   "trigger": "başını sallayıp",
-   "offset": 1.6
+   "trigger": "Pıtır gökyüzüne baktı"
   },
   {
    "gesture": "heyecan",
    "trigger": "sevinçle kıpırdandı"
   }
- ]
+ ],
+ "_plates_info": "moving videoda tabaklar robotlarin yemek jestine oturdugu gercek konumun 8.5 cm onune konur (dans robotlari birkac cm kaydirir; olcum: deterministik simulasyon). static'te tabaklar scene_world.xml konumunda."
 }

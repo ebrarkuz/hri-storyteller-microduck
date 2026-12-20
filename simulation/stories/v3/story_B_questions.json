@@ -1,0 +1,75 @@
+{
+ "_info": "Soru kaynagi (v3). Butun sorular hareket anlarini sorar; cevap anlaticinin sesinde de gecer (static grup da duyar), moving grupta robotun hareketi ayrica gosterir. anchor: cevabin gectigi ifade (metinde birebir). tip: amaclanan tur. make_questions.py zamani ve gercek turu kelime zamanlarindan hesaplar.",
+ "questions": [
+  {
+   "q": "Kırmızı top yuvarlanarak gelince Pıtır ne yaptı?",
+   "options": ["Topun üstüne oturdu", "Eğilip topa dikkatle baktı", "Korkup geri kaçtı", "Topa gagasıyla vurdu"],
+   "answer": 1,
+   "anchor": "eğilip topa dikkatle",
+   "tip": "hareket"
+  },
+  {
+   "q": "Pıtır topa ilk kez hangi ayağıyla vurdu?",
+   "options": ["Sol ayağıyla", "Sağ ayağıyla", "Gagasıyla", "İki ayağıyla birden"],
+   "answer": 0,
+   "anchor": "sol ayağıyla",
+   "tip": "hareket"
+  },
+  {
+   "q": "Topa vurduktan sonra Pıtır keyifle ne yaptı?",
+   "options": ["Yere uzandı", "Yerinde bir tur döndü", "Göle koştu", "Gökyüzüne baktı"],
+   "answer": 1,
+   "anchor": "yerinde bir tur",
+   "tip": "hareket"
+  },
+  {
+   "q": "Bulut oynamak isteyince Pıtır ona nasıl karşılık verdi?",
+   "options": ["Başını evet der gibi salladı", "Başını iki yana salladı", "Eğilip selam verdi", "Yerinde döndü"],
+   "answer": 1,
+   "anchor": "başını iki yana",
+   "tip": "hareket"
+  },
+  {
+   "q": "Bulut'un gözleri dolunca Pıtır nasıl düşündü?",
+   "options": ["Merakla başını yana yatırarak", "Gözlerini kapatarak", "Yere oturarak", "Ağaca yaslanarak"],
+   "answer": 0,
+   "anchor": "Merakla başını yana",
+   "tip": "hareket"
+  },
+  {
+   "q": "Pıtır topu Bulut'a hangi ayağıyla vurdu?",
+   "options": ["Sol ayağıyla", "Sağ ayağıyla", "Gagasıyla", "Topu yuvarlayarak verdi"],
+   "answer": 1,
+   "anchor": "sağ ayağıyla",
+   "tip": "hareket"
+  },
+  {
+   "q": "Bulut dans ederken Pıtır ona katılmak için ne yaptı?",
+   "options": ["Üç adım ileri yürüdü", "İki tur döndü", "Zıpladı", "Oturup alkışladı"],
+   "answer": 0,
+   "anchor": "üç adım ileri",
+   "tip": "hareket"
+  },
+  {
+   "q": "Piknikte dansın en sonunda Pıtır ve Bulut ne yaptılar?",
+   "options": ["Eğilip selam verdiler", "Fırıl fırıl bir tur döndüler", "Yere oturdular", "Göle atladılar"],
+   "answer": 1,
+   "anchor": "bir tur döndüler",
+   "tip": "hareket"
+  },
+  {
+   "q": "Pıtır ördeklere nasıl teşekkür etti?",
+   "options": ["Başını sallayarak", "Eğilerek", "Kıpır kıpır olarak", "Yerinde dönerek"],
+   "answer": 1,
+   "anchor": "eğilerek ördeklere",
+   "tip": "hareket"
+  },
+  {
+   "q": "Pıtır örtünün üstüne oturunca ne yaptı?",
+   "options": ["Çöreğini Bulut'la paylaştı", "Uyudu", "Topunu sakladı", "Şarkı söyledi"],
+   "answer": 0,
+   "anchor": "çöreğini Bulut'la",
+   "tip": "hareket"
+  }
+ ]
+}

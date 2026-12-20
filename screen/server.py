@@ -34,7 +34,7 @@ TYPES = {
 }
 CSV_COLUMNS = ["participant", "group", "experimenter", "session", "story", "condition",
                "block", "item", "text", "response", "response_index", "correct",
-               "category", "order", "rt_ms", "time"]
+               "category", "kategori", "jest", "shown_position", "order", "rt_ms", "time"]
 
 
 def inside(base, relative):

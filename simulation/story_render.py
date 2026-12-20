@@ -30,7 +30,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from engine import FFMPEG, VideoWriter, media_info, mux_audio  # noqa: E402
 from engine_world import REvent, StoryRun, WEvent  # noqa: E402
-from plan import LEAD_IN_S, STORIES, plan_story, set_at, video_duration  # noqa: E402
+from plan import LEAD_IN_S, STORIES, condition_events, plan_story, set_at, video_duration  # noqa: E402
 from world import FPS, STORY_DIR, RobotFell, World  # noqa: E402
 
 OUT = os.path.join(STORY_DIR, "out")
@@ -73,9 +73,7 @@ def render(story: str, condition: str, audio: str | None = None, words: str | No
     duration = n_frames / FPS
     planned, world_ev, plan, _ = plan_story(story, words, plan, strict=strict)
     write_csv(os.path.join(out_dir, f"{story}_gestures.csv"), planned, world_ev, plan)
-    rev = [REvent(p.start, p.gesture, p.robot, p.trigger) for p in planned
-           if condition == "moving" or p.robot != "pitir"]
-    wev = [WEvent(x.start, x.kind, x.arg, entrance=x.entrance and condition == "moving", foot=x.foot) for x in world_ev]
+    rev, wev = condition_events(planned, world_ev, plan, condition)
     first_pitir = next((e for e in rev if e.robot == "pitir"), None)
     entrance = bool(first_pitir and first_pitir.gesture == "giris" and first_pitir.start < 0.05)
     print(f"[{story}/{condition}] audio {a_dur:.2f} s -> video {duration:.2f} s ({n_frames} frames), "
@@ -83,6 +81,8 @@ def render(story: str, condition: str, audio: str | None = None, words: str | No
           f"gestures, {len(wev)} world events")
 
     world = World(story_object=plan.get("story_object", "bell"))
+    if condition == "moving":
+        world.set_plates(plan.get("plates", {}))
     tmp = os.path.join(out_dir, f"_{story}_{condition}_silent.mp4")
     w = VideoWriter(tmp, world.width, world.height)
     t0 = time.time()

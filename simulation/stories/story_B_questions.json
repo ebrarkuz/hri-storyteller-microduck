@@ -1,75 +1,167 @@
 {
- "_info": "Soru kaynagi (v3). Butun sorular hareket anlarini sorar; cevap anlaticinin sesinde de gecer (static grup da duyar), moving grupta robotun hareketi ayrica gosterir. anchor: cevabin gectigi ifade (metinde birebir). tip: amaclanan tur. make_questions.py zamani ve gercek turu kelime zamanlarindan hesaplar.",
+ "_info": "v4 soru kaynagi. tip: hareket (cevap Pitir'in jestiyle gosterilir ve seste gecer), hareketsiz (hicbir robot hareket etmezken yalnizca seste gecer, her hareketten >= 1 sn), neden (neden-sonuc), sira (olay sirasi; anchor yok, ekranda en sonda), anafikir (ana fikir; anchor yok, ekranda en son). kategori ve jest yalnizca hareket sorularinda. Iki hikayede tur sayilari ayni: 5 hareket, 5 hareketsiz, 2 neden, 2 sira, 1 anafikir. Yanlis siklar videoda Pitir'in yaptigi hicbir hareketi anlatmaz. Ekran siklari katilimciya gore karistirir (sira sorularinda olaylarin sirasi sik icinde degismez).",
  "questions": [
   {
-   "q": "Kırmızı top yuvarlanarak gelince Pıtır ne yaptı?",
-   "options": ["Topun üstüne oturdu", "Eğilip topa dikkatle baktı", "Korkup geri kaçtı", "Topa gagasıyla vurdu"],
-   "answer": 1,
-   "anchor": "eğilip topa dikkatle",
-   "tip": "hareket"
+   "q": "\"Bu top artık benim!\" dedikten sonra Pıtır topla ne yaptı?",
+   "options": [
+    "Topu çalıların arasına sakladı",
+    "Topu gagasına alıp taşıdı",
+    "Topu Bulut'a götürdü",
+    "Ayağıyla vurup uzaklara yolladı"
+   ],
+   "answer": 3,
+   "anchor": "sol ayağıyla vurdu",
+   "tip": "hareket",
+   "kategori": "bacak",
+   "jest": "tekme_sol"
   },
   {
-   "q": "Pıtır topa ilk kez hangi ayağıyla vurdu?",
-   "options": ["Sol ayağıyla", "Sağ ayağıyla", "Gagasıyla", "İki ayağıyla birden"],
-   "answer": 0,
-   "anchor": "sol ayağıyla",
-   "tip": "hareket"
-  },
-  {
-   "q": "Topa vurduktan sonra Pıtır keyifle ne yaptı?",
-   "options": ["Yere uzandı", "Yerinde bir tur döndü", "Göle koştu", "Gökyüzüne baktı"],
-   "answer": 1,
-   "anchor": "yerinde bir tur",
-   "tip": "hareket"
-  },
-  {
-   "q": "Bulut oynamak isteyince Pıtır ona nasıl karşılık verdi?",
-   "options": ["Başını evet der gibi salladı", "Başını iki yana salladı", "Eğilip selam verdi", "Yerinde döndü"],
-   "answer": 1,
-   "anchor": "başını iki yana",
-   "tip": "hareket"
-  },
-  {
-   "q": "Bulut'un gözleri dolunca Pıtır nasıl düşündü?",
-   "options": ["Merakla başını yana yatırarak", "Gözlerini kapatarak", "Yere oturarak", "Ağaca yaslanarak"],
-   "answer": 0,
+   "q": "Pıtır topun üstündeki notu hatırlarken ne yaptı?",
+   "options": [
+    "Gözlerini kapadı",
+    "Takla attı",
+    "Merakla başını yana eğdi",
+    "Ayağını yere vurdu"
+   ],
+   "answer": 2,
    "anchor": "Merakla başını yana",
-   "tip": "hareket"
+   "tip": "hareket",
+   "kategori": "bas",
+   "jest": "kafa_egme"
   },
   {
-   "q": "Pıtır topu Bulut'a hangi ayağıyla vurdu?",
-   "options": ["Sol ayağıyla", "Sağ ayağıyla", "Gagasıyla", "Topu yuvarlayarak verdi"],
+   "q": "Pıtır, Bulut'tan nasıl özür diledi?",
+   "options": [
+    "Ona sarılarak",
+    "Ona dönüp eğilerek",
+    "Ona çiçek vererek",
+    "Ona şarkı söyleyerek"
+   ],
    "answer": 1,
-   "anchor": "sağ ayağıyla",
-   "tip": "hareket"
+   "anchor": "eğilerek özür diledi",
+   "tip": "hareket",
+   "kategori": "vucut",
+   "jest": "selam_arkadas"
   },
   {
-   "q": "Bulut dans ederken Pıtır ona katılmak için ne yaptı?",
-   "options": ["Üç adım ileri yürüdü", "İki tur döndü", "Zıpladı", "Oturup alkışladı"],
+   "q": "Topun üstündeki notta ne yazıyordu?",
+   "options": [
+    "Bu top, en hızlı koşanındır",
+    "Bu top, orman halkınındır",
+    "Bu top, paylaşmayı bilenlerindir",
+    "Bu top, Bulut'undur"
+   ],
+   "answer": 2,
+   "anchor": "paylaşmayı bilenlerindir",
+   "tip": "hareketsiz"
+  },
+  {
+   "q": "Tek başına oynarken Pıtır ne düşündü?",
+   "options": [
+    "Topun çok ağır olduğunu",
+    "Eve dönmesi gerektiğini",
+    "Çok acıktığını",
+    "Oyunu birlikte oynayacak kimsesi olmadığını"
+   ],
+   "answer": 3,
+   "anchor": "birlikte oynayacak kimsem yok",
+   "tip": "hareketsiz"
+  },
+  {
+   "q": "Pıtır, Bulut'un evine geldiğinde Bulut ne yapıyordu?",
+   "options": [
+    "Tek başına oturup kuşları dinliyordu",
+    "Topla oynuyordu",
+    "Bahçeyi suluyordu",
+    "Uyuyordu"
+   ],
    "answer": 0,
-   "anchor": "üç adım ileri",
-   "tip": "hareket"
+   "anchor": "çatıdaki kuşları dinliyordu",
+   "tip": "hareketsiz"
   },
   {
-   "q": "Piknikte dansın en sonunda Pıtır ve Bulut ne yaptılar?",
-   "options": ["Eğilip selam verdiler", "Fırıl fırıl bir tur döndüler", "Yere oturdular", "Göle atladılar"],
+   "q": "Bulut topu görünce Pıtır'a ne sordu?",
+   "options": [
+    "Topu nereden bulduğunu",
+    "Kendisinin de oynayıp oynayamayacağını",
+    "Topun kimin olduğunu",
+    "Akşam kamp ateşine gelip gelmeyeceğini"
+   ],
    "answer": 1,
-   "anchor": "bir tur döndüler",
-   "tip": "hareket"
+   "anchor": "Ben de oynayabilir miyim",
+   "tip": "hareketsiz"
   },
   {
-   "q": "Pıtır ördeklere nasıl teşekkür etti?",
-   "options": ["Başını sallayarak", "Eğilerek", "Kıpır kıpır olarak", "Yerinde dönerek"],
-   "answer": 1,
-   "anchor": "eğilerek ördeklere",
-   "tip": "hareket"
+   "q": "Akşam ateşin yanındaki sepette ne vardı?",
+   "options": [
+    "Kiraz ve elma",
+    "Peynirli börek",
+    "Havuçlu kek",
+    "Ballı çörekler"
+   ],
+   "answer": 3,
+   "anchor": "ballı çörekler",
+   "tip": "hareketsiz"
   },
   {
-   "q": "Pıtır örtünün üstüne oturunca ne yaptı?",
-   "options": ["Çöreğini Bulut'la paylaştı", "Uyudu", "Topunu sakladı", "Şarkı söyledi"],
+   "q": "Pıtır neden Bulut'tan özür dilemeye karar verdi?",
+   "options": [
+    "Bulut'u üzdüğünü görüp topun üstündeki notu hatırladığı için",
+    "Bulut ona kızdığı için",
+    "Topunu kaybettiği için",
+    "Bulut'un annesi öyle istediği için"
+   ],
    "answer": 0,
-   "anchor": "çöreğini Bulut'la",
-   "tip": "hareket"
+   "anchor": "topun üstündeki notu hatırladı",
+   "tip": "neden"
+  },
+  {
+   "q": "Hikâyenin sonunda Pıtır neden mutluydu?",
+   "options": [
+    "Paylaşınca oyunun daha güzel olduğunu öğrendiği için",
+    "Topu geri aldığı için",
+    "Dans yarışmasını kazandığı için",
+    "Çok çörek yediği için"
+   ],
+   "answer": 0,
+   "anchor": "notun ne demek istediğini",
+   "tip": "neden"
+  },
+  {
+   "q": "Olaylar hikâyede hangi sırayla oldu?",
+   "options": [
+    "Bulut'a hayır dedi → Topu buldu → Özür diledi → Çöreği paylaştılar",
+    "Topu buldu → Özür diledi → Bulut'a hayır dedi → Çöreği paylaştılar",
+    "Topu buldu → Bulut'a hayır dedi → Özür diledi → Çöreği paylaştılar",
+    "Topu buldu → Bulut'a hayır dedi → Çöreği paylaştılar → Özür diledi"
+   ],
+   "answer": 2,
+   "anchor": null,
+   "tip": "sira"
+  },
+  {
+   "q": "Bulut'un evinin önünde olaylar hangi sırayla oldu?",
+   "options": [
+    "Bulut'un gözleri doldu → Bulut oynamak istedi → Pıtır topu Bulut'a vurdu",
+    "Bulut oynamak istedi → Bulut'un gözleri doldu → Pıtır topu Bulut'a vurdu",
+    "Pıtır topu Bulut'a vurdu → Bulut oynamak istedi → Bulut'un gözleri doldu",
+    "Bulut oynamak istedi → Pıtır topu Bulut'a vurdu → Bulut'un gözleri doldu"
+   ],
+   "answer": 1,
+   "anchor": null,
+   "tip": "sira"
+  },
+  {
+   "q": "Bu hikâyenin ana fikri nedir?",
+   "options": [
+    "Paylaşınca oyun da mutluluk da büyür",
+    "Bulduğumuz şeyi hemen saklamalıyız",
+    "Tek başına oynamak en eğlencelisidir",
+    "Notları okumak zaman kaybıdır"
+   ],
+   "answer": 0,
+   "anchor": null,
+   "tip": "anafikir"
   }
  ]
 }

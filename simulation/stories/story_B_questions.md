@@ -2,134 +2,161 @@
 
 Otomatik üretildi (`story/make_questions.py`). Kaynak: `story_B_questions.json`. Zamanlar **videonun** zaman çizgisine göredir (baştaki 1 sn sessizlik dahil); hareket penceresi = jest başlangıcı −1 sn … +3 sn.
 
-**Dağılım:** 10 hareket anı / 0 hareketsiz an
+**Soru tipleri:** hareket 3, hareketsiz 5, neden 2, sira 2, anafikir 1 · tüm hareket/hareketsiz anlar doğrulandı
 
-### 1. Kırmızı top yuvarlanarak gelince Pıtır ne yaptı?
+### 1. "Bu top artık benim!" dedikten sonra Pıtır topla ne yaptı?
 
-- A) Topun üstüne oturdu
-- B) Eğilip topa dikkatle baktı  ✔
-- C) Korkup geri kaçtı
-- D) Topa gagasıyla vurdu
+- A) Topu çalıların arasına sakladı
+- B) Topu gagasına alıp taşıdı
+- C) Topu Bulut'a götürdü
+- D) Ayağıyla vurup uzaklara yolladı  ✔
 
-Doğru cevap: **B** · Tür: **hareket** · Geçtiği an: **13.5–14.4 sn** ("eğilip topa dikkatle") · `yere_bakma` jesti penceresinde
+Doğru cevap: **D** · Soru tipi: **hareket** · An: **hareket** · Geçtiği an: **31.9–32.8 sn** ("sol ayağıyla vurdu") · `tekme_sol` jesti penceresinde
 
-### 2. Pıtır topa ilk kez hangi ayağıyla vurdu?
+### 2. Pıtır topun üstündeki notu hatırlarken ne yaptı?
 
-- A) Sol ayağıyla  ✔
-- B) Sağ ayağıyla
-- C) Gagasıyla
-- D) İki ayağıyla birden
+- A) Gözlerini kapadı
+- B) Takla attı
+- C) Merakla başını yana eğdi  ✔
+- D) Ayağını yere vurdu
 
-Doğru cevap: **A** · Tür: **hareket** · Geçtiği an: **21.1–21.6 sn** ("sol ayağıyla") · `tekme_sol` jesti penceresinde
+Doğru cevap: **C** · Soru tipi: **hareket** · An: **hareket** · Geçtiği an: **102.2–103.0 sn** ("Merakla başını yana") · `kafa_egme` jesti penceresinde
 
-### 3. Topa vurduktan sonra Pıtır keyifle ne yaptı?
+### 3. Pıtır, Bulut'tan nasıl özür diledi?
 
-- A) Yere uzandı
-- B) Yerinde bir tur döndü  ✔
-- C) Göle koştu
-- D) Gökyüzüne baktı
+- A) Ona sarılarak
+- B) Ona dönüp eğilerek  ✔
+- C) Ona çiçek vererek
+- D) Ona şarkı söyleyerek
 
-Doğru cevap: **B** · Tür: **hareket** · Geçtiği an: **26.3–26.9 sn** ("yerinde bir tur") · `donme` jesti penceresinde
+Doğru cevap: **B** · Soru tipi: **hareket** · An: **hareket** · Geçtiği an: **106.0–107.0 sn** ("eğilerek özür diledi") · `selam_arkadas` jesti penceresinde
 
-### 4. Bulut oynamak isteyince Pıtır ona nasıl karşılık verdi?
+### 4. Topun üstündeki notta ne yazıyordu?
 
-- A) Başını evet der gibi salladı
-- B) Başını iki yana salladı  ✔
-- C) Eğilip selam verdi
-- D) Yerinde döndü
+- A) Bu top, en hızlı koşanındır
+- B) Bu top, orman halkınındır
+- C) Bu top, paylaşmayı bilenlerindir  ✔
+- D) Bu top, Bulut'undur
 
-Doğru cevap: **B** · Tür: **hareket** · Geçtiği an: **50.4–51.0 sn** ("başını iki yana") · `bas_hayir` jesti penceresinde
+Doğru cevap: **C** · Soru tipi: **hareketsiz** · An: **hareketsiz** · Geçtiği an: **23.6–24.6 sn** ("paylaşmayı bilenlerindir") · en yakın hareket: `heyecan`, 1.2 sn uzakta
 
-### 5. Bulut'un gözleri dolunca Pıtır nasıl düşündü?
+### 5. Tek başına oynarken Pıtır ne düşündü?
 
-- A) Merakla başını yana yatırarak  ✔
-- B) Gözlerini kapatarak
-- C) Yere oturarak
-- D) Ağaca yaslanarak
+- A) Topun çok ağır olduğunu
+- B) Eve dönmesi gerektiğini
+- C) Çok acıktığını
+- D) Oyunu birlikte oynayacak kimsesi olmadığını  ✔
 
-Doğru cevap: **A** · Tür: **hareket** · Geçtiği an: **59.0–59.8 sn** ("Merakla başını yana") · `sasirma` jesti penceresinde
+Doğru cevap: **D** · Soru tipi: **hareketsiz** · An: **hareketsiz** · Geçtiği an: **51.9–53.1 sn** ("birlikte oynayacak kimsem yok") · en yakın hareket: `oturma`, 2.3 sn uzakta
 
-### 6. Pıtır topu Bulut'a hangi ayağıyla vurdu?
+### 6. Pıtır, Bulut'un evine geldiğinde Bulut ne yapıyordu?
 
-- A) Sol ayağıyla
-- B) Sağ ayağıyla  ✔
-- C) Gagasıyla
-- D) Topu yuvarlayarak verdi
+- A) Tek başına oturup kuşları dinliyordu  ✔
+- B) Topla oynuyordu
+- C) Bahçeyi suluyordu
+- D) Uyuyordu
 
-Doğru cevap: **B** · Tür: **hareket** · Geçtiği an: **71.8–72.4 sn** ("sağ ayağıyla") · `tekme_sag` jesti penceresinde
+Doğru cevap: **A** · Soru tipi: **hareketsiz** · An: **hareketsiz** · Geçtiği an: **81.3–82.4 sn** ("çatıdaki kuşları dinliyordu") · en yakın hareket: `heyecan (arkadas)`, 1.3 sn uzakta
 
-### 7. Bulut dans ederken Pıtır ona katılmak için ne yaptı?
+### 7. Bulut topu görünce Pıtır'a ne sordu?
 
-- A) Üç adım ileri yürüdü  ✔
-- B) İki tur döndü
-- C) Zıpladı
-- D) Oturup alkışladı
+- A) Topu nereden bulduğunu
+- B) Kendisinin de oynayıp oynayamayacağını  ✔
+- C) Topun kimin olduğunu
+- D) Akşam kamp ateşine gelip gelmeyeceğini
 
-Doğru cevap: **A** · Tür: **hareket** · Geçtiği an: **89.1–89.6 sn** ("üç adım ileri") · `yurume_ileri` jesti penceresinde
+Doğru cevap: **B** · Soru tipi: **hareketsiz** · An: **hareketsiz** · Geçtiği an: **87.9–88.8 sn** ("Ben de oynayabilir miyim") · en yakın hareket: `bas_hayir`, 1.7 sn uzakta
 
-### 8. Piknikte dansın en sonunda Pıtır ve Bulut ne yaptılar?
+### 8. Akşam ateşin yanındaki sepette ne vardı?
 
-- A) Eğilip selam verdiler
-- B) Fırıl fırıl bir tur döndüler  ✔
-- C) Yere oturdular
-- D) Göle atladılar
+- A) Kiraz ve elma
+- B) Peynirli börek
+- C) Havuçlu kek
+- D) Ballı çörekler  ✔
 
-Doğru cevap: **B** · Tür: **hareket** · Geçtiği an: **112.5–113.1 sn** ("bir tur döndüler") · `dans` jesti penceresinde
+Doğru cevap: **D** · Soru tipi: **hareketsiz** · An: **hareketsiz** · Geçtiği an: **148.5–149.1 sn** ("ballı çörekler") · en yakın hareket: `dans`, 1.1 sn uzakta
 
-### 9. Pıtır ördeklere nasıl teşekkür etti?
+### 9. Pıtır neden Bulut'tan özür dilemeye karar verdi?
 
-- A) Başını sallayarak
-- B) Eğilerek  ✔
-- C) Kıpır kıpır olarak
-- D) Yerinde dönerek
+- A) Bulut'u üzdüğünü görüp topun üstündeki notu hatırladığı için  ✔
+- B) Bulut ona kızdığı için
+- C) Topunu kaybettiği için
+- D) Bulut'un annesi öyle istediği için
 
-Doğru cevap: **B** · Tür: **hareket** · Geçtiği an: **119.9–120.7 sn** ("eğilerek ördeklere") · `egilme` jesti penceresinde
+Doğru cevap: **A** · Soru tipi: **neden** · An: **hareket** · Geçtiği an: **103.2–104.5 sn** ("topun üstündeki notu hatırladı") · `kafa_egme` jesti penceresinde
 
-### 10. Pıtır örtünün üstüne oturunca ne yaptı?
+### 10. Hikâyenin sonunda Pıtır neden mutluydu?
 
-- A) Çöreğini Bulut'la paylaştı  ✔
-- B) Uyudu
-- C) Topunu sakladı
-- D) Şarkı söyledi
+- A) Paylaşınca oyunun daha güzel olduğunu öğrendiği için  ✔
+- B) Topu geri aldığı için
+- C) Dans yarışmasını kazandığı için
+- D) Çok çörek yediği için
 
-Doğru cevap: **A** · Tür: **hareket** · Geçtiği an: **123.9–124.4 sn** ("çöreğini Bulut'la") · `yemek` jesti penceresinde
+Doğru cevap: **A** · Soru tipi: **neden** · An: **hareket** · Geçtiği an: **182.5–183.4 sn** ("notun ne demek istediğini") · `yukari_bakma` jesti penceresinde
+
+### 11. Olaylar hikâyede hangi sırayla oldu?
+
+- A) Bulut'a hayır dedi → Topu buldu → Özür diledi → Çöreği paylaştılar
+- B) Topu buldu → Özür diledi → Bulut'a hayır dedi → Çöreği paylaştılar
+- C) Topu buldu → Bulut'a hayır dedi → Özür diledi → Çöreği paylaştılar  ✔
+- D) Topu buldu → Bulut'a hayır dedi → Çöreği paylaştılar → Özür diledi
+
+Doğru cevap: **C** · Soru tipi: **sira**
+
+### 12. Bulut'un evinin önünde olaylar hangi sırayla oldu?
+
+- A) Bulut'un gözleri doldu → Bulut oynamak istedi → Pıtır topu Bulut'a vurdu
+- B) Bulut oynamak istedi → Bulut'un gözleri doldu → Pıtır topu Bulut'a vurdu  ✔
+- C) Pıtır topu Bulut'a vurdu → Bulut oynamak istedi → Bulut'un gözleri doldu
+- D) Bulut oynamak istedi → Pıtır topu Bulut'a vurdu → Bulut'un gözleri doldu
+
+Doğru cevap: **B** · Soru tipi: **sira**
+
+### 13. Bu hikâyenin ana fikri nedir?
+
+- A) Paylaşınca oyun da mutluluk da büyür  ✔
+- B) Bulduğumuz şeyi hemen saklamalıyız
+- C) Tek başına oynamak en eğlencelisidir
+- D) Notları okumak zaman kaybıdır
+
+Doğru cevap: **A** · Soru tipi: **anafikir**
 
 ## Zaman çizelgesi
 
-Pıtır jestleri yalnızca *hareketli* videoda; arkadaş jestleri ve sahne olayları **iki videoda da** var.
+Bütün jestler (Pıtır ve Bulut) ve top yalnızca *hareketli* videoda; *hareketsiz* videoda hiçbir robot kıpırdamaz, top her sette ilk konumunda durur. Sahne geçişleri iki videoda da var.
 
 | olay | robot | başlangıç | bitiş | pencere | tetikleyici |
 |---|---|---|---|---|---|
 | giris | pitir | 0.0 | 7.5 | -1.0–3.0 | (video basi) |
-| yukari_bakma | pitir | 8.3 | 11.3 | 7.3–11.3 | serin havasını içine |
-| nesne: rollin | dünya | 10.6 | 10.6 | — | yuvarlanarak geldi |
-| yere_bakma | pitir | 13.2 | 16.2 | 12.2–16.2 | eğilip topa dikkatle |
-| heyecan | pitir | 17.5 | 19.9 | 16.5–20.5 | Sevinçle kıpır kıpır |
-| tekme_sol | pitir | 20.8 | 25.3 | 19.8–23.8 | sol ayağıyla |
-| donme | pitir | 26.0 | 32.5 | 25.0–29.0 | yerinde bir tur |
-| uzgun | pitir | 33.1 | 36.3 | 32.1–36.1 | Başını önüne eğdi |
-| sahne geçişi → S2 | dünya | 38.6 | 40.0 | — | Öğle vakti |
-| etrafa_bakma | pitir | 41.9 | 45.5 | 40.9–44.9 | ve etrafına bakındı |
-| heyecan | friend | 47.5 | 49.9 | — | çok heveslendi |
-| bas_hayir | pitir | 50.1 | 52.3 | 49.1–53.1 | başını iki yana |
-| uzgun | friend | 53.6 | 56.8 | — | gözleri doldu |
-| sasirma | pitir | 56.1 | 58.1 | 55.1–59.1 | görünce çok şaşırdı |
-| kafa_egme | pitir | 58.7 | 60.9 | 57.7–61.7 | Merakla başını yana |
-| selam_arkadas | pitir | 63.7 | 66.9 | 62.7–66.7 | eğilip selam verdi |
-| bak_ve_salla | friend | 65.4 | 68.4 | — | eğilip selam verdi |
-| nesne: rollin | dünya | 68.1 | 68.1 | — | topu yere bıraktı |
-| tekme_sag | pitir | 71.5 | 76.0 | 70.5–74.5 | sağ ayağıyla |
-| bas_sallama | pitir | 76.7 | 78.9 | 75.7–79.7 | Pıtır başını salladı |
-| dans | friend | 80.8 | 92.8 | — | olduğu yerde dans |
-| egilme | pitir | 85.4 | 87.9 | 84.4–88.4 | Pıtır öne eğildi |
-| yurume_ileri | pitir | 88.8 | 98.3 | 87.8–91.8 | üç adım ileri yürüdü |
-| sahne geçişi → S3 | dünya | 98.6 | 100.0 | — | Akşam olunca |
-| yere_bakma | pitir | 103.0 | 106.0 | 102.0–106.0 | örtüye bakıp |
-| dans | friend | 106.5 | 118.5 | — | birlikte dans etmeye |
-| dans | pitir | 106.5 | 118.5 | 105.5–109.5 | birlikte dans etmeye |
-| egilme | pitir | 119.6 | 122.1 | 118.6–122.6 | eğilerek ördeklere |
-| yemek | pitir | 122.4 | 133.4 | 121.4–125.4 | örtünün üstüne oturdu |
-| bak_ve_salla | friend | 127.2 | 130.2 | — | örtünün üstüne oturdu |
-| yukari_bakma | pitir | 134.0 | 137.0 | 133.0–137.0 | gökyüzüne baktı |
-| bas_sallama | pitir | 137.5 | 139.7 | 136.5–140.5 | başını sallayıp |
-| heyecan | pitir | 142.4 | 144.8 | 141.4–145.4 | sevinçle kıpırdandı |
+| yukari_bakma | pitir | 10.6 | 13.6 | 9.6–13.6 | bakmak için başını kaldırdı |
+| ball: rollin | dünya | 13.8 | 13.8 | — | yuvarlanarak geldi |
+| yere_bakma | pitir | 18.9 | 21.9 | 17.9–21.9 | eğilip topu dikkatle inceledi |
+| heyecan | pitir | 26.8 | 29.2 | 25.8–29.8 | sevinçle kıpır kıpır oldu |
+| tekme_sol | pitir | 31.6 | 36.1 | 30.6–34.6 | sol ayağıyla vurdu |
+| donme | pitir | 38.2 | 44.7 | 37.2–41.2 | yerinde bir tur döndü |
+| uzgun | pitir | 45.9 | 49.1 | 44.9–48.9 | Başını önüne eğdi ve üzgünce |
+| oturma | pitir | 56.4 | 64.9 | 55.4–59.4 | yosunların üstüne oturdu |
+| sahne geçişi → S5 | dünya | 65.6 | 67.0 | — | Öğle vakti |
+| giris | pitir | 67.1 | 74.6 | 66.1–70.1 | Öğle vakti |
+| etrafa_bakma | pitir | 75.0 | 78.5 | 74.0–78.0 | etrafına bakındı |
+| heyecan | friend | 83.7 | 86.1 | — | heyecanla yerinde hopladı |
+| bas_hayir | pitir | 91.6 | 93.8 | 90.6–94.6 | başını iki yana sallayıp |
+| uzgun | friend | 95.5 | 98.7 | — | gözleri doldu |
+| sasirma | pitir | 98.0 | 100.0 | 97.0–101.0 | görünce çok şaşırdı |
+| kafa_egme | pitir | 101.9 | 104.1 | 100.9–104.9 | Merakla başını yana |
+| selam_arkadas | pitir | 105.5 | 108.7 | 104.5–108.5 | dönüp eğilerek özür |
+| bak_ve_salla | friend | 107.4 | 110.4 | — | eğilerek özür diledi |
+| ball: rollin | dünya | 110.1 | 110.1 | — | topu yere bıraktı |
+| tekme_sag | pitir | 113.6 | 118.1 | 112.6–116.6 | sağ ayağıyla hafifçe |
+| bak_ve_salla | friend | 117.2 | 120.2 | — | Bulut topu durdurup |
+| bas_sallama | pitir | 120.3 | 122.5 | 119.3–123.3 | Pıtır başını salladı |
+| dans | friend | 124.9 | 136.9 | — | olduğu yerde dans |
+| egilme | pitir | 127.0 | 129.5 | 126.0–130.0 | öne eğilip hayranlıkla |
+| yurume_ileri | pitir | 129.8 | 139.3 | 128.8–132.8 | tıpış tıpış yürüyüp |
+| sahne geçişi → S6 | dünya | 140.9 | 142.3 | — | Akşam olunca |
+| dans | friend | 151.3 | 163.3 | — | birlikte dans ettiler |
+| dans | pitir | 151.3 | 163.3 | 150.3–154.3 | birlikte dans ettiler |
+| yemek | friend | 166.5 | 177.5 | — | ateşin başına oturup |
+| yemek | pitir | 166.5 | 177.5 | 165.5–169.5 | ateşin başına oturup |
+| yukari_bakma | pitir | 180.6 | 183.6 | 179.6–183.6 | Pıtır gökyüzüne baktı |
+| heyecan | pitir | 184.9 | 187.3 | 183.9–187.9 | sevinçle kıpırdandı |
