@@ -117,22 +117,53 @@ async function loggerStatus() {
 }
 
 // ---------- saving ----------
+// Every save sends the whole state, so the latest one is all that matters.
+// It is also kept in the browser (localStorage) until the server confirms it:
+// if the server is down, it is retried every 5 s, and a copy left over from a
+// crashed or closed tab is sent on the next setup page (sendLeftovers).
+const BACKUP = "microduck_kayit_";
+let retryTimer = null;
+
+async function postSave(body) {
+  const r = await fetch("/api/save", {
+    method: "POST", headers: { "Content-Type": "application/json" }, body,
+  });
+  if (!r.ok) throw new Error(await r.text());
+}
+
 async function save(stage) {
   state.last_stage = stage;
   state.saved_at = now();
   const warn = document.getElementById("savewarn");
+  const body = JSON.stringify({ file_id: state.file_id, state, rows });
+  const key = BACKUP + state.file_id;
+  try { localStorage.setItem(key, body); } catch { /* storage full: the server copy still counts */ }
   try {
-    const r = await fetch("/api/save", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ file_id: state.file_id, state, rows }),
-    });
-    if (!r.ok) throw new Error(await r.text());
+    await postSave(body);
+    if (localStorage.getItem(key) === body) localStorage.removeItem(key);  // a newer copy stays
     warn.hidden = true;
+    clearTimeout(retryTimer);
+    retryTimer = null;
   } catch (e) {
-    warn.textContent = `KAYIT YAPILAMADI (${stage}): ekran sunucusu açık mı? ${e}`;
+    warn.textContent = `KAYIT YAPILAMADI (${stage}): ekran sunucusu açık mı? Cevaplar tarayıcıda saklanıyor, `
+      + `5 sn'de bir yeniden deneniyor. ${e}`;
     warn.hidden = false;
+    if (!retryTimer) retryTimer = setTimeout(() => { retryTimer = null; save(state.last_stage); }, 5000);
   }
+}
+
+// Copies of earlier sessions that never reached the server (tab closed while
+// the server was down). Returns how many were sent now.
+async function sendLeftovers() {
+  let sent = 0;
+  for (const key of Object.keys(localStorage).filter((k) => k.startsWith(BACKUP))) {
+    try {
+      await postSave(localStorage.getItem(key));
+      localStorage.removeItem(key);
+      sent++;
+    } catch { /* still unreachable: keep it for next time */ }
+  }
+  return sent;
 }
 
 // ---------- building blocks ----------
@@ -260,6 +291,12 @@ function setup() {
       }
     });
 
+    // Answers of an earlier session that never reached the server go out now.
+    const leftovers = h("p", { class: "hint" });
+    sendLeftovers().then((n) => {
+      if (n) leftovers.textContent = `Önceki oturumlardan sunucuya ulaşmamış ${n} kayıt şimdi kaydedildi.`;
+    });
+
     let polling = true, cameraState = null;
     (async () => {
       while (polling) {
@@ -298,7 +335,9 @@ function setup() {
       if (!/^P\d+$/.test(p) && !confirm(`"${p}" P01 biçiminde değil, analize girmez. Deneme oturumu olarak devam edilsin mi?`)) return;
       const existing = await (await fetch(`/api/exists?participant=${encodeURIComponent(p)}`)).json();
       if (existing.files.length && !confirm(`${p} için zaten kayıt var:\n${existing.files.join("\n")}\n\nYine de devam edilsin mi?`)) return;
-      const s = cameraState;
+      // Ask now: the 1 s poll above can be a moment behind a camera that just opened.
+      let s = cameraState;
+      try { s = await (await fetch("/api/admin/camera")).json(); } catch { /* keep the last poll */ }
       const reachable = !!(s && s.reachable);
       if (!reachable && !confirm("Kamera programı açık değil. Kamerasız devam edilsin mi? (Yalnızca deneme için)")) return;
       if (s && s.ours && s.participant !== p) { err.textContent = `Kamera ${s.participant} koduyla açık. Kamerayı yeniden başlatın.`; return; }
@@ -313,8 +352,7 @@ function setup() {
       state.sessions = GROUPS[group.value].map(([story, condition], i) => ({
         session: i + 1, story, condition, video: videoFile(story, condition),
       }));
-      // From here on the experimenter area needs the PIN again.
-      await fetch("/api/admin/lock", { method: "POST" });
+      document.getElementById("top")?.remove();  // the participant sees no menu
       try { await document.documentElement.requestFullscreen(); } catch { /* F11 also works */ }
       resolve();
     });
@@ -327,10 +365,8 @@ function setup() {
       h("label", {}, "Deneyci"), who,
       h("label", {}, "Kamera"), cam, camOut,
       h("div", { class: "actions left" }, camBtn),
-      h("p", { class: "hint" }, "Oturum başlayınca deneyci bölümü kilitlenir (PIN ile açılır). "
-        + "Katılımcı çekilmek isterse: Ctrl+Shift+Q."),
-      err, h("div", { class: "actions" },
-        h("button", { onclick: async () => { polling = false; await stopCamera(); location.href = "/"; } }, "Geri"), start)));
+      h("p", { class: "hint" }, "Katılımcı çekilmek isterse: Ctrl+Shift+Q."), leftovers,
+      err, h("div", { class: "actions" }, start)));
   });
 }
 
@@ -438,6 +474,7 @@ async function quiz(s) {
       response_index: answer, shown_position: shown, correct, category: q.tip,
       kategori: q.kategori || "", jest: q.jest || "", order: k + 1, rt_ms: rt,
     });
+    await save(`quiz_${s.session}_${k + 1}`);  // after every answer: a crash loses at most one
   }
   s.quiz_correct = s.quiz.reduce((sum, x) => sum + x.correct, 0);
   // H1 total: every question except the main idea one (12 in v4; main idea reported apart)
@@ -575,7 +612,9 @@ function ending(aborted = false) {
     h("h1", {}, aborted ? "Oturum durduruldu" : C.texts.end_title),
     ...paras(aborted ? ["Katılımınız için teşekkür ederiz."] : [...C.texts.debrief_body, ...C.texts.end_body]),
     h("p", { class: "hint" }, `Kayıt: data/responses/${state.file_id}.json · Kamera kapatıldı.`),
-    h("div", { class: "actions" }, h("button", { onclick: () => { location.href = "/"; } }, "Deneyci bölümüne dön (PIN)"))));
+    h("div", { class: "actions" },
+      h("button", { onclick: () => { location.href = "/#/katilimcilar"; } }, "Sonuçlara git"),
+      h("button", { class: "primary", onclick: () => { location.href = "/session"; } }, "Yeni deney başlat"))));
 }
 
 // Participant withdraws: experimenter presses Ctrl+Shift+Q.
@@ -591,8 +630,14 @@ document.addEventListener("keydown", async (e) => {
   ending(true);
 });
 
+// Leaving the setup page (menu links) must not leave the camera running.
+window.addEventListener("pagehide", () => {
+  if (!state.started_at) navigator.sendBeacon("/api/camera/stop");
+});
+
 window.addEventListener("beforeunload", (e) => {
-  if (state.started_at && !state.finished_at) { e.preventDefault(); e.returnValue = ""; }
+  // Also while a save is still waiting for the server (retryTimer).
+  if ((state.started_at && !state.finished_at) || retryTimer) { e.preventDefault(); e.returnValue = ""; }
 });
 
 async function main() {

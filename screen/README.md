@@ -2,10 +2,10 @@
 
 İki bölümlü yerel site (internete çıkmaz):
 
-- **Deneyci bölümü** (`/`, PIN ile): yeni deney başlatma, katılımcı listesi, her katılımcının
+- **Deneyci bölümü** (`/`): yeni deney başlatma, katılımcı listesi, her katılımcının
   cevapları ve kamera (MediaPipe) sonuçları, hareketli–hareketsiz karşılaştırması.
 - **Katılımcı oturumu** (`/session`): videoları plandaki sırayla oynatır, soruları ve anketi
-  gösterir, cevapları kaydeder. Oturum başlayınca deneyci bölümü kilitlenir.
+  gösterir, cevapları kaydeder.
 
 Kamera programını (`perception.logger`, Musab) site kendisi aynı kodla başlatır ve oturum bitince
 kapatır; ayrı terminal gerekmez. Ek paket gerekmez, repodaki `.venv` yeterli.
@@ -17,16 +17,15 @@ Tek terminal, repo kökünde (gün boyunca açık kalabilir):
 .\.venv\Scripts\python.exe -m screen.server --open
 ```
 
-Terminal **deneyci PIN'ini** yazar (ilk açılışta rastgele üretilir, `data/admin_pin.txt` içinde durur;
-değiştirmek için bu dosyayı düzenleyip sunucuyu yeniden başlatın). Chrome'da `http://127.0.0.1:8780`
-açılır, PIN'i girin. Her katılımcı için:
+Chrome'da `http://127.0.0.1:8780` açılır (şifre yok; site yalnızca bu bilgisayardan açılabilir).
+Her katılımcı için:
 
 1. "Yeni deney başlat" → kodu (P01), grubu (G1–G4) ve deneyciyi seçin.
 2. **Kamerayı başlat** → birkaç saniye sonra "Kamera açık (P01), yüz görünüyor" yazısını görün.
 3. "Oturumu başlat" → ekran tam ekrana geçer, katılımcıya bırakın.
 4. Akış (`ANKET.md`): onam → demografik → kalibrasyon (ses kontrolü) videosu → 1. hikâye → 13 soru (12 + ana fikir; sıra soruları sonda, ana fikir en sonda; soru ve şık sırası katılımcıya göre karışık) → zihinsel çaba (1–9) ve ilgi (1–7) → robot anketi ("turuncu robot (Pıtır)") + kontrol → 1 dk mola → 2. hikâye → aynı adımlar → kapanış (tercih, neden, hikâyeyi daha önce duydu mu, ses/görüntü sorunu, çalışmanın amacı tahmini) → teşekkür ve çalışmanın amacı.
    Kalibrasyon videosunda ve molada 15 sn sonra "Atla" düğmesi çıkar. Hikâye videoları atlanamaz.
-5. Bitince kamera kendiliğinden kapanır. "Deneyci bölümüne dön" → PIN → sonuçlar listede.
+5. Bitince kamera kendiliğinden kapanır. "Deneyci bölümüne dön" → sonuçlar listede.
 
 Kamera açılmazsa ekranda kamera programının çıktısı görünür (çoğunlukla kamerayı başka bir program
 kullanıyordur). Programın tam çıktısı: `data/logs/<kod>_<saat>.txt`.
@@ -67,7 +66,18 @@ Her deneyci 8 katılımcısından her gruba 2 kişi koyar.
 
 ## Kayıtlar
 
-`data/responses/<kod>_<tarih_saat>.json` ve `.csv` (her aşamadan sonra güncellenir; `data/` git'e gitmez).
+`data/responses/<kod>_<tarih_saat>.json` ve `.csv` (her sayfadan ve her hikâye sorusundan sonra
+güncellenir; `data/` git'e gitmez).
+
+**Veri kaybına karşı:**
+- Ekran her kaydın bir kopyasını tarayıcıda da tutar. Sunucuya ulaşılamazsa ekranın altında kırmızı
+  uyarı çıkar ve kayıt 5 sn'de bir yeniden denenir; sunucu dönünce kendiliğinden gider. Sekme o sırada
+  kapandıysa kopya bir sonraki "Yeni deney" sayfasında gönderilir.
+- Katılımcılar sayfasındaki **Veri** sütunu bitmiş her oturumu kontrol eder: bütün hikâye soruları,
+  çaba/ilgi, Godspeed, kontrol ve kapanış soruları, kalibrasyon, iki videonun kamera kaydı ve yüzün
+  görünme oranı. Eksik varsa `✗ N eksik` yazar; katılımcı sayfasında ne eksik olduğu listelenir.
+- Bütün veri yalnızca bu bilgisayarın `data/` klasöründedir: her deney gününün sonunda `data/`
+  klasörünü bir USB belleğe ya da okul hesabındaki bir klasöre kopyalayın.
 CSV'de her cevap bir satırdır: `block` = consent / demographics / quiz / effort / godspeed / control / closing. Quiz satırlarında `response_index` JSON'daki şık numarasıdır (karıştırmadan bağımsız), `shown_position` ekranda gösterilen sıradır; `category` = soru tipi (hareket / hareketsiz / neden / sira / anafikir), `kategori` ve `jest` hareket anı sorularında doludur.
 Hikâye sorularında `correct` (1/0), `category` (hareket / hareketsiz), `order` (gösterilme sırası) ve
 `rt_ms` (cevap süresi) vardır. Godspeed'de `category` = animacy / likeability, puan 1–5 (sol = 1).

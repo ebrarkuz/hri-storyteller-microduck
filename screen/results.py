@@ -72,11 +72,12 @@ def stimuli(story):
     if words_path.exists() and q_path.exists():
         words = json.loads(words_path.read_text(encoding="utf-8"))["words"]
         for k, q in enumerate(json.loads(q_path.read_text(encoding="utf-8"))["questions"], 1):
-            times = [s + PAD_S for s in phrase_starts(words, q["anchor"])]
+            # Order and main-idea questions have no single moment in the video.
+            times = [s + PAD_S for s in phrase_starts(words, q["anchor"])] if q.get("anchor") else []
             # When the phrase is said twice, take the time Pitir acts it out.
             during = [t for t in times if any(g["start"] - 1 <= t <= g["end"] for g in gestures)]
             questions.append({"id": f"{story}_q{k}", "q": q["q"], "options": q["options"],
-                              "answer": q["answer"], "anchor": q["anchor"],
+                              "answer": q["answer"], "anchor": q.get("anchor"),
                               "time": (during or times or [None])[0]})
     return {"gestures": gestures, "questions": questions}
 
@@ -200,12 +201,89 @@ def status_of(state):
     return "durduruldu" if state.get("aborted") else "bitti" if state.get("finished_at") else "yarım"
 
 
+TIPS = {  # question type in Ebrar's questions.json -> label (v4: 3/5/2/2/1)
+    "hareket": "hareket anı", "hareketsiz": "hareketsiz an", "neden": "neden",
+    "sira": "sıra", "anafikir": "ana fikir",
+}
+
+
+def quiz_scores(quiz):
+    """Correct counts: all but the main-idea question (H1 total, as the screen
+    saves it), and per question type."""
+    main = [q for q in quiz if q.get("tip") != "anafikir"]
+    scores = {"quiz_main": sum(q["correct"] for q in main) if main else None,
+              "quiz_main_total": len(main) or None, "by_tip": {}}
+    for tip in TIPS:
+        part = [q for q in quiz if q.get("tip") == tip]
+        scores[f"quiz_{tip}"] = sum(q["correct"] for q in part) if part else None
+        if part:
+            scores["by_tip"][tip] = [scores[f"quiz_{tip}"], len(part)]
+    return scores
+
+
+def missing_of(state, sessions, log):
+    """What a finished session should contain but does not. Blocks that the
+    screen version of that session did not have yet (effort, closing: v2) are
+    not asked for. Unfinished sessions are reported by their status instead."""
+    if status_of(state) != "bitti":
+        return []
+    content = json.loads(CONTENT.read_text(encoding="utf-8"))
+    v2 = state.get("version", 1) >= 2
+    camera = state.get("camera", {})
+    out = []
+    if not state.get("consent_at"):
+        out.append("Onam saati kayıtlı değil.")
+    answered = state.get("demographics") or {}
+    if v2 and any(q["id"] not in answered for q in content["demographics"]):  # v1 asked other items
+        out.append("Demografik sorular eksik.")
+    if not camera.get("skipped"):
+        if not camera.get("calibrated"):
+            out.append("Kalibrasyon başarısız.")
+        if log is None:
+            out.append("Kamera kaydı bulunamadı.")
+        failed = [e for e in state.get("events", []) if not e.get("ok")]
+        if failed:
+            out.append(f"{len(failed)} video/kalibrasyon olayı kamera programına ulaşmadı.")
+    effort_ids = [it["id"] for it in content.get("effort", {}).get("items", [])]
+    for s, summary in zip(state.get("sessions", []), sessions):
+        tag = f"{s['session']}. video"
+        if not s.get("video_ended_at"):
+            out.append(f"{tag}: video sonuna kadar izlenmedi.")
+        shown, given = len(s.get("quiz_order", [])), len(s.get("quiz", []))
+        if not shown or given < shown:
+            out.append(f"{tag}: hikâye soruları {given}/{shown or '?'} cevaplı.")
+        if v2 and any(i not in (s.get("effort") or {}) for i in effort_ids):
+            out.append(f"{tag}: zihinsel çaba / ilgi eksik.")
+        if sum(v is not None for v in (s.get("godspeed") or {}).values()) < len(content["godspeed"]["items"]):
+            out.append(f"{tag}: robot anketi eksik.")
+        control = s.get("control") or {}
+        if control.get("movement") is None or (s["condition"] == "gesture" and control.get("fit") is None):
+            out.append(f"{tag}: kontrol soruları eksik.")
+        if log is not None and not camera.get("skipped"):
+            a = summary["attention"]
+            if a is None:
+                out.append(f"{tag}: kamera kaydında bu video yok.")
+            elif a["face_share"] < a["min_face_share"]:
+                out.append(f"{tag}: yüz sürenin yalnızca %{round(100 * a['face_share'])} kadarında göründü "
+                           "(kamera analizine girmez).")
+    if not state.get("preference"):
+        out.append("Tercih sorusu eksik.")
+    if v2:
+        closing = state.get("closing") or {}
+        if not closing.get("heard_before") or not closing.get("av_problem"):
+            out.append("Kapanış soruları eksik.")
+    return out
+
+
 def overview(state, logs, with_series=False):
     log, matched_by = match_log(state, logs)
     log_info = playbacks(log["path"]) if log else None
     warnings = []
-    if log is None and not state.get("camera", {}).get("skipped"):
-        warnings.append("Kamera kaydı bulunamadı.")
+    closing = state.get("closing") or {}
+    if closing.get("heard_before") == "Evet":
+        warnings.append("Hikâyelerden birini daha önce duymuş (o hikâyenin verisi ayrıca incelenmeli).")
+    if closing.get("av_problem") == "Evet":
+        warnings.append(f"Ses/görüntü sorunu bildirdi: {closing.get('av_detail') or '(açıklama yok)'}")
     if matched_by == "saat":
         warnings.append(f"Kamera kaydının kodu farklı ({log['code']}); başlama saatine göre eşleştirildi.")
     if state["participant"] != state["participant"].upper():
@@ -220,10 +298,15 @@ def overview(state, logs, with_series=False):
         sessions.append({
             "session": s["session"], "story": s["story"], "condition": s["condition"],
             "video": s.get("video"), "watched": bool(s.get("video_ended_at")),
-            "quiz_correct": s.get("quiz_correct"), "quiz_total": len(s.get("quiz", [])) or None,
+            # Counted from the answers: a quiz cut short has no saved total.
+            "quiz_correct": sum(q["correct"] for q in s.get("quiz", [])) if s.get("quiz") else None,
+            "quiz_total": len(s.get("quiz", [])) or None,
             "animacy": s.get("animacy_mean"), "likeability": s.get("likeability_mean"),
             "movement": (s.get("control") or {}).get("movement"),
             "fit": (s.get("control") or {}).get("fit"),
+            "effort": (s.get("effort") or {}).get("effort"),
+            "interest": (s.get("effort") or {}).get("interest"),
+            **quiz_scores(s.get("quiz", [])),
             "attention": attention_of(s, log, with_series),
             "video_changed": changed,
         })
@@ -236,7 +319,7 @@ def overview(state, logs, with_series=False):
         "camera": {"log": log["path"].name if log else None, "matched_by": matched_by,
                    "calibrated": bool(log_info and log_info["calibrated"]),
                    "skipped": bool(state.get("camera", {}).get("skipped"))},
-        "sessions": sessions, "warnings": warnings,
+        "sessions": sessions, "warnings": warnings, "missing": missing_of(state, sessions, log),
     }
 
 
@@ -274,6 +357,7 @@ def detail(data_dir, file_id):
             options = item.get("options") or (q_now.get("options") if q_now.get("q") == text else None)
             quiz.append({
                 "id": item["id"], "order": item["order"], "q": text, "tip": item.get("tip"),
+                "tip_label": TIPS.get(item.get("tip"), item.get("tip") or ""), "jest": item.get("jest", ""),
                 "given": row.get("response") or (options[item["answer"]] if options else None),
                 "correct_text": options[item["correct_answer"]] if options else None,
                 "correct": item["correct"], "rt_ms": item.get("rt_ms"),
@@ -292,6 +376,11 @@ def detail(data_dir, file_id):
         "comment": state.get("comment", ""),
         "consent_at": state.get("consent_at"),
         "break_s": state.get("break_s"),
+        # Closing questions (v2 screen): text key in content.json -> key in state["closing"]
+        "closing": [{"q": content["texts"][text_key], "a": state["closing"].get(key)}
+                    for text_key, key in (("heard_q", "heard_before"), ("av_q", "av_problem"),
+                                          ("av_detail_q", "av_detail"), ("purpose_q", "purpose_guess"))
+                    if text_key in content["texts"]] if state.get("closing") else [],
         "calibration": state.get("camera", {}),
     })
     return clean(result)
@@ -299,7 +388,11 @@ def detail(data_dir, file_id):
 
 # ---------- gesture vs static ----------
 MEASURES = [  # key, label, scale, source
-    ("quiz_correct", "Doğru cevap (13 üzerinden)", 1, "answers"),
+    ("quiz_main", "Doğru cevap, ana fikir hariç (12)", 1, "answers"),
+    ("quiz_hareket", "Doğru: hareket anı soruları (3)", 1, "answers"),
+    ("quiz_hareketsiz", "Doğru: hareketsiz an soruları (5)", 1, "answers"),
+    ("effort", "Zihinsel çaba (1–9)", 1, "answers"),
+    ("interest", "İlgi (1–7)", 1, "answers"),
     ("animacy", "Canlılık (1–5)", 1, "answers"),
     ("likeability", "Sevimlilik (1–5)", 1, "answers"),
     ("movement", "Ne kadar hareket etti (1–5)", 1, "answers"),
@@ -333,6 +426,7 @@ def compare(data_dir, everyone=False):
             if r["block"] == "quiz" and r["correct"] != "":
                 key = (r["item"], r["text"])
                 entry = items.setdefault(key, {"id": r["item"], "q": r["text"],
+                                               "tip": TIPS.get(r.get("category"), r.get("category", "")),
                                                "gesture": [0, 0], "static": [0, 0]})
                 entry[r["condition"]][0] += int(r["correct"])
                 entry[r["condition"]][1] += 1
