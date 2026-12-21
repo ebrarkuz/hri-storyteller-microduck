@@ -15,6 +15,7 @@ import csv
 import json
 import re
 import threading
+import time
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -56,18 +57,42 @@ def inside(base, relative):
     return path if path.is_relative_to(base.resolve()) and path.is_file() else None
 
 
+SAVE_LOCK = threading.Lock()  # one save at a time
+
+
+def replace(tmp, target, tries=30):
+    """tmp -> target. Windows refuses for a moment while another program
+    (Defender, the search indexer) still has the file just written open: retry."""
+    for attempt in range(tries):
+        try:
+            return tmp.replace(target)
+        except PermissionError:
+            if attempt == tries - 1:
+                raise
+            time.sleep(0.1)
+
+
 def save(file_id, state, rows):
-    folder = responses_dir()
-    folder.mkdir(parents=True, exist_ok=True)
-    target = folder / f"{file_id}.json"
-    tmp = target.with_suffix(".json.tmp")
-    tmp.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
-    tmp.replace(target)
-    # utf-8-sig so that Excel shows Turkish letters correctly.
-    with (folder / f"{file_id}.csv").open("w", newline="", encoding="utf-8-sig") as file:
-        writer = csv.DictWriter(file, fieldnames=CSV_COLUMNS, extrasaction="ignore")
-        writer.writeheader()
-        writer.writerows(rows)
+    """The JSON is the record; the CSV is the same answers for Excel. A CSV that
+    cannot be written (open in Excel, which locks it) does not fail the save:
+    it is written again with the next one."""
+    with SAVE_LOCK:
+        folder = responses_dir()
+        folder.mkdir(parents=True, exist_ok=True)
+        target = folder / f"{file_id}.json"
+        tmp = folder / f"{file_id}.json.tmp"
+        tmp.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
+        replace(tmp, target)
+        sheet, sheet_tmp = folder / f"{file_id}.csv", folder / f"{file_id}.csv.tmp"
+        try:
+            # utf-8-sig so that Excel shows Turkish letters correctly.
+            with sheet_tmp.open("w", newline="", encoding="utf-8-sig") as file:
+                writer = csv.DictWriter(file, fieldnames=CSV_COLUMNS, extrasaction="ignore")
+                writer.writeheader()
+                writer.writerows(rows)
+            replace(sheet_tmp, sheet, tries=5)
+        except OSError as error:
+            print(f"UYARI: {sheet.name} yazilamadi (Excel'de acik olabilir); JSON kaydedildi: {error}")
     return target
 
 

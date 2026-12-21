@@ -335,7 +335,9 @@ function setup() {
       if (!/^P\d+$/.test(p) && !confirm(`"${p}" P01 biçiminde değil, analize girmez. Deneme oturumu olarak devam edilsin mi?`)) return;
       const existing = await (await fetch(`/api/exists?participant=${encodeURIComponent(p)}`)).json();
       if (existing.files.length && !confirm(`${p} için zaten kayıt var:\n${existing.files.join("\n")}\n\nYine de devam edilsin mi?`)) return;
-      const s = cameraState;
+      // Ask now: the 1 s poll above can be a moment behind a camera that just opened.
+      let s = cameraState;
+      try { s = await (await fetch("/api/admin/camera")).json(); } catch { /* keep the last poll */ }
       const reachable = !!(s && s.reachable);
       if (!reachable && !confirm("Kamera programı açık değil. Kamerasız devam edilsin mi? (Yalnızca deneme için)")) return;
       if (s && s.ours && s.participant !== p) { err.textContent = `Kamera ${s.participant} koduyla açık. Kamerayı yeniden başlatın.`; return; }
