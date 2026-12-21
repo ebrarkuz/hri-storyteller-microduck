@@ -439,6 +439,43 @@ async function story(s, index) {
   await save(`video_${s.session}`);
 }
 
+// Short sound so the participant hears that the time is up.
+function beep(audio) {
+  const osc = audio.createOscillator(), gain = audio.createGain();
+  osc.frequency.value = 880;
+  gain.gain.value = 0.2;
+  osc.connect(gain).connect(audio.destination);
+  osc.onended = () => audio.close();
+  osc.start();
+  osc.stop(audio.currentTime + 0.6);
+}
+
+// Distraction task between video and questions (instead of the plan's math task):
+// count backwards aloud until the signal, so the story cannot be rehearsed.
+async function distraction(s, index) {
+  const T = C.texts, seconds = T.distraction_seconds;
+  const body = T.distraction_body[index];
+  await page({ title: T.distraction_title, body: paras(body), next: T.distraction_button });
+  const audio = new AudioContext();  // right after the click, so the browser lets it play
+  const started_at = now();
+  await new Promise((resolve) => {
+    let left = seconds;
+    const counter = h("div", { class: "countdown" }, left);
+    const timer = setInterval(() => {
+      if (state.aborted) { clearInterval(timer); return; }  // keep the "stopped" page
+      left -= 1;
+      counter.textContent = left;
+      if (left <= 0) { clearInterval(timer); resolve(); }
+    }, 1000);
+    show(h("div", { class: "panel" }, h("h1", {}, T.distraction_title), ...paras(body), counter));
+  });
+  beep(audio);
+  s.distraction = { seconds, started_at, ended_at: now() };
+  addRow(s, "distraction", "countback", body[0], `${seconds} sn`);
+  await save(`distraction_${s.session}`);
+  await page({ title: T.distraction_done });
+}
+
 async function quiz(s) {
   const data = await (await fetch(`/api/questions/${s.story}`)).json();
   const questions = data.questions.map((q, k) => ({ ...q, id: `${s.story}_q${k + 1}` }));
@@ -534,10 +571,10 @@ async function survey(s) {
   await save(`survey_${s.session}`);
 }
 
-// 60 s break; "Atla" becomes available after 15 s.
+// 60 s break; "Atla" becomes available after 5 s.
 function rest() {
   return new Promise((resolve) => {
-    const total = 60, skipAfter = 15;
+    const total = 60, skipAfter = 5;
     let left = total;
     const counter = h("div", { class: "countdown" }, "1:00");
     const btn = h("button", { class: "primary", disabled: true }, "Atla");
@@ -651,6 +688,7 @@ async function main() {
   for (const [i, s] of state.sessions.entries()) {
     if (state.aborted) return;
     await story(s, i);
+    await distraction(s, i);
     await quiz(s);
     await effort(s);
     await survey(s);

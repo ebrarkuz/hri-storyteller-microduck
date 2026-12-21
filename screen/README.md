@@ -23,8 +23,8 @@ Her katılımcı için:
 1. "Yeni deney başlat" → kodu (P01), grubu (G1–G4) ve deneyciyi seçin.
 2. **Kamerayı başlat** → birkaç saniye sonra "Kamera açık (P01), yüz görünüyor" yazısını görün.
 3. "Oturumu başlat" → ekran tam ekrana geçer, katılımcıya bırakın.
-4. Akış (`ANKET.md`): onam → demografik → kalibrasyon (ses kontrolü) videosu → 1. hikâye → 13 soru (12 + ana fikir; sıra soruları sonda, ana fikir en sonda; soru ve şık sırası katılımcıya göre karışık) → zihinsel çaba (1–9) ve ilgi (1–7) → robot anketi ("turuncu robot (Pıtır)") + kontrol → 1 dk mola → 2. hikâye → aynı adımlar → kapanış (tercih, neden, hikâyeyi daha önce duydu mu, ses/görüntü sorunu, çalışmanın amacı tahmini) → teşekkür ve çalışmanın amacı.
-   Kalibrasyon videosunda ve molada 15 sn sonra "Atla" düğmesi çıkar. Hikâye videoları atlanamaz.
+4. Akış (`ANKET.md`): onam → demografik → kalibrasyon (ses kontrolü) videosu → 1. hikâye → 20 sn geriye sayma (ara görev, ses işaretiyle biter) → 13 soru (12 + ana fikir; sıra soruları sonda, ana fikir en sonda; soru ve şık sırası katılımcıya göre karışık) → zihinsel çaba (1–9) ve ilgi (1–7) → robot anketi ("turuncu robot (Pıtır)") + kontrol → 1 dk mola → 2. hikâye → aynı adımlar → kapanış (tercih, neden, hikâyeyi daha önce duydu mu, ses/görüntü sorunu, çalışmanın amacı tahmini) → teşekkür ve çalışmanın amacı.
+   "Atla" düğmesi kalibrasyon videosunda 15 sn, molada 5 sn sonra çıkar. Hikâye videoları atlanamaz.
 5. Bitince kamera kendiliğinden kapanır. "Deneyci bölümüne dön" → sonuçlar listede.
 
 Kamera açılmazsa ekranda kamera programının çıktısı görünür (çoğunlukla kamerayı başka bir program
@@ -78,7 +78,7 @@ güncellenir; `data/` git'e gitmez).
   görünme oranı. Eksik varsa `✗ N eksik` yazar; katılımcı sayfasında ne eksik olduğu listelenir.
 - Bütün veri yalnızca bu bilgisayarın `data/` klasöründedir: her deney gününün sonunda `data/`
   klasörünü bir USB belleğe ya da okul hesabındaki bir klasöre kopyalayın.
-CSV'de her cevap bir satırdır: `block` = consent / demographics / quiz / effort / godspeed / control / closing. Quiz satırlarında `response_index` JSON'daki şık numarasıdır (karıştırmadan bağımsız), `shown_position` ekranda gösterilen sıradır; `category` = soru tipi (hareket / hareketsiz / neden / sira / anafikir), `kategori` ve `jest` hareket anı sorularında doludur.
+CSV'de her cevap bir satırdır: `block` = consent / demographics / distraction / quiz / effort / godspeed / control / closing. Quiz satırlarında `response_index` JSON'daki şık numarasıdır (karıştırmadan bağımsız), `shown_position` ekranda gösterilen sıradır; `category` = soru tipi (hareket / hareketsiz / neden / sira / anafikir), `kategori` ve `jest` hareket anı sorularında doludur.
 Hikâye sorularında `correct` (1/0), `category` (hareket / hareketsiz), `order` (gösterilme sırası) ve
 `rt_ms` (cevap süresi) vardır. Godspeed'de `category` = animacy / likeability, puan 1–5 (sol = 1).
 `time` sütunu UTC'dir.

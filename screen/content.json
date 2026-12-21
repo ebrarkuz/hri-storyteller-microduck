@@ -25,6 +25,20 @@
    "Şimdi bir hikâye izleyeceksiniz. Video yaklaşık 3 dakika sürer.",
    "Hazır olduğunuzda başlatın."
   ],
+  "distraction_title": "Kısa bir ara görev",
+  "distraction_body": [
+   [
+    "Düğmeye bastıktan sonra 100'den geriye üçer üçer, yüksek sesle sayın: 100, 97, 94, …",
+    "Ses işaretini duyana kadar saymaya devam edin."
+   ],
+   [
+    "Düğmeye bastıktan sonra 90'dan geriye üçer üçer, yüksek sesle sayın: 90, 87, 84, …",
+    "Ses işaretini duyana kadar saymaya devam edin."
+   ]
+  ],
+  "distraction_button": "Saymaya başla",
+  "distraction_done": "Süre doldu, durabilirsiniz.",
+  "distraction_seconds": 20,
   "quiz_title": "Hikâyeyle ilgili sorular",
   "quiz_body": [
    "Şimdi az önce dinlediğiniz hikâyeyle ilgili {n} soru göreceksiniz.",

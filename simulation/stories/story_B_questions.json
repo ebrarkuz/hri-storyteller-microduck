@@ -142,10 +142,10 @@
   {
    "q": "Bulut'un evinin önünde olaylar hangi sırayla oldu?",
    "options": [
-    "Bulut'un gözleri doldu → Bulut oynamak istedi → Pıtır topu Bulut'a vurdu",
-    "Bulut oynamak istedi → Bulut'un gözleri doldu → Pıtır topu Bulut'a vurdu",
-    "Pıtır topu Bulut'a vurdu → Bulut oynamak istedi → Bulut'un gözleri doldu",
-    "Bulut oynamak istedi → Pıtır topu Bulut'a vurdu → Bulut'un gözleri doldu"
+    "Bulut'un gözleri doldu → Bulut oynamak istedi → Pıtır topu Bulut'a doğru yuvarladı",
+    "Bulut oynamak istedi → Bulut'un gözleri doldu → Pıtır topu Bulut'a doğru yuvarladı",
+    "Pıtır topu Bulut'a doğru yuvarladı → Bulut oynamak istedi → Bulut'un gözleri doldu",
+    "Bulut oynamak istedi → Pıtır topu Bulut'a doğru yuvarladı → Bulut'un gözleri doldu"
    ],
    "answer": 1,
    "anchor": null,

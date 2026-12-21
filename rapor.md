@@ -52,22 +52,23 @@ Sonuç sayfası (`screen/results.py`) ve özet tablosu (`screen/summary.py`) jes
 şu an yalnız 3 hareket sorusundan hesaplıyor; 5 soruya çıkarılacak. `ANKET.md`'deki
 açıklama da buna göre güncellenecek.
 
-## 2. Ara görev (karar verildi)
+## 2. Ara görev (karar verildi, ekrana eklendi)
 
-Proposal'daki matematik görevi yerine, her videodan sonra sorulardan önce **deneyci
-kısa bir sözlü dikkat dağıtma görevi** verecek.
+Proposal'daki matematik görevi yerine, her videodan sonra sorulardan önce katılımcı
+**20 saniye boyunca yüksek sesle geriye sayar**. Görev ekranda gösterilir.
 
 - **Amaç:** hikâyenin sonunun akılda tekrar edilip kolayca hatırlanmasını engellemek.
-- **Ne zaman:** video bitince açılan "Hikâyeyle ilgili sorular" ekranında, **Başla**
-  düğmesine basılmadan önce. Ekranda kod değişikliği gerekmiyor.
-- **Sabit olmalı:** üç deneyci, bütün katılımcılar ve iki oturumda aynı tür görev ve
-  aynı süre (30 sn).
-- **Metin:**
-  - 1. videodan sonra: "Lütfen 100'den geriye üçer üçer sayın."
-  - 2. videodan sonra: "Lütfen 90'dan geriye üçer üçer sayın."
-- Cevaplar kaydedilmez, puanlanmaz.
-- **Raporda:** "Matematik görevi yerine, oturumu kısaltmak için deneyicinin verdiği
-  30 saniyelik geriye sayma görevi kullanılmıştır."
+- **Akış:** video biter → görev ekranı → "Saymaya başla" → 20 sn geri sayım → ses
+  işareti → sorular.
+- **Sabit:** bütün katılımcılarda aynı; ekran süreyi kendisi tutar.
+  - 1. videodan sonra 100'den geriye üçer üçer.
+  - 2. videodan sonra 90'dan geriye üçer üçer.
+- Cevaplar (sayma) kaydedilmez, puanlanmaz; yalnız görevin yapıldığı saat kaydedilir.
+- Deneyci katılımcının gerçekten saydığını duymalı.
+- **Mola:** iki hikâye arasındaki mola en çok 1 dk; katılımcı 5 sn sonra atlayabilir.
+  Gerçekte kullanılan süre kayda geçer (`break_s`); raporda ortalaması yazılacak.
+- **Raporda:** "Matematik görevi yerine, her videodan sonra 20 saniyelik sözlü geriye
+  sayma görevi (üçer üçer) kullanılmıştır."
 
 ## 3. Arkadaş robot ve top (karar verildi: videolar değişmeyecek)
 

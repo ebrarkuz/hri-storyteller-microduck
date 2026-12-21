@@ -253,10 +253,10 @@ Uygulama notları:
 **12. Bulut'un evinin önünde olaylar hangi sırayla oldu?**  
 *Olay sırası*
 
-- A) Bulut'un gözleri doldu → Bulut oynamak istedi → Pıtır topu Bulut'a vurdu
-- B) Bulut oynamak istedi → Bulut'un gözleri doldu → Pıtır topu Bulut'a vurdu  ✔
-- C) Pıtır topu Bulut'a vurdu → Bulut oynamak istedi → Bulut'un gözleri doldu
-- D) Bulut oynamak istedi → Pıtır topu Bulut'a vurdu → Bulut'un gözleri doldu
+- A) Bulut'un gözleri doldu → Bulut oynamak istedi → Pıtır topu Bulut'a doğru yuvarladı
+- B) Bulut oynamak istedi → Bulut'un gözleri doldu → Pıtır topu Bulut'a doğru yuvarladı  ✔
+- C) Pıtır topu Bulut'a doğru yuvarladı → Bulut oynamak istedi → Bulut'un gözleri doldu
+- D) Bulut oynamak istedi → Pıtır topu Bulut'a doğru yuvarladı → Bulut'un gözleri doldu
 
 **13. Bu hikâyenin ana fikri nedir?**  
 *Ana fikir (ayrı raporlanır, toplam 12'ye girmez)*

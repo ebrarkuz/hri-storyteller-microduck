@@ -105,10 +105,10 @@ Doğru cevap: **C** · Soru tipi: **sira**
 
 ### 12. Bulut'un evinin önünde olaylar hangi sırayla oldu?
 
-- A) Bulut'un gözleri doldu → Bulut oynamak istedi → Pıtır topu Bulut'a vurdu
-- B) Bulut oynamak istedi → Bulut'un gözleri doldu → Pıtır topu Bulut'a vurdu  ✔
-- C) Pıtır topu Bulut'a vurdu → Bulut oynamak istedi → Bulut'un gözleri doldu
-- D) Bulut oynamak istedi → Pıtır topu Bulut'a vurdu → Bulut'un gözleri doldu
+- A) Bulut'un gözleri doldu → Bulut oynamak istedi → Pıtır topu Bulut'a doğru yuvarladı
+- B) Bulut oynamak istedi → Bulut'un gözleri doldu → Pıtır topu Bulut'a doğru yuvarladı  ✔
+- C) Pıtır topu Bulut'a doğru yuvarladı → Bulut oynamak istedi → Bulut'un gözleri doldu
+- D) Bulut oynamak istedi → Pıtır topu Bulut'a doğru yuvarladı → Bulut'un gözleri doldu
 
 Doğru cevap: **B** · Soru tipi: **sira**
 
