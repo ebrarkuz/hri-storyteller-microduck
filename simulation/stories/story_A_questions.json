@@ -44,15 +44,15 @@
    "jest": "yurume_ileri"
   },
   {
-   "q": "Tosbağa Teyze Pıtır'a hangi haberi verdi?",
+   "q": "Tosbağa Teyze'ye göre şenlik saat kaçta başlayacaktı?",
    "options": [
-    "Akşam ay ışığı şenliği olacağını",
-    "Gölde yüzme yarışı yapılacağını",
-    "Yağmur yağacağını",
-    "Bulut'un onu aradığını"
+    "Saat yedide",
+    "Saat sekizde",
+    "Saat dokuzda",
+    "Saat onda"
    ],
-   "answer": 0,
-   "anchor": "ay ışığı şenliği",
+   "answer": 1,
+   "anchor": "saat sekizde",
    "tip": "hareketsiz"
   },
   {

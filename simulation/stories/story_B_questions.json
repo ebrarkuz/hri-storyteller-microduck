@@ -70,7 +70,7 @@
   {
    "q": "Pıtır, Bulut'un evine geldiğinde Bulut ne yapıyordu?",
    "options": [
-    "Tek başına oturup kuşları dinliyordu",
+    "Tek başına durmuş, kuşları dinliyordu",
     "Topla oynuyordu",
     "Bahçeyi suluyordu",
     "Uyuyordu"
@@ -92,15 +92,15 @@
    "tip": "hareketsiz"
   },
   {
-   "q": "Akşam ateşin yanındaki sepette ne vardı?",
+   "q": "Akşam ateşin yanındaki sepette kaç ballı çörek vardı?",
    "options": [
-    "Kiraz ve elma",
-    "Peynirli börek",
-    "Havuçlu kek",
-    "Ballı çörekler"
+    "Dört",
+    "Beş",
+    "Altı",
+    "Sekiz"
    ],
-   "answer": 3,
-   "anchor": "ballı çörekler",
+   "answer": 2,
+   "anchor": "altı ballı çörek",
    "tip": "hareketsiz"
   },
   {
@@ -130,10 +130,10 @@
   {
    "q": "Olaylar hikâyede hangi sırayla oldu?",
    "options": [
-    "Bulut'a hayır dedi → Topu buldu → Özür diledi → Çöreği paylaştılar",
-    "Topu buldu → Özür diledi → Bulut'a hayır dedi → Çöreği paylaştılar",
-    "Topu buldu → Bulut'a hayır dedi → Özür diledi → Çöreği paylaştılar",
-    "Topu buldu → Bulut'a hayır dedi → Çöreği paylaştılar → Özür diledi"
+    "Bulut'a hayır dedi → Topu buldu → Özür diledi → Çörekleri paylaştılar",
+    "Topu buldu → Özür diledi → Bulut'a hayır dedi → Çörekleri paylaştılar",
+    "Topu buldu → Bulut'a hayır dedi → Özür diledi → Çörekleri paylaştılar",
+    "Topu buldu → Bulut'a hayır dedi → Çörekleri paylaştılar → Özür diledi"
    ],
    "answer": 2,
    "anchor": null,

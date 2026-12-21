@@ -85,6 +85,7 @@ BALL_KICK_ANGLE = math.radians(75)              # ...angled inward (inside-foot 
 KICK_S = 2.0                                     # kick policy runs this long, then back to velstand
 
 
+JAW_PIVOT = np.array([0.007, 0.0, -0.0145])   # lower-beak side hinge, head-body frame (measured)
 FLAMES = ((-0.32, 50.24, 0.05), (-0.30, 50.26, 0.07), (-0.34, 50.22, 0.06))   # = scene_world.xml
 
 
@@ -311,6 +312,7 @@ class World:
         self.t = 0.0
         self.set_name = None
         self.fade = 0.0             # 0 = clear, 1 = black (applied to frames)
+        self._init_jaw(robots)
         self.reset("S1")
 
     def set_plates(self, plates: dict):
@@ -325,6 +327,43 @@ class World:
         for name, (x, y) in getattr(self, "_plates", {}).items():
             mid = self.mocap["plate_" + name]
             self.data.mocap_pos[mid] = (x, y, self.data.mocap_pos[mid][2])
+
+    # ------------------------------------------------------------ beak (v4)
+    def _init_jaw(self, robots):
+        """The model has no mouth joint: the lower beak (meshes jaw + jaw_soft, on the head
+        body <robot>_jaw_soft) is a fixed visual part. To open the beak we rotate those
+        visual geoms about the side hinge (JAW_PIVOT, head frame: x up, y side, z back)
+        only in the rendered frame: render() writes their world pose into data.geom_xpos/
+        geom_xmat after physics, so the model and the simulation are untouched."""
+        m = self.model
+        self.jaw = {}                    # robot -> opening angle (rad), 0 = closed
+        self._jaw_geoms = {}
+        for r in robots:
+            hb = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, r + "_jaw_soft")
+            self._jaw_geoms[r] = (hb, [g for g in range(m.ngeom)
+                                       if m.geom_bodyid[g] == hb and m.geom_contype[g] == 0
+                                       and m.geom_conaffinity[g] == 0 and m.geom_dataid[g] >= 0
+                                       and mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_MESH, m.geom_dataid[g])
+                                       in (r + "_jaw", r + "_jaw_soft")])
+            assert len(self._jaw_geoms[r][1]) == 2, (r, self._jaw_geoms[r])
+
+    def set_jaw(self, robot: str, angle: float):
+        self.jaw[robot] = float(angle)
+
+    def _apply_jaw(self):
+        m, d = self.model, self.data
+        for r, th in self.jaw.items():
+            if th <= 1e-4:
+                continue
+            hb, geoms = self._jaw_geoms[r]
+            c, s = math.cos(th), math.sin(th)
+            rot = np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]])
+            bR = d.xmat[hb].reshape(3, 3)
+            for g in geoms:
+                gR = np.zeros(9)
+                mujoco.mju_quat2Mat(gR, m.geom_quat[g])
+                d.geom_xpos[g] = d.xpos[hb] + bR @ (JAW_PIVOT + rot @ (m.geom_pos[g] - JAW_PIVOT))
+                d.geom_xmat[g] = (bR @ rot @ gR.reshape(3, 3)).ravel()
 
     # ------------------------------------------------------------ setup
     def reset(self, set_name: str = "S1", pitir_pose=None):
@@ -519,6 +558,7 @@ class World:
             raise RobotFell("simulation produced NaN")
 
     def render(self, camera: str | None = None) -> np.ndarray:
+        self._apply_jaw()        # frame only; the next physics step recomputes geom poses
         self.renderer.update_scene(self.data, camera=camera or self.camera)
         img = self.renderer.render()
         if self.fade > 0:

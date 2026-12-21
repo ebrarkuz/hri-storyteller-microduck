@@ -177,5 +177,52 @@
    "trigger": "sevinçle kıpırdandı"
   }
  ],
- "_plates_info": "moving videoda tabaklar robotlarin yemek jestine oturdugu gercek konumun 8.5 cm onune konur (dans robotlari birkac cm kaydirir; olcum: deterministik simulasyon). static'te tabaklar scene_world.xml konumunda."
+ "_plates_info": "moving videoda tabaklar robotlarin yemek jestine oturdugu gercek konumun 8.5 cm onune konur (dans robotlari birkac cm kaydirir; olcum: deterministik simulasyon). static'te tabaklar scene_world.xml konumunda.",
+ "beak": {
+  "_info": "v4 gaga (yalniz hareketli video): konusma satirlari hece hece, gulme; yemek jesti kendiliginden",
+  "speech": [
+   {
+    "robot": "pitir",
+    "from": "Bu top artık benim",
+    "to": "artık benim"
+   },
+   {
+    "robot": "friend",
+    "from": "Ben de oynayabilir",
+    "to": "oynayabilir miyim"
+   },
+   {
+    "robot": "pitir",
+    "from": "Hayır, bu top",
+    "to": "sadece benim"
+   },
+   {
+    "robot": "pitir",
+    "from": "Not haklıymış",
+    "to": "daha güzel"
+   },
+   {
+    "robot": "friend",
+    "from": "Topunu benimle",
+    "to": "çok mutluyum"
+   },
+   {
+    "robot": "pitir",
+    "from": "Ben de seninle",
+    "to": "çok mutluyum"
+   }
+  ],
+  "laugh": [
+   {
+    "robot": "pitir",
+    "trigger": "kahkahalarla güldüler",
+    "dur": 1.4
+   },
+   {
+    "robot": "friend",
+    "trigger": "kahkahalarla güldüler",
+    "dur": 1.4
+   }
+  ]
+ }
 }

@@ -124,8 +124,9 @@ class StoryRun:
     """Drives a World through robot + world events on the video clock."""
 
     def __init__(self, world: World, first_set: str, revents: list[REvent], wevents: list[WEvent],
-                 pitir_entrance: bool = False):
+                 pitir_entrance: bool = False, beak=None):
         self.w = world
+        self.beak = beak              # beak.Beak (moving video) or None: beak stays closed
         self.first_set = first_set
         self.revents = revents
         self.wevents = sorted(wevents, key=lambda e: e.start)
@@ -194,6 +195,9 @@ class StoryRun:
                     on_step(t, self)
                 step += 1
             w.fade = self.fade_at(tf)
+            if self.beak is not None:
+                for n in w.robots:
+                    w.set_jaw(n, self.beak.angle(n, tf))
             if on_frame:
                 on_frame(k, w.render() if render else None)
         return n_frames

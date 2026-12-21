@@ -17,8 +17,9 @@ Sign conventions, MEASURED in sim (story/_signs.py, velstand.onnx):
   twist = [vx, vy, wz]; velstand walks forward (vx >= ~0.2) and turns in place
     (wz); backward/lateral commands are ignored at this scale -> unused.
 
-Beak: the beak (soft_mouth_top) is a fixed visual mesh, there is NO mouth
-joint in the model, so "gaga acma" is not possible.
+Beak: there is NO mouth joint in the model. The lower beak (jaw + jaw_soft meshes)
+is opened only in the rendered frame by world.World.set_jaw; beak.py times it to the
+spoken lines, laughs and the pecks of "yemek" (moving video only).
 """
 
 from __future__ import annotations

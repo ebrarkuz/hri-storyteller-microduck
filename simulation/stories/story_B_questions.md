@@ -51,7 +51,7 @@ Doğru cevap: **D** · Soru tipi: **hareketsiz** · An: **hareketsiz** · Geçti
 
 ### 6. Pıtır, Bulut'un evine geldiğinde Bulut ne yapıyordu?
 
-- A) Tek başına oturup kuşları dinliyordu  ✔
+- A) Tek başına durmuş, kuşları dinliyordu  ✔
 - B) Topla oynuyordu
 - C) Bahçeyi suluyordu
 - D) Uyuyordu
@@ -67,14 +67,14 @@ Doğru cevap: **A** · Soru tipi: **hareketsiz** · An: **hareketsiz** · Geçti
 
 Doğru cevap: **B** · Soru tipi: **hareketsiz** · An: **hareketsiz** · Geçtiği an: **87.9–88.8 sn** ("Ben de oynayabilir miyim") · en yakın hareket: `bas_hayir`, 1.7 sn uzakta
 
-### 8. Akşam ateşin yanındaki sepette ne vardı?
+### 8. Akşam ateşin yanındaki sepette kaç ballı çörek vardı?
 
-- A) Kiraz ve elma
-- B) Peynirli börek
-- C) Havuçlu kek
-- D) Ballı çörekler  ✔
+- A) Dört
+- B) Beş
+- C) Altı  ✔
+- D) Sekiz
 
-Doğru cevap: **D** · Soru tipi: **hareketsiz** · An: **hareketsiz** · Geçtiği an: **148.5–149.1 sn** ("ballı çörekler") · en yakın hareket: `dans`, 1.1 sn uzakta
+Doğru cevap: **C** · Soru tipi: **hareketsiz** · An: **hareketsiz** · Geçtiği an: **148.5–149.2 sn** ("altı ballı çörek") · en yakın hareket: `dans`, 1.2 sn uzakta
 
 ### 9. Pıtır neden Bulut'tan özür dilemeye karar verdi?
 
@@ -92,14 +92,14 @@ Doğru cevap: **A** · Soru tipi: **neden** · An: **hareket** · Geçtiği an: 
 - C) Dans yarışmasını kazandığı için
 - D) Çok çörek yediği için
 
-Doğru cevap: **A** · Soru tipi: **neden** · An: **hareket** · Geçtiği an: **182.5–183.4 sn** ("notun ne demek istediğini") · `yukari_bakma` jesti penceresinde
+Doğru cevap: **A** · Soru tipi: **neden** · An: **hareket** · Geçtiği an: **182.7–183.6 sn** ("notun ne demek istediğini") · `yukari_bakma` jesti penceresinde
 
 ### 11. Olaylar hikâyede hangi sırayla oldu?
 
-- A) Bulut'a hayır dedi → Topu buldu → Özür diledi → Çöreği paylaştılar
-- B) Topu buldu → Özür diledi → Bulut'a hayır dedi → Çöreği paylaştılar
-- C) Topu buldu → Bulut'a hayır dedi → Özür diledi → Çöreği paylaştılar  ✔
-- D) Topu buldu → Bulut'a hayır dedi → Çöreği paylaştılar → Özür diledi
+- A) Bulut'a hayır dedi → Topu buldu → Özür diledi → Çörekleri paylaştılar
+- B) Topu buldu → Özür diledi → Bulut'a hayır dedi → Çörekleri paylaştılar
+- C) Topu buldu → Bulut'a hayır dedi → Özür diledi → Çörekleri paylaştılar  ✔
+- D) Topu buldu → Bulut'a hayır dedi → Çörekleri paylaştılar → Özür diledi
 
 Doğru cevap: **C** · Soru tipi: **sira**
 
@@ -154,9 +154,9 @@ Bütün jestler (Pıtır ve Bulut) ve top yalnızca *hareketli* videoda; *hareke
 | egilme | pitir | 127.0 | 129.5 | 126.0–130.0 | öne eğilip hayranlıkla |
 | yurume_ileri | pitir | 129.8 | 139.3 | 128.8–132.8 | tıpış tıpış yürüyüp |
 | sahne geçişi → S6 | dünya | 140.9 | 142.3 | — | Akşam olunca |
-| dans | friend | 151.3 | 163.3 | — | birlikte dans ettiler |
-| dans | pitir | 151.3 | 163.3 | 150.3–154.3 | birlikte dans ettiler |
-| yemek | friend | 166.5 | 177.5 | — | ateşin başına oturup |
-| yemek | pitir | 166.5 | 177.5 | 165.5–169.5 | ateşin başına oturup |
-| yukari_bakma | pitir | 180.6 | 183.6 | 179.6–183.6 | Pıtır gökyüzüne baktı |
-| heyecan | pitir | 184.9 | 187.3 | 183.9–187.9 | sevinçle kıpırdandı |
+| dans | friend | 151.4 | 163.4 | — | birlikte dans ettiler |
+| dans | pitir | 151.4 | 163.4 | 150.4–154.4 | birlikte dans ettiler |
+| yemek | friend | 166.6 | 177.6 | — | ateşin başına oturup |
+| yemek | pitir | 166.6 | 177.6 | 165.6–169.6 | ateşin başına oturup |
+| yukari_bakma | pitir | 180.7 | 183.7 | 179.7–183.7 | Pıtır gökyüzüne baktı |
+| heyecan | pitir | 185.1 | 187.5 | 184.1–188.1 | sevinçle kıpırdandı |

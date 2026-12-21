@@ -55,7 +55,7 @@ Uygulama notları:
 *Göl kıyısı: S1 yuva (sabah) → S2 büyük çınar (öğle) → S3 ay ışığı şenliği (akşam). Ana fikir: ilk seferde yapamazsak pes etmeyip yeniden denemeliyiz.*
 
 **1. Pıtır "Ben hiç dans etmedim ki" derken ne yaptı?**  
-*Hareket anı* · jest: `bas_hayir` · an: 27.1–28.2 sn
+*Hareket anı* · jest: `bas_hayir` · an: 27.7–28.7 sn
 
 - A) Gözlerini kapattı
 - B) Başını iki yana salladı  ✔
@@ -63,7 +63,7 @@ Uygulama notları:
 - D) Ayağını yere vurdu
 
 **2. Pıtır dansı ilk kez denediğinde ne yaptı?**  
-*Hareket anı* · jest: `donme` · an: 37.1–38.0 sn
+*Hareket anı* · jest: `donme` · an: 37.7–38.6 sn
 
 - A) Yerinde hızla döndü  ✔
 - B) Takla attı
@@ -71,23 +71,23 @@ Uygulama notları:
 - D) Yere uzandı
 
 **3. Bulut "Şimdi sıra sende" deyince Pıtır ne yaptı?**  
-*Hareket anı* · jest: `yurume_ileri` · an: 99.4–100.1 sn
+*Hareket anı* · jest: `yurume_ileri` · an: 99.9–100.7 sn
 
 - A) Bulut'un arkasına saklandı
 - B) Gözlerini kapatıp bekledi
 - C) Sayarak üç adım ileri yürüdü  ✔
 - D) Tek ayağının üstünde durdu
 
-**4. Tosbağa Teyze Pıtır'a hangi haberi verdi?**  
-*Hareketsiz an* · en yakın hareket: `heyecan`, 1.7 sn uzakta · an: 20.7–21.3 sn
+**4. Tosbağa Teyze'ye göre şenlik saat kaçta başlayacaktı?**  
+*Hareketsiz an* · en yakın hareket: `heyecan`, 2.8 sn uzakta · an: 20.2–20.7 sn
 
-- A) Akşam ay ışığı şenliği olacağını  ✔
-- B) Gölde yüzme yarışı yapılacağını
-- C) Yağmur yağacağını
-- D) Bulut'un onu aradığını
+- A) Saat yedide
+- B) Saat sekizde  ✔
+- C) Saat dokuzda
+- D) Saat onda
 
 **5. Tosbağa Teyze'ye göre dansın sırrı neydi?**  
-*Hareketsiz an* · en yakın hareket: `donme`, 1.1 sn uzakta · an: 33.6–34.7 sn
+*Hareketsiz an* · en yakın hareket: `donme`, 1.1 sn uzakta · an: 34.2–35.3 sn
 
 - A) Hızlı dönmek
 - B) Çok pratik yapmak
@@ -95,7 +95,7 @@ Uygulama notları:
 - D) Başkalarını taklit etmek
 
 **6. Başı döndükten sonra Pıtır ne yapmaya karar verdi?**  
-*Hareketsiz an* · en yakın hareket: `cut:S2`, 2.0 sn uzakta · an: 56.4–57.4 sn
+*Hareketsiz an* · en yakın hareket: `cut:S2`, 2.0 sn uzakta · an: 57.0–58.0 sn
 
 - A) Şenliğe gitmemeye
 - B) Ona dans öğretecek bir arkadaş bulmaya  ✔
@@ -103,7 +103,7 @@ Uygulama notları:
 - D) Tosbağa Teyze'den ders almaya
 
 **7. Bulut dans etmeyi neye benzetti?**  
-*Hareketsiz an* · en yakın hareket: `uzgun (arkadas)`, 2.2 sn uzakta · an: 76.9–77.7 sn
+*Hareketsiz an* · en yakın hareket: `uzgun (arkadas)`, 2.2 sn uzakta · an: 77.4–78.2 sn
 
 - A) Yüzmeye
 - B) Şarkı söylemeye
@@ -111,7 +111,7 @@ Uygulama notları:
 - D) Top oynamaya  ✔
 
 **8. Bulut, Pıtır'a adım atarken ne yapmasını söyledi?**  
-*Hareketsiz an* · en yakın hareket: `dans (arkadas)`, 1.8 sn uzakta · an: 94.5–95.6 sn
+*Hareketsiz an* · en yakın hareket: `dans (arkadas)`, 1.8 sn uzakta · an: 95.0–96.2 sn
 
 - A) İçinden bir, iki, üç diye saymasını  ✔
 - B) Gözlerini kapatmasını
@@ -119,7 +119,7 @@ Uygulama notları:
 - D) Kendisinin arkasından yürümesini
 
 **9. Şenlikte Pıtır'ın başı neden dönmedi?**  
-*Neden-sonuç* · an: 160.4–161.6 sn
+*Neden-sonuç* · an: 160.9–162.1 sn
 
 - A) Bu kez hiç dönmediği için
 - B) Bulut onu tuttuğu için
@@ -127,7 +127,7 @@ Uygulama notları:
 - D) Ritmi dinleyerek dans ettiği için  ✔
 
 **10. Bulut, Pıtır'a neden topa vurmasını söyledi?**  
-*Neden-sonuç* · an: 104.3–105.2 sn
+*Neden-sonuç* · an: 104.9–105.7 sn
 
 - A) Topa ritimle vurmanın dansın ritmini öğreteceğini düşündüğü için  ✔
 - B) Şenlikte top oyunu da olacağı için
@@ -205,7 +205,7 @@ Uygulama notları:
 **6. Pıtır, Bulut'un evine geldiğinde Bulut ne yapıyordu?**  
 *Hareketsiz an* · en yakın hareket: `heyecan (arkadas)`, 1.3 sn uzakta · an: 81.3–82.4 sn
 
-- A) Tek başına oturup kuşları dinliyordu  ✔
+- A) Tek başına durmuş, kuşları dinliyordu  ✔
 - B) Topla oynuyordu
 - C) Bahçeyi suluyordu
 - D) Uyuyordu
@@ -218,13 +218,13 @@ Uygulama notları:
 - C) Topun kimin olduğunu
 - D) Akşam kamp ateşine gelip gelmeyeceğini
 
-**8. Akşam ateşin yanındaki sepette ne vardı?**  
-*Hareketsiz an* · en yakın hareket: `dans`, 1.1 sn uzakta · an: 148.5–149.1 sn
+**8. Akşam ateşin yanındaki sepette kaç ballı çörek vardı?**  
+*Hareketsiz an* · en yakın hareket: `dans`, 1.2 sn uzakta · an: 148.5–149.2 sn
 
-- A) Kiraz ve elma
-- B) Peynirli börek
-- C) Havuçlu kek
-- D) Ballı çörekler  ✔
+- A) Dört
+- B) Beş
+- C) Altı  ✔
+- D) Sekiz
 
 **9. Pıtır neden Bulut'tan özür dilemeye karar verdi?**  
 *Neden-sonuç* · an: 103.2–104.5 sn
@@ -235,7 +235,7 @@ Uygulama notları:
 - D) Bulut'un annesi öyle istediği için
 
 **10. Hikâyenin sonunda Pıtır neden mutluydu?**  
-*Neden-sonuç* · an: 182.5–183.4 sn
+*Neden-sonuç* · an: 182.7–183.6 sn
 
 - A) Paylaşınca oyunun daha güzel olduğunu öğrendiği için  ✔
 - B) Topu geri aldığı için
@@ -245,10 +245,10 @@ Uygulama notları:
 **11. Olaylar hikâyede hangi sırayla oldu?**  
 *Olay sırası*
 
-- A) Bulut'a hayır dedi → Topu buldu → Özür diledi → Çöreği paylaştılar
-- B) Topu buldu → Özür diledi → Bulut'a hayır dedi → Çöreği paylaştılar
-- C) Topu buldu → Bulut'a hayır dedi → Özür diledi → Çöreği paylaştılar  ✔
-- D) Topu buldu → Bulut'a hayır dedi → Çöreği paylaştılar → Özür diledi
+- A) Bulut'a hayır dedi → Topu buldu → Özür diledi → Çörekleri paylaştılar
+- B) Topu buldu → Özür diledi → Bulut'a hayır dedi → Çörekleri paylaştılar
+- C) Topu buldu → Bulut'a hayır dedi → Özür diledi → Çörekleri paylaştılar  ✔
+- D) Topu buldu → Bulut'a hayır dedi → Çörekleri paylaştılar → Özür diledi
 
 **12. Bulut'un evinin önünde olaylar hangi sırayla oldu?**  
 *Olay sırası*
@@ -334,7 +334,9 @@ Ardından deneyci çalışmanın amacını anlatır ve soruları cevaplar.
 - Her hikâyeye bilgi taşıyan hareketsiz bölümler eklendi ("Bir süre ikisi de sessizce durdu.", "Açıklıkta yalnızca rüzgârın sesi duyuluyordu." gibi).
 - Yanlış şıklar videoda görünen hiçbir hareketle çakışmıyor; hiçbir doğru cevap diğer hikâyede doğru cevap ya da şık değil.
 - Hareketsiz video düzeltildi: artık Bulut da hareket etmiyor, top yuvarlanmıyor.
-- Gerçek süre (edge-tts, +35 %): A 183,9 sn, B 189,3 sn video. Pıtır hikâyenin ~%58'inde hareket ediyor.
+- Gerçek süre (edge-tts, +35 %): A 184,4 sn, B 189,5 sn video. Pıtır hikâyenin ~%58'inde hareket ediyor.
 - Metnin söyleyip videonun göstermediği yerlere hareket eklendi: Pıtır ortadaki sahneye yürüyerek gelir (A: çınar ağacına, B: Bulut'un evine), oturup kalkar (A: şenlikte sırasını beklerken, B: ormanda dinlenirken), sonda Bulut da oturup yer. Hareket karşılığı olmayan cümleler ("topu kovaladı", "Bulut oturmuş … ayağa kalktı") yeniden yazıldı.
 - Hareket anı soruları 5'ten 3'e indirildi (baş, vücut, bacak).
+- Sayı soruları eklendi (yalnızca sesle verilen, robotun durduğu anda): A'da şenliğin saati ("saat sekizde", "hangi haberi verdi?" sorusunun yerine), B'de sepetteki çörek sayısı ("altı ballı çörek", "sepette ne vardı?" sorusunun yerine).
+- Hareketli videoya gaga eklendi: konuşan robotun gagası kendi repliklerinde hece hece açılır, gülerken ve yerken de hareket eder. Hareketsiz videoda gaga kapalı. Gaga jest sayılmaz (teklifte de jest + gaga birlikte manipülasyondur); bu yüzden bazı hareketsiz an soruları bir robotun konuştuğu ana denk gelir: A 6, 7, 8 ve B 7.
 - Zamanlama doğrulandı: 6 hareket anı sorusunun hepsi bir Pıtır jestinin penceresinde, 10 hareketsiz an sorusunun hepsi her hareketten ≥ 1 sn uzakta (en yakını 1,1 sn).

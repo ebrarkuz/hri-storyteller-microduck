@@ -179,5 +179,62 @@
    "trigger": "mutlulukla kıpırdandı"
   }
  ],
- "_plates_info": "moving videoda tabaklar robotlarin yemek jestine oturdugu gercek konumun 8.5 cm onune konur (dans robotlari birkac cm kaydirir; olcum: deterministik simulasyon). static'te tabaklar scene_world.xml konumunda."
+ "_plates_info": "moving videoda tabaklar robotlarin yemek jestine oturdugu gercek konumun 8.5 cm onune konur (dans robotlari birkac cm kaydirir; olcum: deterministik simulasyon). static'te tabaklar scene_world.xml konumunda.",
+ "beak": {
+  "_info": "v4 gaga (yalniz hareketli video): konusma satirlari hece hece, gulme; yemek jesti kendiliginden",
+  "speech": [
+   {
+    "robot": "pitir",
+    "from": "Ben hiç dans",
+    "to": "yapamam"
+   },
+   {
+    "robot": "pitir",
+    "from": "Bana dans öğretecek",
+    "to": "bulmalıyım"
+   },
+   {
+    "robot": "friend",
+    "from": "Dans etmek top",
+    "to": "önemlidir"
+   },
+   {
+    "robot": "friend",
+    "from": "Şimdi sıra sende",
+    "to": "sıra sende"
+   },
+   {
+    "robot": "friend",
+    "from": "Her adımda içinden",
+    "to": "diye say"
+   },
+   {
+    "robot": "friend",
+    "from": "Şimdi aynı ritimle",
+    "to": "topa vur"
+   },
+   {
+    "robot": "friend",
+    "from": "İşte bu, tam",
+    "to": "ritminde"
+   },
+   {
+    "robot": "pitir",
+    "from": "Anladım, önce ritim",
+    "to": "sonra adım"
+   },
+   {
+    "robot": "pitir",
+    "from": "Bir şeyi ilk",
+    "to": "yeniden deneyeceğim"
+   }
+  ],
+  "laugh": [
+   {
+    "robot": "pitir",
+    "trigger": "gülerek başını",
+    "dur": 1.0
+   }
+  ]
+ }
 }

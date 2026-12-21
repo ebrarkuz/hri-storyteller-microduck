@@ -2,33 +2,33 @@ jest_adi,robot,sahne,baslangic_sn,bitis_sn,tetikleyici_kelime,tetikleyici_sn,pen
 giris,pitir,S1,0.000,7.500,(video basi),0.000,-1.000,3.000
 yukari_bakma,pitir,S1,7.996,10.996,başını kaldırıp gökyüzüne,8.296,6.996,10.996
 etrafa_bakma,pitir,S1,13.441,17.041,etrafına bakındı,13.741,12.441,16.441
-heyecan,pitir,S1,23.996,26.396,heyecandan yerinde duramadı,24.296,22.996,26.996
-bas_hayir,pitir,S1,26.848,29.048,başını iki yana salladı,27.148,25.848,29.848
-donme,pitir,S1,36.839,43.339,yerinde hızla döndü,37.139,35.839,39.839
-sasirma,pitir,S1,45.969,47.969,Şaşkınlıkla geri çekildi,46.269,44.969,48.969
-uzgun,pitir,S1,49.756,52.956,başını önüne eğip,50.056,48.756,52.756
-sahne_gecisi_S2,dunya,S2,59.454,60.854,Öğle vakti,59.454,,
-giris,pitir,S2,60.954,68.454,Öğle vakti,60.954,59.954,63.954
-bak_ve_salla,friend,S2,68.287,71.287,eğilip selam verdi,68.287,,
-selam_arkadas,pitir,S2,68.787,71.987,eğilip selam verdi,68.287,67.787,71.787
-uzgun,friend,S2,71.435,74.635,Bulut da üzüldü,71.435,,
-dans,friend,S2,80.722,92.722,kendisi dans ederek,80.722,,
-kafa_egme,pitir,S2,84.589,86.789,merakla başını yana,84.889,83.589,87.589
-yere_bakma,pitir,S2,87.543,90.543,ayaklarına dikkatle baktı,87.843,86.543,90.543
-yurume_ileri,pitir,S2,99.052,108.552,üç adım ileri yürüdü,99.352,98.052,102.052
-top_rollin,dunya,S2,108.676,108.676,Top yuvarlanıp,108.676,,
-tekme_sag,pitir,S2,111.543,116.043,sağ ayağıyla vurdu,111.843,110.543,114.543
-heyecan,friend,S2,115.194,117.594,Bulut sevinçle zıpladı,115.194,,
-top_rollin,dunya,S2,117.667,117.667,sol tarafa yolladı,117.667,,
-tekme_sol,pitir,S2,119.746,124.246,sol ayağıyla vurdu,120.046,118.746,122.746
-bak_ve_salla,friend,S2,123.815,126.815,alkışlayarak bağırdı,123.815,,
-bas_sallama,pitir,S2,126.691,128.891,gülerek başını salladı,126.991,125.691,129.691
-sahne_gecisi_S3,dunya,S3,131.407,132.807,Akşam olunca,131.407,,
-oturma,pitir,S3,136.172,144.672,çimenlere oturup,136.472,135.172,139.172
-yukari_bakma,pitir,S3,145.533,148.533,gökyüzündeki aya baktı,145.833,144.533,148.533
-dans,pitir,S3,149.663,161.663,birlikte dans etmeye,149.963,148.663,152.663
-dans,friend,S3,149.663,161.663,birlikte dans etmeye,149.963,,
-egilme,pitir,S3,162.274,164.774,öne eğilerek herkese,162.574,161.274,165.274
-yemek,pitir,S3,165.111,176.111,Bulut'la oturup,165.111,164.111,168.111
-yemek,friend,S3,165.111,176.111,Bulut'la oturup,165.111,,
-heyecan,pitir,S3,179.413,181.813,mutlulukla kıpırdandı,179.713,178.413,182.413
+heyecan,pitir,S1,24.552,26.952,heyecandan yerinde duramadı,24.852,23.552,27.552
+bas_hayir,pitir,S1,27.404,29.604,başını iki yana salladı,27.704,26.404,30.404
+donme,pitir,S1,37.394,43.894,yerinde hızla döndü,37.694,36.394,40.394
+sasirma,pitir,S1,46.524,48.524,Şaşkınlıkla geri çekildi,46.824,45.524,49.524
+uzgun,pitir,S1,50.311,53.511,başını önüne eğip,50.611,49.311,53.311
+sahne_gecisi_S2,dunya,S2,60.009,61.409,Öğle vakti,60.009,,
+giris,pitir,S2,61.509,69.009,Öğle vakti,61.509,60.509,64.509
+bak_ve_salla,friend,S2,68.843,71.843,eğilip selam verdi,68.843,,
+selam_arkadas,pitir,S2,69.343,72.543,eğilip selam verdi,68.843,68.343,72.343
+uzgun,friend,S2,71.991,75.191,Bulut da üzüldü,71.991,,
+dans,friend,S2,81.278,93.278,kendisi dans ederek,81.278,,
+kafa_egme,pitir,S2,85.144,87.344,merakla başını yana,85.444,84.144,88.144
+yere_bakma,pitir,S2,88.098,91.098,ayaklarına dikkatle baktı,88.398,87.098,91.098
+yurume_ileri,pitir,S2,99.607,109.107,üç adım ileri yürüdü,99.907,98.607,102.607
+top_rollin,dunya,S2,109.231,109.231,Top yuvarlanıp,109.231,,
+tekme_sag,pitir,S2,112.098,116.598,sağ ayağıyla vurdu,112.398,111.098,115.098
+heyecan,friend,S2,115.750,118.150,Bulut sevinçle zıpladı,115.750,,
+top_rollin,dunya,S2,118.222,118.222,sol tarafa yolladı,118.222,,
+tekme_sol,pitir,S2,120.302,124.802,sol ayağıyla vurdu,120.602,119.302,123.302
+bak_ve_salla,friend,S2,124.370,127.370,alkışlayarak bağırdı,124.370,,
+bas_sallama,pitir,S2,127.246,129.446,gülerek başını salladı,127.546,126.246,130.246
+sahne_gecisi_S3,dunya,S3,131.963,133.363,Akşam olunca,131.963,,
+oturma,pitir,S3,136.728,145.228,çimenlere oturup,137.028,135.728,139.728
+yukari_bakma,pitir,S3,146.089,149.089,gökyüzündeki aya baktı,146.389,145.089,149.089
+dans,pitir,S3,150.218,162.218,birlikte dans etmeye,150.518,149.218,153.218
+dans,friend,S3,150.218,162.218,birlikte dans etmeye,150.518,,
+egilme,pitir,S3,162.830,165.330,öne eğilerek herkese,163.130,161.830,165.830
+yemek,pitir,S3,165.667,176.667,Bulut'la oturup,165.667,164.667,168.667
+yemek,friend,S3,165.667,176.667,Bulut'la oturup,165.667,,
+heyecan,pitir,S3,179.968,182.368,mutlulukla kıpırdandı,180.268,178.968,182.968

@@ -25,13 +25,15 @@ vardır: 3 hareket anı, 5 hareketsiz an, 2 neden-sonuç, 2 olay sırası, 1 ana
 
 - **moving:** Pıtır hikâyeyi canlandırır (yürür, bakınır, üzülür, döner, selam verir, topa
   vurur, dans eder, oturup yer). Bulut da tepki verir ve dans eder; top yuvarlanıp gelir.
+  **Gaga (v4):** konuşan robotun gagası kendi repliklerinde hece hece açılıp kapanır; gülerken
+  hızlı hızlı, yerken her gagalamada açılır ve çiğner (`beak.py`, zamanlar `out/X_beak.csv`).
 - **static (v4):** **Hiçbir robot hareket etmez**: ne Pıtır ne Bulut. İkisi de bütün video
   boyunca yerinde, ayakta dengede durur (en büyük eğim 0,6°). Top yuvarlanmaz: geçtiği her
   sette, set ekrana geldiği andan itibaren ilk konumunda (Pıtır'ın ayağının önünde) durur.
 
 İki koşulda aynı olanlar: ses, süre (kare kare), setler ve geçişler, kamera, ışık, gökyüzü,
-bulutlar, alevler. Fark: robotların bütün jestleri ve topun hareketi yalnızca moving'de
-(`plan.condition_events`).
+bulutlar, alevler. Fark: robotların bütün jestleri, gaga ve topun hareketi yalnızca moving'de
+(`plan.condition_events`, `beak.Beak`); static'te gaga hep kapalı.
 
 Tüm komutlar repo kökünden (`microduck_rl/`) çalıştırılır. Repodaki orijinal dosyalara
 dokunulmaz, her şey bu klasördedir. `pyproject.toml` da değişmedi: TTS ve Whisper paketleri
@@ -68,6 +70,7 @@ story/   (bu repoda: simulation/)
   engine.py              v1 zaman çizgisi + ortak MP4 yazıcı / ses ekleme
   plan.py                kelime zamanları + plan JSON -> olay zamanları (≥ 6 sn kuralı, geçiş kontrolü)
   story_render.py        ANA KOMUT: bir hikâye videosu
+  beak.py                gaga zamanlaması (konuşma heceleri, gülme, yemek); yalnız moving
   dry_run.py             render etmeden tüm hikâyeyi simüle eder (~20 sn): düşme, eğim, konum hatası
   make_questions.py      soru taslağı (md) + hareket / hareketsiz an doğrulaması
   make_extras.py         calibration.mp4 + attention_*.mp4
@@ -84,7 +87,7 @@ story/   (bu repoda: simulation/)
     v1/, v2/, v3/                   önceki sürümlerin hikâyeleri, planları ve soruları
   out/
     A_moving.mp4  A_static.mp4  B_moving.mp4  B_static.mp4
-    A_gestures.csv  B_gestures.csv
+    A_gestures.csv  B_gestures.csv   A_beak.csv  B_beak.csv (gaga aralıkları, yalnız moving)
     calibration.mp4  attention_sallama|merak|selam|heyecan.mp4
     check/   kontrol kareleri (sol = moving, sağ = static)
     tests/   jest testleri (world_*.mp4/png, world_metrics.txt; v1: metrics.txt)
@@ -179,9 +182,9 @@ robotun jestleri, top, sahne geçişi) en az 1 sn uzak olduğunu doğrular.
 |---|---|---|
 | dünya | göl: S1 yuva → S2 büyük ağaç → S3 piknik | orman: S4 açıklık → S5 Bulut'un evi → S6 kamp ateşi |
 | ana fikir | ilk seferde yapamazsak pes etmeyip yeniden denemeliyiz | paylaşınca oyun da mutluluk da büyür |
-| kelime | 466 | 467 |
-| TTS süresi (+35 %) | 179,7 sn | 185,1 sn |
-| video | 183,9 sn | 189,3 sn |
+| kelime | 468 | 467 |
+| TTS süresi (+35 %) | 180,2 sn | 185,3 sn |
+| video | 184,4 sn | 189,5 sn |
 | soru | 3 hareket + 5 hareketsiz + 2 neden + 2 sıra + 1 ana fikir | aynı |
 
 Akış A: S1'de Pıtır dans şenliğini duyar, dans bilmediği için üzülür, sırrı dinlemeden döner
@@ -211,7 +214,10 @@ S6'da (kamp ateşi) birlikte dans ederler, ateşin başında ballı çöreği pa
 
 Ölçülen işaret kuralları `gestures.py` başındadır: `head_pitch +` aşağı, `head_yaw +` robotun
 soluna. Velstand gövde z ve yaw komutlarını takip etmez, geri ve yana yürümeye de tepki
-vermez. **Gaga:** modelde gaga eklemi yoktur, gaga açma mimiği yapılamaz.
+vermez. **Gaga:** modelde gaga eklemi yoktur. Alt gaga (jaw + jaw_soft parçaları) yalnızca
+çizilen karede, yan menteşesi etrafında döndürülür (`World.set_jaw`); fizik ve politika
+bundan etkilenmez. Planın `beak` bloğu kimin hangi repliği söylediğini ve gülmeleri listeler;
+`yemek` jesti gagayı kendiliğinden açar.
 
 ## Neden "Pıtır sürekli yürüsün" yapılmadı
 

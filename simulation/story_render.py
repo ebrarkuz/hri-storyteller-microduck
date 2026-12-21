@@ -29,6 +29,7 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from engine import FFMPEG, VideoWriter, media_info, mux_audio  # noqa: E402
+from beak import Beak  # noqa: E402
 from engine_world import REvent, StoryRun, WEvent  # noqa: E402
 from plan import LEAD_IN_S, STORIES, condition_events, plan_story, set_at, video_duration  # noqa: E402
 from world import FPS, STORY_DIR, RobotFell, World  # noqa: E402
@@ -64,6 +65,15 @@ def write_csv(path: str, events, world, plan):
                          f"{w0:.3f}" if robot == "pitir" else "", f"{w1:.3f}" if robot == "pitir" else ""])
 
 
+def write_beak_csv(path: str, beak) -> None:
+    """Beak spans of the moving video (speech / laugh / eating), video seconds."""
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        wr = csv.writer(f)
+        wr.writerow(["tur", "robot", "baslangic_sn", "bitis_sn", "metin"])
+        for robot, kind, t0, t1, text in beak.spans:
+            wr.writerow([kind, robot, f"{t0:.3f}", f"{t1:.3f}", text])
+
+
 def render(story: str, condition: str, audio: str | None = None, words: str | None = None,
            plan: str | None = None, strict: bool = False, out_dir: str = OUT) -> str:
     audio = audio or os.path.join(STORIES, f"story_{story}.mp3")
@@ -71,7 +81,7 @@ def render(story: str, condition: str, audio: str | None = None, words: str | No
     a_dur = audio_duration(audio)
     n_frames = int(round(video_duration(a_dur) * FPS))
     duration = n_frames / FPS
-    planned, world_ev, plan, _ = plan_story(story, words, plan, strict=strict)
+    planned, world_ev, plan, wlist = plan_story(story, words, plan, strict=strict)
     write_csv(os.path.join(out_dir, f"{story}_gestures.csv"), planned, world_ev, plan)
     rev, wev = condition_events(planned, world_ev, plan, condition)
     first_pitir = next((e for e in rev if e.robot == "pitir"), None)
@@ -81,8 +91,11 @@ def render(story: str, condition: str, audio: str | None = None, words: str | No
           f"gestures, {len(wev)} world events")
 
     world = World(story_object=plan.get("story_object", "bell"))
+    beak = None
     if condition == "moving":
         world.set_plates(plan.get("plates", {}))
+        beak = Beak(plan, wlist, planned)
+        write_beak_csv(os.path.join(out_dir, f"{story}_beak.csv"), beak)
     tmp = os.path.join(out_dir, f"_{story}_{condition}_silent.mp4")
     w = VideoWriter(tmp, world.width, world.height)
     t0 = time.time()
@@ -93,7 +106,7 @@ def render(story: str, condition: str, audio: str | None = None, words: str | No
             print(f"  {k / FPS:6.1f} / {duration:.1f} s  ({time.time() - t0:.0f} s elapsed)", flush=True)
 
     try:
-        StoryRun(world, plan.get("first_set", "S1"), rev, wev, pitir_entrance=entrance).run(
+        StoryRun(world, plan.get("first_set", "S1"), rev, wev, pitir_entrance=entrance, beak=beak).run(
             duration, on_frame=on_frame)
     except RobotFell as e:
         w.close()
