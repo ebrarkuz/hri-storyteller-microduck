@@ -1,4 +1,4 @@
-"""Screen-facing analysis (H2a, H2b) and figures.
+"""Screen-facing analysis (H2a, H2b), exploratory smile score, and figures.
 
     python -m analysis.attention --data data --timelines stimuli --out results
     python -m analysis.attention --data data/fake --timelines data/fake --out results/fake
@@ -25,6 +25,7 @@ MEASURES = {  # column: (axis title, scale)
     "screen_ratio": ("Screen-facing, whole story (%)", 100),
     "window_ratio": ("Screen-facing around gestures (%)", 100),
     "lookaways": ("Look-away episodes (count)", 1),
+    "smile": ("Smile score, whole story (0–100, exploratory)", 100),
 }
 
 
@@ -113,7 +114,7 @@ def paired_table(summary):
     """One row per participant, only those usable in both conditions."""
     bad = summary.loc[summary.face_share < CONFIG["min_face_share"], "participant"]
     wide = summary[~summary.participant.isin(bad)].pivot(
-        index="participant", columns="condition", values=[*MEASURES, "smile"])
+        index="participant", columns="condition", values=list(MEASURES))
     return wide.dropna(), sorted(set(bad))
 
 
@@ -183,8 +184,8 @@ def plot_timeseries(series, onsets, excluded, path, fake):
 
 def plot_conditions(wide, path, fake):
     """One line per participant, black dots for the mean."""
-    fig, axes = plt.subplots(1, len(MEASURES), figsize=(10, 3.8), layout="constrained")
-    for ax, (column, (title, scale)) in zip(axes, MEASURES.items()):
+    fig, axes = plt.subplots(2, 2, figsize=(9, 7.4), layout="constrained")
+    for ax, (column, (title, scale)) in zip(axes.flat, MEASURES.items()):
         values = wide[column][CONDITIONS] * scale
         for _, row in values.iterrows():
             ax.plot([0, 1], row, color=GRID, linewidth=1, zorder=1)
@@ -193,6 +194,8 @@ def plot_conditions(wide, path, fake):
                        edgecolor="white", linewidth=1, zorder=2)
         ax.plot([0, 1], values.mean(), color=INK, linewidth=2, marker="D", markersize=7, zorder=3)
         style(ax)
+        if column == "smile":  # tiny differences must not look large
+            ax.set_ylim(0, max(20, values.max().max() * 1.1))
         ax.set_xticks([0, 1], [c.title() for c in CONDITIONS])
         ax.set_xlim(-0.3, 1.3)
         ax.set_title(title, loc="left", color=INK, fontsize=10)
@@ -217,7 +220,7 @@ def main():
         raise SystemExit("Iki kosulu da tamamlayan kullanilabilir katilimci yok.")
     tests = pd.DataFrame([
         {"measure": m, **compare(wide[m]["gesture"], wide[m]["static"])}
-        for m in [*MEASURES, "smile"]])
+        for m in MEASURES])
     tests.to_csv(out / "tests.csv", index=False)
     plot_timeseries(series, onsets, excluded, out / "timeseries.png", fake)
     plot_conditions(wide, out / "conditions.png", fake)
