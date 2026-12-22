@@ -1,0 +1,70 @@
+﻿participant,group,experimenter,session,story,condition,block,item,text,response,response_index,correct,category,kategori,jest,shown_position,order,rt_ms,time
+P24,G4,Ebrar,,,,consent,consent,Yukarıdaki bilgileri okudum ve çalışmaya katılmayı kabul ediyorum.,evet,,,,,,,,,2026-12-22T11:26:14.621Z
+P24,G4,Ebrar,,,,demographics,age,Yaş aralığınız,18–24,0,,,,,,,,2026-12-22T11:26:24.413Z
+P24,G4,Ebrar,,,,demographics,gender,Cinsiyetiniz,Kadın,0,,,,,,,,2026-12-22T11:26:24.413Z
+P24,G4,Ebrar,,,,demographics,education,Eğitim durumunuz,Üniversite,3,,,,,,,,2026-12-22T11:26:24.413Z
+P24,G4,Ebrar,,,,demographics,robot_experience,Daha önce bir robotla (fiziksel veya ekranda) etkileşime girdiniz mi?,Birkaç kez,1,,,,,,,,2026-12-22T11:26:24.413Z
+P24,G4,Ebrar,,,,demographics,glasses,Gözlük veya lens kullanıyor musunuz?,Hayır,1,,,,,,,,2026-12-22T11:26:24.413Z
+P24,G4,Ebrar,1,B,gesture,distraction,countback,"Düğmeye bastıktan sonra 100'den geriye üçer üçer, yüksek sesle sayın: 100, 97, 94, …",20 sn,,,,,,,,,2026-12-22T11:30:30.706Z
+P24,G4,Ebrar,1,B,gesture,quiz,B_q8,Akşam ateşin yanındaki sepette kaç ballı çörek vardı?,Altı,2,1,hareketsiz,,,2,1,3710,2026-12-22T11:30:39.196Z
+P24,G4,Ebrar,1,B,gesture,quiz,B_q10,Hikâyenin sonunda Pıtır neden mutluydu?,Paylaşınca oyunun daha güzel olduğunu öğrendiği için,0,1,neden,,,3,2,4964,2026-12-22T11:30:44.182Z
+P24,G4,Ebrar,1,B,gesture,quiz,B_q1,"""Bu top artık benim!"" dedikten sonra Pıtır topla ne yaptı?",Ayağıyla vurup uzaklara yolladı,3,1,hareket,bacak,tekme_sol,2,3,6595,2026-12-22T11:30:50.803Z
+P24,G4,Ebrar,1,B,gesture,quiz,B_q3,"Pıtır, Bulut'tan nasıl özür diledi?",Ona dönüp eğilerek,1,1,hareket,vucut,selam_arkadas,1,4,3634,2026-12-22T11:30:54.461Z
+P24,G4,Ebrar,1,B,gesture,quiz,B_q7,Bulut topu görünce Pıtır'a ne sordu?,Kendisinin de oynayıp oynayamayacağını,1,1,hareketsiz,,,1,5,5262,2026-12-22T11:30:59.755Z
+P24,G4,Ebrar,1,B,gesture,quiz,B_q6,"Pıtır, Bulut'un evine geldiğinde Bulut ne yapıyordu?","Tek başına durmuş, kuşları dinliyordu",0,1,hareketsiz,,,0,6,5959,2026-12-22T11:31:05.745Z
+P24,G4,Ebrar,1,B,gesture,quiz,B_q5,Tek başına oynarken Pıtır ne düşündü?,Oyunu birlikte oynayacak kimsesi olmadığını,3,1,hareketsiz,,,3,7,3764,2026-12-22T11:31:09.524Z
+P24,G4,Ebrar,1,B,gesture,quiz,B_q9,Pıtır neden Bulut'tan özür dilemeye karar verdi?,Bulut'u üzdüğünü görüp topun üstündeki notu hatırladığı için,0,1,neden,,,3,8,7651,2026-12-22T11:31:17.202Z
+P24,G4,Ebrar,1,B,gesture,quiz,B_q4,Topun üstündeki notta ne yazıyordu?,"Bu top, paylaşmayı bilenlerindir",2,1,hareketsiz,,,2,9,3575,2026-12-22T11:31:20.805Z
+P24,G4,Ebrar,1,B,gesture,quiz,B_q2,Pıtır topun üstündeki notu hatırlarken ne yaptı?,Merakla başını yana eğdi,2,1,hareket,bas,kafa_egme,3,10,4669,2026-12-22T11:31:25.499Z
+P24,G4,Ebrar,1,B,gesture,quiz,B_q12,Bulut'un evinin önünde olaylar hangi sırayla oldu?,Bulut oynamak istedi → Bulut'un gözleri doldu → Pıtır topu Bulut'a doğru yuvarladı,1,1,sira,,,0,11,14135,2026-12-22T11:31:39.661Z
+P24,G4,Ebrar,1,B,gesture,quiz,B_q11,Olaylar hikâyede hangi sırayla oldu?,Topu buldu → Bulut'a hayır dedi → Özür diledi → Çörekleri paylaştılar,2,1,sira,,,3,12,7394,2026-12-22T11:31:47.082Z
+P24,G4,Ebrar,1,B,gesture,quiz,B_q13,Bu hikâyenin ana fikri nedir?,Paylaşınca oyun da mutluluk da büyür,0,1,anafikir,,,0,13,5934,2026-12-22T11:31:53.047Z
+P24,G4,Ebrar,1,B,gesture,effort,effort,Bu hikâyeyi takip etmek için ne kadar zihinsel çaba harcadınız?,3,,,1-9,,,,,,2026-12-22T11:31:59.541Z
+P24,G4,Ebrar,1,B,gesture,effort,interest,Bu hikâyeyi dinlemek ne kadar ilginizi çekti?,6,,,1-7,,,,,,2026-12-22T11:31:59.541Z
+P24,G4,Ebrar,1,B,gesture,godspeed,animacy_1,Ölü – Canlı,5,,,animacy,,,,,,2026-12-22T11:32:30.861Z
+P24,G4,Ebrar,1,B,gesture,godspeed,animacy_2,Durgun – Hayat dolu,4,,,animacy,,,,,,2026-12-22T11:32:30.861Z
+P24,G4,Ebrar,1,B,gesture,godspeed,animacy_3,Mekanik – Organik,2,,,animacy,,,,,,2026-12-22T11:32:30.861Z
+P24,G4,Ebrar,1,B,gesture,godspeed,animacy_4,Yapay – Gerçekçi,3,,,animacy,,,,,,2026-12-22T11:32:30.861Z
+P24,G4,Ebrar,1,B,gesture,godspeed,animacy_5,Tepkisiz – Etkileşimli,4,,,animacy,,,,,,2026-12-22T11:32:30.861Z
+P24,G4,Ebrar,1,B,gesture,godspeed,animacy_6,İlgisiz – Duyarlı,4,,,animacy,,,,,,2026-12-22T11:32:30.861Z
+P24,G4,Ebrar,1,B,gesture,godspeed,likeability_1,Sevmedim – Sevdim,5,,,likeability,,,,,,2026-12-22T11:32:30.861Z
+P24,G4,Ebrar,1,B,gesture,godspeed,likeability_2,Düşmanca – Arkadaşça,5,,,likeability,,,,,,2026-12-22T11:32:30.861Z
+P24,G4,Ebrar,1,B,gesture,godspeed,likeability_3,Kaba – Nazik,2,,,likeability,,,,,,2026-12-22T11:32:30.861Z
+P24,G4,Ebrar,1,B,gesture,godspeed,likeability_4,Hoş değil – Hoş,4,,,likeability,,,,,,2026-12-22T11:32:30.861Z
+P24,G4,Ebrar,1,B,gesture,godspeed,likeability_5,Berbat – Güzel,4,,,likeability,,,,,,2026-12-22T11:32:30.861Z
+P24,G4,Ebrar,1,B,gesture,control,movement,Turuncu robot (Pıtır) hikâye boyunca ne kadar hareket etti?,5,,,,,,,,,2026-12-22T11:32:30.861Z
+P24,G4,Ebrar,1,B,gesture,control,fit,Pıtır'ın hareketleri anlatılanlarla uyumluydu.,5,,,,,,,,,2026-12-22T11:32:30.861Z
+P24,G4,Ebrar,2,A,static,distraction,countback,"Düğmeye bastıktan sonra 90'dan geriye üçer üçer, yüksek sesle sayın: 90, 87, 84, …",20 sn,,,,,,,,,2026-12-22T11:36:06.830Z
+P24,G4,Ebrar,2,A,static,quiz,A_q10,"Bulut, Pıtır'a neden topa vurmasını söyledi?",Topa ritimle vurmanın dansın ritmini öğreteceğini düşündüğü için,0,1,neden,,,2,1,4354,2026-12-22T11:36:13.547Z
+P24,G4,Ebrar,2,A,static,quiz,A_q3,"Bulut ""Şimdi sıra sende"" deyince Pıtır ne yaptı?",Sayarak üç adım ileri yürüdü,2,1,hareket,bacak,yurume_ileri,3,2,4909,2026-12-22T11:36:18.487Z
+P24,G4,Ebrar,2,A,static,quiz,A_q2,Pıtır dansı ilk kez denediğinde ne yaptı?,Yerinde hızla döndü,0,1,hareket,vucut,donme,0,3,6153,2026-12-22T11:36:24.662Z
+P24,G4,Ebrar,2,A,static,quiz,A_q5,Tosbağa Teyze'ye göre dansın sırrı neydi?,Önce müziğin ritmini dinlemek,2,1,hareketsiz,,,2,4,3482,2026-12-22T11:36:28.171Z
+P24,G4,Ebrar,2,A,static,quiz,A_q6,Başı döndükten sonra Pıtır ne yapmaya karar verdi?,Şenliğe gitmemeye,0,0,hareketsiz,,,2,5,8785,2026-12-22T11:36:36.989Z
+P24,G4,Ebrar,2,A,static,quiz,A_q9,Şenlikte Pıtır'ın başı neden dönmedi?,Ritmi dinleyerek dans ettiği için,3,1,neden,,,1,6,4231,2026-12-22T11:36:41.245Z
+P24,G4,Ebrar,2,A,static,quiz,A_q8,"Bulut, Pıtır'a adım atarken ne yapmasını söyledi?","İçinden bir, iki, üç diye saymasını",0,1,hareketsiz,,,2,7,4529,2026-12-22T11:36:45.800Z
+P24,G4,Ebrar,2,A,static,quiz,A_q4,Tosbağa Teyze'ye göre şenlik saat kaçta başlayacaktı?,Saat dokuzda,2,0,hareketsiz,,,2,8,3274,2026-12-22T11:36:49.105Z
+P24,G4,Ebrar,2,A,static,quiz,A_q1,"Pıtır ""Ben hiç dans etmedim ki"" derken ne yaptı?",Başını iki yana salladı,1,1,hareket,bas,bas_hayir,3,9,4003,2026-12-22T11:36:53.135Z
+P24,G4,Ebrar,2,A,static,quiz,A_q7,Bulut dans etmeyi neye benzetti?,Top oynamaya,3,1,hareketsiz,,,0,10,5741,2026-12-22T11:36:58.904Z
+P24,G4,Ebrar,2,A,static,quiz,A_q12,Bulut'la çalışırken olaylar hangi sırayla oldu?,Pıtır topa vurdu → Pıtır üç adım yürüdü → Bulut dans etti,1,0,sira,,,2,11,4271,2026-12-22T11:37:03.203Z
+P24,G4,Ebrar,2,A,static,quiz,A_q11,Olaylar hikâyede hangi sırayla oldu?,Şenlik haberi geldi → Başı döndü → Bulut'la çalıştı → Şenlikte dans etti,1,1,sira,,,3,12,2245,2026-12-22T11:37:05.481Z
+P24,G4,Ebrar,2,A,static,quiz,A_q13,Bu hikâyenin ana fikri nedir?,Bir şeyi ilk seferde yapamazsak pes etmeyip yeniden denemeliyiz,0,1,anafikir,,,2,13,5292,2026-12-22T11:37:10.797Z
+P24,G4,Ebrar,2,A,static,effort,effort,Bu hikâyeyi takip etmek için ne kadar zihinsel çaba harcadınız?,3,,,1-9,,,,,,2026-12-22T11:37:15.933Z
+P24,G4,Ebrar,2,A,static,effort,interest,Bu hikâyeyi dinlemek ne kadar ilginizi çekti?,2,,,1-7,,,,,,2026-12-22T11:37:15.933Z
+P24,G4,Ebrar,2,A,static,godspeed,animacy_1,Ölü – Canlı,2,,,animacy,,,,,,2026-12-22T11:37:35.794Z
+P24,G4,Ebrar,2,A,static,godspeed,animacy_2,Durgun – Hayat dolu,1,,,animacy,,,,,,2026-12-22T11:37:35.794Z
+P24,G4,Ebrar,2,A,static,godspeed,animacy_3,Mekanik – Organik,1,,,animacy,,,,,,2026-12-22T11:37:35.794Z
+P24,G4,Ebrar,2,A,static,godspeed,animacy_4,Yapay – Gerçekçi,2,,,animacy,,,,,,2026-12-22T11:37:35.794Z
+P24,G4,Ebrar,2,A,static,godspeed,animacy_5,Tepkisiz – Etkileşimli,1,,,animacy,,,,,,2026-12-22T11:37:35.794Z
+P24,G4,Ebrar,2,A,static,godspeed,animacy_6,İlgisiz – Duyarlı,2,,,animacy,,,,,,2026-12-22T11:37:35.794Z
+P24,G4,Ebrar,2,A,static,godspeed,likeability_1,Sevmedim – Sevdim,2,,,likeability,,,,,,2026-12-22T11:37:35.794Z
+P24,G4,Ebrar,2,A,static,godspeed,likeability_2,Düşmanca – Arkadaşça,4,,,likeability,,,,,,2026-12-22T11:37:35.794Z
+P24,G4,Ebrar,2,A,static,godspeed,likeability_3,Kaba – Nazik,3,,,likeability,,,,,,2026-12-22T11:37:35.794Z
+P24,G4,Ebrar,2,A,static,godspeed,likeability_4,Hoş değil – Hoş,3,,,likeability,,,,,,2026-12-22T11:37:35.794Z
+P24,G4,Ebrar,2,A,static,godspeed,likeability_5,Berbat – Güzel,3,,,likeability,,,,,,2026-12-22T11:37:35.794Z
+P24,G4,Ebrar,2,A,static,control,movement,Turuncu robot (Pıtır) hikâye boyunca ne kadar hareket etti?,1,,,,,,,,,2026-12-22T11:37:35.794Z
+P24,G4,Ebrar,,,,closing,heard_before,Bu hikâyelerden birini daha önce duymuş muydunuz?,Hayır,1,,,,,,,,2026-12-22T11:37:45.248Z
+P24,G4,Ebrar,,,,closing,av_problem,Hikâyeleri dinlerken ses ya da görüntüyle ilgili bir sorun yaşadınız mı?,Hayır,1,,,,,,,,2026-12-22T11:37:45.248Z
+P24,G4,Ebrar,,,,closing,av_detail,Evet ise kısaca açıklayın:,,,,,,,,,,2026-12-22T11:37:45.248Z
+P24,G4,Ebrar,,,,closing,purpose_guess,Sizce bu çalışma neyi ölçmeye çalışıyordu?,,,,,,,,,,2026-12-22T11:37:45.248Z
+P24,G4,Ebrar,,,,closing,preference,Hangi anlatımı daha çok beğendiniz?,1. hikâye,0,,gesture,,,,,,2026-12-22T11:37:45.248Z
+P24,G4,Ebrar,,,,closing,comment,Neden? (isteğe bağlı),,,,,,,,,,2026-12-22T11:37:45.248Z
