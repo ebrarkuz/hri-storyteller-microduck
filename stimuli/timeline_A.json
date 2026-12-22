@@ -6,99 +6,159 @@
   "quiz_tag": ""
  },
  {
-  "timestamp_sec": 16.325,
-  "narration": "derin bir nefes",
+  "timestamp_sec": 7.996,
+  "narration": "başını kaldırıp gökyüzüne",
   "duck_action": "yukari_bakma",
   "quiz_tag": ""
  },
  {
-  "timestamp_sec": 22.889,
-  "narration": "iki kurbağanın",
-  "duck_action": "",
-  "quiz_tag": "A_q1"
- },
- {
-  "timestamp_sec": 32.756,
+  "timestamp_sec": 13.441,
   "narration": "etrafına bakındı",
   "duck_action": "etrafa_bakma",
-  "quiz_tag": "A_q2"
- },
- {
-  "timestamp_sec": 47.617,
-  "narration": "yere baktı",
-  "duck_action": "yere_bakma",
-  "quiz_tag": "A_q3"
- },
- {
-  "timestamp_sec": 60.478,
-  "narration": "Merakına yenildi",
-  "duck_action": "bas_sallama",
   "quiz_tag": ""
  },
  {
-  "timestamp_sec": 73.881,
-  "narration": "arkadaşına dönüp eğildi",
-  "duck_action": "selam_arkadas",
+  "timestamp_sec": 20.194,
+  "narration": "saat sekizde",
+  "duck_action": "",
   "quiz_tag": "A_q4"
  },
  {
-  "timestamp_sec": 85.014,
-  "narration": "dört kardeşiyle",
-  "duck_action": "",
-  "quiz_tag": "A_q5"
- },
- {
-  "timestamp_sec": 94.839,
-  "narration": "yukarı baktı",
-  "duck_action": "yukari_bakma",
-  "quiz_tag": ""
- },
- {
-  "timestamp_sec": 109.353,
-  "narration": "eğilip zili",
-  "duck_action": "yerden_alma",
-  "quiz_tag": ""
- },
- {
-  "timestamp_sec": 117.944,
-  "narration": "yağmur şarkısına",
-  "duck_action": "",
-  "quiz_tag": "A_q6"
- },
- {
-  "timestamp_sec": 125.006,
-  "narration": "başını salladı",
-  "duck_action": "bas_sallama",
-  "quiz_tag": ""
- },
- {
-  "timestamp_sec": 134.894,
-  "narration": "oturdu",
-  "duck_action": "yemek",
-  "quiz_tag": "A_q7"
- },
- {
-  "timestamp_sec": 148.806,
-  "narration": "üzümlü kek",
-  "duck_action": "",
-  "quiz_tag": "A_q8"
- },
- {
-  "timestamp_sec": 155.658,
-  "narration": "yukarı baktı",
-  "duck_action": "yukari_bakma",
-  "quiz_tag": "A_q9"
- },
- {
-  "timestamp_sec": 169.672,
-  "narration": "heyecanla kıpırdandı",
+  "timestamp_sec": 24.552,
+  "narration": "heyecandan yerinde duramadı",
   "duck_action": "heyecan",
   "quiz_tag": ""
  },
  {
-  "timestamp_sec": 176.625,
-  "narration": "pazartesi günü",
+  "timestamp_sec": 27.404,
+  "narration": "başını iki yana salladı",
+  "duck_action": "bas_hayir",
+  "quiz_tag": "A_q1"
+ },
+ {
+  "timestamp_sec": 34.204,
+  "narration": "müziğin ritmini dinlemektir",
   "duck_action": "",
-  "quiz_tag": "A_q10"
+  "quiz_tag": "A_q5"
+ },
+ {
+  "timestamp_sec": 37.394,
+  "narration": "yerinde hızla döndü",
+  "duck_action": "donme",
+  "quiz_tag": "A_q2"
+ },
+ {
+  "timestamp_sec": 46.524,
+  "narration": "Şaşkınlıkla geri çekildi",
+  "duck_action": "sasirma",
+  "quiz_tag": ""
+ },
+ {
+  "timestamp_sec": 50.311,
+  "narration": "başını önüne eğip",
+  "duck_action": "uzgun",
+  "quiz_tag": ""
+ },
+ {
+  "timestamp_sec": 56.991,
+  "narration": "dans öğretecek bir arkadaş",
+  "duck_action": "",
+  "quiz_tag": "A_q6"
+ },
+ {
+  "timestamp_sec": 61.509,
+  "narration": "Öğle vakti",
+  "duck_action": "giris",
+  "quiz_tag": ""
+ },
+ {
+  "timestamp_sec": 69.343,
+  "narration": "eğilip selam verdi",
+  "duck_action": "selam_arkadas",
+  "quiz_tag": ""
+ },
+ {
+  "timestamp_sec": 77.407,
+  "narration": "top oynamaya benzer",
+  "duck_action": "",
+  "quiz_tag": "A_q7"
+ },
+ {
+  "timestamp_sec": 85.144,
+  "narration": "merakla başını yana",
+  "duck_action": "kafa_egme",
+  "quiz_tag": ""
+ },
+ {
+  "timestamp_sec": 88.098,
+  "narration": "ayaklarına dikkatle baktı",
+  "duck_action": "yere_bakma",
+  "quiz_tag": ""
+ },
+ {
+  "timestamp_sec": 95.028,
+  "narration": "bir, iki, üç diye say",
+  "duck_action": "",
+  "quiz_tag": "A_q8"
+ },
+ {
+  "timestamp_sec": 99.607,
+  "narration": "üç adım ileri yürüdü",
+  "duck_action": "yurume_ileri",
+  "quiz_tag": "A_q3"
+ },
+ {
+  "timestamp_sec": 112.098,
+  "narration": "sağ ayağıyla vurdu",
+  "duck_action": "tekme_sag",
+  "quiz_tag": ""
+ },
+ {
+  "timestamp_sec": 120.302,
+  "narration": "sol ayağıyla vurdu",
+  "duck_action": "tekme_sol",
+  "quiz_tag": ""
+ },
+ {
+  "timestamp_sec": 127.246,
+  "narration": "gülerek başını salladı",
+  "duck_action": "bas_sallama",
+  "quiz_tag": ""
+ },
+ {
+  "timestamp_sec": 136.728,
+  "narration": "çimenlere oturup",
+  "duck_action": "oturma",
+  "quiz_tag": ""
+ },
+ {
+  "timestamp_sec": 146.089,
+  "narration": "gökyüzündeki aya baktı",
+  "duck_action": "yukari_bakma",
+  "quiz_tag": ""
+ },
+ {
+  "timestamp_sec": 150.218,
+  "narration": "birlikte dans etmeye",
+  "duck_action": "dans",
+  "quiz_tag": ""
+ },
+ {
+  "timestamp_sec": 162.83,
+  "narration": "öne eğilerek herkese",
+  "duck_action": "egilme",
+  "quiz_tag": ""
+ },
+ {
+  "timestamp_sec": 165.667,
+  "narration": "Bulut'la oturup",
+  "duck_action": "yemek",
+  "quiz_tag": ""
+ },
+ {
+  "timestamp_sec": 179.968,
+  "narration": "mutlulukla kıpırdandı",
+  "duck_action": "heyecan",
+  "quiz_tag": ""
  }
 ]

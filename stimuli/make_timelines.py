@@ -13,7 +13,8 @@ Writes  stimuli/timeline_<X>.json:
   gestures for the analysis (it treats every non-empty duck_action as an onset).
 - One row per "hareketsiz" question (duck_action = ""), at the moment its answer
   is spoken. "hareket" questions are tagged on the gesture whose window holds them.
-- quiz_tag uses the participant screen's ids (A_q1 ... A_q10).
+- quiz_tag uses the participant screen's ids (A_q1 ... A_q13). Questions without an
+  anchor (sira, anafikir) have no moment in the video and get no row.
 Times are seconds from the start of the video, as playback_start marks it.
 Run again whenever Ebrar re-renders the videos.
 """
@@ -67,8 +68,10 @@ def build(story):
         lo, hi = float(r["pencere_basi"]), float(r["pencere_sonu"])
         tags = []
         for k, q in enumerate(questions, 1):
+            if q["tip"] != "hareket":
+                continue
             starts = phrase_starts(words, q["anchor"])
-            if q["tip"] == "hareket" and starts and lo <= starts[0] + PAD_S <= hi:
+            if starts and lo <= starts[0] + PAD_S <= hi:
                 tags.append(f"{story}_q{k}")
         tagged.update(tags)
         rows.append({"timestamp_sec": round(float(r["baslangic_sn"]), 3),
@@ -77,13 +80,15 @@ def build(story):
 
     for k, q in enumerate(questions, 1):
         qid = f"{story}_q{k}"
+        if not q["anchor"]:  # sira / anafikir: not tied to a moment in the video
+            continue
         starts = phrase_starts(words, q["anchor"])
         if not starts:
             raise SystemExit(f"{story}: soru {k} anchor metinde yok: {q['anchor']}")
         if q["tip"] == "hareketsiz":
             rows.append({"timestamp_sec": round(starts[0] + PAD_S, 3), "narration": q["anchor"],
                          "duck_action": "", "quiz_tag": qid})
-        elif qid not in tagged:
+        elif q["tip"] == "hareket" and qid not in tagged:
             print(f"UYARI {story}: hareket sorusu {k} hicbir jest penceresine dusmuyor ({q['anchor']}).")
     return sorted(rows, key=lambda r: r["timestamp_sec"])
 
