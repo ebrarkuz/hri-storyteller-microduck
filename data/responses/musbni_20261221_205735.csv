@@ -1,0 +1,11 @@
+﻿participant,group,experimenter,session,story,condition,block,item,text,response,response_index,correct,category,kategori,jest,shown_position,order,rt_ms,time
+musbni,G2,Musab,,,,consent,consent,Yukarıdaki bilgileri okudum ve çalışmaya katılmayı kabul ediyorum.,evet,,,,,,,,,2026-12-21T17:57:38.536Z
+musbni,G2,Musab,,,,demographics,age,Yaş aralığınız,18–24,0,,,,,,,,2026-12-21T17:57:49.407Z
+musbni,G2,Musab,,,,demographics,gender,Cinsiyetiniz,Erkek,1,,,,,,,,2026-12-21T17:57:49.407Z
+musbni,G2,Musab,,,,demographics,education,Eğitim durumunuz,Üniversite,3,,,,,,,,2026-12-21T17:57:49.407Z
+musbni,G2,Musab,,,,demographics,robot_experience,Daha önce bir robotla (fiziksel veya ekranda) etkileşime girdiniz mi?,Birkaç kez,1,,,,,,,,2026-12-21T17:57:49.407Z
+musbni,G2,Musab,,,,demographics,glasses,Gözlük veya lens kullanıyor musunuz?,Hayır,1,,,,,,,,2026-12-21T17:57:49.408Z
+musbni,G2,Musab,1,A,gesture,distraction,countback,"Düğmeye bastıktan sonra 100'den geriye üçer üçer, yüksek sesle sayın: 100, 97, 94, …",20 sn,,,,,,,,,2026-12-21T18:01:39.065Z
+musbni,G2,Musab,1,A,gesture,quiz,A_q2,Pıtır dansı ilk kez denediğinde ne yaptı?,Yerinde hızla döndü,0,1,hareket,vucut,donme,2,1,5843,2026-12-21T18:01:49.832Z
+musbni,G2,Musab,1,A,gesture,quiz,A_q1,"Pıtır ""Ben hiç dans etmedim ki"" derken ne yaptı?",Başını iki yana salladı,1,1,hareket,bas,bas_hayir,2,2,3942,2026-12-21T18:01:53.797Z
+musbni,G2,Musab,1,A,gesture,quiz,A_q5,Tosbağa Teyze'ye göre dansın sırrı neydi?,Önce müziğin ritmini dinlemek,2,1,hareketsiz,,,3,3,4860,2026-12-21T18:01:58.677Z

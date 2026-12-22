@@ -1,0 +1,869 @@
+{
+ "version": 2,
+ "participant": "P22",
+ "group": "G2",
+ "experimenter": "Ebrar",
+ "file_id": "P22_20261221_231821",
+ "started_at": "2026-12-21T20:18:21.264Z",
+ "finished_at": "2026-12-21T20:32:29.893Z",
+ "aborted": false,
+ "last_stage": "done",
+ "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+ "camera": {
+  "reachable_at_start": true,
+  "calibrated": true,
+  "calibration_attempts": 1,
+  "skipped": false,
+  "started_by_screen": true,
+  "calibration_skipped": true,
+  "calibration_watched_s": 21.6
+ },
+ "demographics": {
+  "age": "18–24",
+  "gender": "Kadın",
+  "education": "Üniversite",
+  "robot_experience": "Birkaç kez",
+  "glasses": "Evet"
+ },
+ "sessions": [
+  {
+   "session": 1,
+   "story": "A",
+   "condition": "gesture",
+   "video": "A_moving.mp4",
+   "video_started_at": "2026-12-21T20:19:21.109Z",
+   "video_ended_at": "2026-12-21T20:22:25.568Z",
+   "distraction": {
+    "seconds": 20,
+    "started_at": "2026-12-21T20:22:40.088Z",
+    "ended_at": "2026-12-21T20:23:00.097Z"
+   },
+   "quiz_order": [
+    "A_q1",
+    "A_q10",
+    "A_q2",
+    "A_q3",
+    "A_q4",
+    "A_q8",
+    "A_q5",
+    "A_q7",
+    "A_q9",
+    "A_q6",
+    "A_q12",
+    "A_q11",
+    "A_q13"
+   ],
+   "quiz": [
+    {
+     "id": "A_q1",
+     "order": 1,
+     "answer": 1,
+     "shown_position": 2,
+     "option_order": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "correct_answer": 1,
+     "correct": 1,
+     "tip": "hareket",
+     "kategori": "bas",
+     "jest": "bas_hayir",
+     "rt_ms": 5969,
+     "q": "Pıtır \"Ben hiç dans etmedim ki\" derken ne yaptı?",
+     "options": [
+      "Gözlerini kapattı",
+      "Başını iki yana salladı",
+      "Yuvasına geri girdi",
+      "Ayağını yere vurdu"
+     ]
+    },
+    {
+     "id": "A_q10",
+     "order": 2,
+     "answer": 0,
+     "shown_position": 3,
+     "option_order": [
+      1,
+      2,
+      3,
+      0
+     ],
+     "correct_answer": 0,
+     "correct": 1,
+     "tip": "neden",
+     "kategori": "",
+     "jest": "",
+     "rt_ms": 4206,
+     "q": "Bulut, Pıtır'a neden topa vurmasını söyledi?",
+     "options": [
+      "Topa ritimle vurmanın dansın ritmini öğreteceğini düşündüğü için",
+      "Şenlikte top oyunu da olacağı için",
+      "Kendisi dans etmekten yorulduğu için",
+      "Pıtır top oynamayı çok sevdiği için"
+     ]
+    },
+    {
+     "id": "A_q2",
+     "order": 3,
+     "answer": 0,
+     "shown_position": 3,
+     "option_order": [
+      3,
+      1,
+      2,
+      0
+     ],
+     "correct_answer": 0,
+     "correct": 1,
+     "tip": "hareket",
+     "kategori": "vucut",
+     "jest": "donme",
+     "rt_ms": 4468,
+     "q": "Pıtır dansı ilk kez denediğinde ne yaptı?",
+     "options": [
+      "Yerinde hızla döndü",
+      "Takla attı",
+      "Tek ayağının üstünde durdu",
+      "Yere uzandı"
+     ]
+    },
+    {
+     "id": "A_q3",
+     "order": 4,
+     "answer": 2,
+     "shown_position": 2,
+     "option_order": [
+      3,
+      1,
+      2,
+      0
+     ],
+     "correct_answer": 2,
+     "correct": 1,
+     "tip": "hareket",
+     "kategori": "bacak",
+     "jest": "yurume_ileri",
+     "rt_ms": 5101,
+     "q": "Bulut \"Şimdi sıra sende\" deyince Pıtır ne yaptı?",
+     "options": [
+      "Bulut'un arkasına saklandı",
+      "Gözlerini kapatıp bekledi",
+      "Sayarak üç adım ileri yürüdü",
+      "Tek ayağının üstünde durdu"
+     ]
+    },
+    {
+     "id": "A_q4",
+     "order": 5,
+     "answer": 2,
+     "shown_position": 0,
+     "option_order": [
+      2,
+      3,
+      0,
+      1
+     ],
+     "correct_answer": 1,
+     "correct": 0,
+     "tip": "hareketsiz",
+     "kategori": "",
+     "jest": "",
+     "rt_ms": 4020,
+     "q": "Tosbağa Teyze'ye göre şenlik saat kaçta başlayacaktı?",
+     "options": [
+      "Saat yedide",
+      "Saat sekizde",
+      "Saat dokuzda",
+      "Saat onda"
+     ]
+    },
+    {
+     "id": "A_q8",
+     "order": 6,
+     "answer": 0,
+     "shown_position": 0,
+     "option_order": [
+      0,
+      3,
+      1,
+      2
+     ],
+     "correct_answer": 0,
+     "correct": 1,
+     "tip": "hareketsiz",
+     "kategori": "",
+     "jest": "",
+     "rt_ms": 5488,
+     "q": "Bulut, Pıtır'a adım atarken ne yapmasını söyledi?",
+     "options": [
+      "İçinden bir, iki, üç diye saymasını",
+      "Gözlerini kapatmasını",
+      "Müziği yüksek sesle söylemesini",
+      "Kendisinin arkasından yürümesini"
+     ]
+    },
+    {
+     "id": "A_q5",
+     "order": 7,
+     "answer": 2,
+     "shown_position": 1,
+     "option_order": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "correct_answer": 2,
+     "correct": 1,
+     "tip": "hareketsiz",
+     "kategori": "",
+     "jest": "",
+     "rt_ms": 4905,
+     "q": "Tosbağa Teyze'ye göre dansın sırrı neydi?",
+     "options": [
+      "Hızlı dönmek",
+      "Çok pratik yapmak",
+      "Önce müziğin ritmini dinlemek",
+      "Başkalarını taklit etmek"
+     ]
+    },
+    {
+     "id": "A_q7",
+     "order": 8,
+     "answer": 3,
+     "shown_position": 0,
+     "option_order": [
+      3,
+      1,
+      2,
+      0
+     ],
+     "correct_answer": 3,
+     "correct": 1,
+     "tip": "hareketsiz",
+     "kategori": "",
+     "jest": "",
+     "rt_ms": 3748,
+     "q": "Bulut dans etmeyi neye benzetti?",
+     "options": [
+      "Yüzmeye",
+      "Şarkı söylemeye",
+      "Uçmaya",
+      "Top oynamaya"
+     ]
+    },
+    {
+     "id": "A_q9",
+     "order": 9,
+     "answer": 3,
+     "shown_position": 2,
+     "option_order": [
+      2,
+      1,
+      3,
+      0
+     ],
+     "correct_answer": 3,
+     "correct": 1,
+     "tip": "neden",
+     "kategori": "",
+     "jest": "",
+     "rt_ms": 3791,
+     "q": "Şenlikte Pıtır'ın başı neden dönmedi?",
+     "options": [
+      "Bu kez hiç dönmediği için",
+      "Bulut onu tuttuğu için",
+      "Müzik çok yavaş olduğu için",
+      "Ritmi dinleyerek dans ettiği için"
+     ]
+    },
+    {
+     "id": "A_q6",
+     "order": 10,
+     "answer": 1,
+     "shown_position": 0,
+     "option_order": [
+      1,
+      2,
+      3,
+      0
+     ],
+     "correct_answer": 1,
+     "correct": 1,
+     "tip": "hareketsiz",
+     "kategori": "",
+     "jest": "",
+     "rt_ms": 10766,
+     "q": "Başı döndükten sonra Pıtır ne yapmaya karar verdi?",
+     "options": [
+      "Şenliğe gitmemeye",
+      "Ona dans öğretecek bir arkadaş bulmaya",
+      "Bütün gün tek başına çalışmaya",
+      "Tosbağa Teyze'den ders almaya"
+     ]
+    },
+    {
+     "id": "A_q12",
+     "order": 11,
+     "answer": 3,
+     "shown_position": 2,
+     "option_order": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "correct_answer": 2,
+     "correct": 0,
+     "tip": "sira",
+     "kategori": "",
+     "jest": "",
+     "rt_ms": 9998,
+     "q": "Bulut'la çalışırken olaylar hangi sırayla oldu?",
+     "options": [
+      "Pıtır üç adım yürüdü → Bulut dans etti → Pıtır topa vurdu",
+      "Pıtır topa vurdu → Pıtır üç adım yürüdü → Bulut dans etti",
+      "Bulut dans etti → Pıtır üç adım yürüdü → Pıtır topa vurdu",
+      "Bulut dans etti → Pıtır topa vurdu → Pıtır üç adım yürüdü"
+     ]
+    },
+    {
+     "id": "A_q11",
+     "order": 12,
+     "answer": 1,
+     "shown_position": 3,
+     "option_order": [
+      3,
+      2,
+      0,
+      1
+     ],
+     "correct_answer": 1,
+     "correct": 1,
+     "tip": "sira",
+     "kategori": "",
+     "jest": "",
+     "rt_ms": 5867,
+     "q": "Olaylar hikâyede hangi sırayla oldu?",
+     "options": [
+      "Başı döndü → Şenlik haberi geldi → Bulut'la çalıştı → Şenlikte dans etti",
+      "Şenlik haberi geldi → Başı döndü → Bulut'la çalıştı → Şenlikte dans etti",
+      "Şenlik haberi geldi → Bulut'la çalıştı → Başı döndü → Şenlikte dans etti",
+      "Bulut'la çalıştı → Şenlik haberi geldi → Başı döndü → Şenlikte dans etti"
+     ]
+    },
+    {
+     "id": "A_q13",
+     "order": 13,
+     "answer": 0,
+     "shown_position": 2,
+     "option_order": [
+      1,
+      2,
+      0,
+      3
+     ],
+     "correct_answer": 0,
+     "correct": 1,
+     "tip": "anafikir",
+     "kategori": "",
+     "jest": "",
+     "rt_ms": 3954,
+     "q": "Bu hikâyenin ana fikri nedir?",
+     "options": [
+      "Bir şeyi ilk seferde yapamazsak pes etmeyip yeniden denemeliyiz",
+      "Hızlı olan her zaman kazanır",
+      "Yeni şeyler denemek tehlikelidir, bildiğimizi yapmalıyız",
+      "Büyüklerin her sözü dinlenmez"
+     ]
+    }
+   ],
+   "quiz_correct": 11,
+   "quiz_correct_main": 10,
+   "effort": {
+    "effort": 2,
+    "interest": 4
+   },
+   "godspeed": {
+    "animacy_1": 4,
+    "animacy_2": 4,
+    "animacy_3": 3,
+    "animacy_4": 2,
+    "animacy_5": 5,
+    "animacy_6": 4,
+    "likeability_1": 4,
+    "likeability_2": 5,
+    "likeability_3": 5,
+    "likeability_4": 5,
+    "likeability_5": 5
+   },
+   "animacy_mean": 3.6666666666666665,
+   "likeability_mean": 4.8,
+   "control": {
+    "movement": 3,
+    "fit": 3
+   }
+  },
+  {
+   "session": 2,
+   "story": "B",
+   "condition": "static",
+   "video": "B_static.mp4",
+   "video_started_at": "2026-12-21T20:25:14.286Z",
+   "video_ended_at": "2026-12-21T20:28:23.939Z",
+   "distraction": {
+    "seconds": 20,
+    "started_at": "2026-12-21T20:28:31.712Z",
+    "ended_at": "2026-12-21T20:28:51.724Z"
+   },
+   "quiz_order": [
+    "B_q6",
+    "B_q10",
+    "B_q2",
+    "B_q1",
+    "B_q3",
+    "B_q5",
+    "B_q7",
+    "B_q4",
+    "B_q9",
+    "B_q8",
+    "B_q12",
+    "B_q11",
+    "B_q13"
+   ],
+   "quiz": [
+    {
+     "id": "B_q6",
+     "order": 1,
+     "answer": 0,
+     "shown_position": 3,
+     "option_order": [
+      3,
+      2,
+      1,
+      0
+     ],
+     "correct_answer": 0,
+     "correct": 1,
+     "tip": "hareketsiz",
+     "kategori": "",
+     "jest": "",
+     "rt_ms": 7923,
+     "q": "Pıtır, Bulut'un evine geldiğinde Bulut ne yapıyordu?",
+     "options": [
+      "Tek başına durmuş, kuşları dinliyordu",
+      "Topla oynuyordu",
+      "Bahçeyi suluyordu",
+      "Uyuyordu"
+     ]
+    },
+    {
+     "id": "B_q10",
+     "order": 2,
+     "answer": 0,
+     "shown_position": 3,
+     "option_order": [
+      1,
+      2,
+      3,
+      0
+     ],
+     "correct_answer": 0,
+     "correct": 1,
+     "tip": "neden",
+     "kategori": "",
+     "jest": "",
+     "rt_ms": 2892,
+     "q": "Hikâyenin sonunda Pıtır neden mutluydu?",
+     "options": [
+      "Paylaşınca oyunun daha güzel olduğunu öğrendiği için",
+      "Topu geri aldığı için",
+      "Dans yarışmasını kazandığı için",
+      "Çok çörek yediği için"
+     ]
+    },
+    {
+     "id": "B_q2",
+     "order": 3,
+     "answer": 2,
+     "shown_position": 0,
+     "option_order": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "correct_answer": 2,
+     "correct": 1,
+     "tip": "hareket",
+     "kategori": "bas",
+     "jest": "kafa_egme",
+     "rt_ms": 5303,
+     "q": "Pıtır topun üstündeki notu hatırlarken ne yaptı?",
+     "options": [
+      "Gözlerini kapadı",
+      "Takla attı",
+      "Merakla başını yana eğdi",
+      "Ayağını yere vurdu"
+     ]
+    },
+    {
+     "id": "B_q1",
+     "order": 4,
+     "answer": 2,
+     "shown_position": 2,
+     "option_order": [
+      1,
+      0,
+      2,
+      3
+     ],
+     "correct_answer": 3,
+     "correct": 0,
+     "tip": "hareket",
+     "kategori": "bacak",
+     "jest": "tekme_sol",
+     "rt_ms": 7313,
+     "q": "\"Bu top artık benim!\" dedikten sonra Pıtır topla ne yaptı?",
+     "options": [
+      "Topu çalıların arasına sakladı",
+      "Topu gagasına alıp taşıdı",
+      "Topu Bulut'a götürdü",
+      "Ayağıyla vurup uzaklara yolladı"
+     ]
+    },
+    {
+     "id": "B_q3",
+     "order": 5,
+     "answer": 1,
+     "shown_position": 3,
+     "option_order": [
+      3,
+      0,
+      2,
+      1
+     ],
+     "correct_answer": 1,
+     "correct": 1,
+     "tip": "hareket",
+     "kategori": "vucut",
+     "jest": "selam_arkadas",
+     "rt_ms": 6567,
+     "q": "Pıtır, Bulut'tan nasıl özür diledi?",
+     "options": [
+      "Ona sarılarak",
+      "Ona dönüp eğilerek",
+      "Ona çiçek vererek",
+      "Ona şarkı söyleyerek"
+     ]
+    },
+    {
+     "id": "B_q5",
+     "order": 6,
+     "answer": 3,
+     "shown_position": 1,
+     "option_order": [
+      0,
+      3,
+      1,
+      2
+     ],
+     "correct_answer": 3,
+     "correct": 1,
+     "tip": "hareketsiz",
+     "kategori": "",
+     "jest": "",
+     "rt_ms": 2893,
+     "q": "Tek başına oynarken Pıtır ne düşündü?",
+     "options": [
+      "Topun çok ağır olduğunu",
+      "Eve dönmesi gerektiğini",
+      "Çok acıktığını",
+      "Oyunu birlikte oynayacak kimsesi olmadığını"
+     ]
+    },
+    {
+     "id": "B_q7",
+     "order": 7,
+     "answer": 2,
+     "shown_position": 3,
+     "option_order": [
+      0,
+      1,
+      3,
+      2
+     ],
+     "correct_answer": 1,
+     "correct": 0,
+     "tip": "hareketsiz",
+     "kategori": "",
+     "jest": "",
+     "rt_ms": 6719,
+     "q": "Bulut topu görünce Pıtır'a ne sordu?",
+     "options": [
+      "Topu nereden bulduğunu",
+      "Kendisinin de oynayıp oynayamayacağını",
+      "Topun kimin olduğunu",
+      "Akşam kamp ateşine gelip gelmeyeceğini"
+     ]
+    },
+    {
+     "id": "B_q4",
+     "order": 8,
+     "answer": 2,
+     "shown_position": 2,
+     "option_order": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "correct_answer": 2,
+     "correct": 1,
+     "tip": "hareketsiz",
+     "kategori": "",
+     "jest": "",
+     "rt_ms": 2883,
+     "q": "Topun üstündeki notta ne yazıyordu?",
+     "options": [
+      "Bu top, en hızlı koşanındır",
+      "Bu top, orman halkınındır",
+      "Bu top, paylaşmayı bilenlerindir",
+      "Bu top, Bulut'undur"
+     ]
+    },
+    {
+     "id": "B_q9",
+     "order": 9,
+     "answer": 0,
+     "shown_position": 3,
+     "option_order": [
+      1,
+      2,
+      3,
+      0
+     ],
+     "correct_answer": 0,
+     "correct": 1,
+     "tip": "neden",
+     "kategori": "",
+     "jest": "",
+     "rt_ms": 3364,
+     "q": "Pıtır neden Bulut'tan özür dilemeye karar verdi?",
+     "options": [
+      "Bulut'u üzdüğünü görüp topun üstündeki notu hatırladığı için",
+      "Bulut ona kızdığı için",
+      "Topunu kaybettiği için",
+      "Bulut'un annesi öyle istediği için"
+     ]
+    },
+    {
+     "id": "B_q8",
+     "order": 10,
+     "answer": 2,
+     "shown_position": 2,
+     "option_order": [
+      0,
+      3,
+      2,
+      1
+     ],
+     "correct_answer": 2,
+     "correct": 1,
+     "tip": "hareketsiz",
+     "kategori": "",
+     "jest": "",
+     "rt_ms": 4158,
+     "q": "Akşam ateşin yanındaki sepette kaç ballı çörek vardı?",
+     "options": [
+      "Dört",
+      "Beş",
+      "Altı",
+      "Sekiz"
+     ]
+    },
+    {
+     "id": "B_q12",
+     "order": 11,
+     "answer": 1,
+     "shown_position": 2,
+     "option_order": [
+      2,
+      3,
+      1,
+      0
+     ],
+     "correct_answer": 1,
+     "correct": 1,
+     "tip": "sira",
+     "kategori": "",
+     "jest": "",
+     "rt_ms": 8769,
+     "q": "Bulut'un evinin önünde olaylar hangi sırayla oldu?",
+     "options": [
+      "Bulut'un gözleri doldu → Bulut oynamak istedi → Pıtır topu Bulut'a doğru yuvarladı",
+      "Bulut oynamak istedi → Bulut'un gözleri doldu → Pıtır topu Bulut'a doğru yuvarladı",
+      "Pıtır topu Bulut'a doğru yuvarladı → Bulut oynamak istedi → Bulut'un gözleri doldu",
+      "Bulut oynamak istedi → Pıtır topu Bulut'a doğru yuvarladı → Bulut'un gözleri doldu"
+     ]
+    },
+    {
+     "id": "B_q11",
+     "order": 12,
+     "answer": 2,
+     "shown_position": 1,
+     "option_order": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "correct_answer": 2,
+     "correct": 1,
+     "tip": "sira",
+     "kategori": "",
+     "jest": "",
+     "rt_ms": 5207,
+     "q": "Olaylar hikâyede hangi sırayla oldu?",
+     "options": [
+      "Bulut'a hayır dedi → Topu buldu → Özür diledi → Çörekleri paylaştılar",
+      "Topu buldu → Özür diledi → Bulut'a hayır dedi → Çörekleri paylaştılar",
+      "Topu buldu → Bulut'a hayır dedi → Özür diledi → Çörekleri paylaştılar",
+      "Topu buldu → Bulut'a hayır dedi → Çörekleri paylaştılar → Özür diledi"
+     ]
+    },
+    {
+     "id": "B_q13",
+     "order": 13,
+     "answer": 0,
+     "shown_position": 0,
+     "option_order": [
+      0,
+      1,
+      3,
+      2
+     ],
+     "correct_answer": 0,
+     "correct": 1,
+     "tip": "anafikir",
+     "kategori": "",
+     "jest": "",
+     "rt_ms": 4096,
+     "q": "Bu hikâyenin ana fikri nedir?",
+     "options": [
+      "Paylaşınca oyun da mutluluk da büyür",
+      "Bulduğumuz şeyi hemen saklamalıyız",
+      "Tek başına oynamak en eğlencelisidir",
+      "Notları okumak zaman kaybıdır"
+     ]
+    }
+   ],
+   "quiz_correct": 11,
+   "quiz_correct_main": 10,
+   "effort": {
+    "effort": 5,
+    "interest": 4
+   },
+   "godspeed": {
+    "animacy_1": 3,
+    "animacy_2": 3,
+    "animacy_3": 3,
+    "animacy_4": 2,
+    "animacy_5": 2,
+    "animacy_6": 3,
+    "likeability_1": 2,
+    "likeability_2": 3,
+    "likeability_3": 3,
+    "likeability_4": 3,
+    "likeability_5": 3
+   },
+   "animacy_mean": 2.6666666666666665,
+   "likeability_mean": 2.8,
+   "control": {
+    "movement": 1
+   }
+  }
+ ],
+ "preference": {
+  "answer": "1. hikâye",
+  "condition": "gesture"
+ },
+ "comment": "",
+ "closing": {
+  "heard_before": "Hayır",
+  "av_problem": "Hayır",
+  "av_detail": "",
+  "purpose_guess": "Robot hareketinin anlatılan hikaye ile ne kadar senkron olduğuna bağlı olarak hikayeye odaklanma ve robota sempati hissetme oranlarının nasıl değiştiğini anlama"
+ },
+ "events": [
+  {
+   "event": "calibration_start",
+   "client_time": "2026-12-21T20:18:56.178Z",
+   "ok": true
+  },
+  {
+   "event": "calibration_end",
+   "client_time": "2026-12-21T20:19:17.909Z",
+   "ok": true
+  },
+  {
+   "event": "playback_start",
+   "session": 1,
+   "story": "A",
+   "condition": "gesture",
+   "client_time": "2026-12-21T20:19:21.110Z",
+   "ok": true
+  },
+  {
+   "event": "playback_end",
+   "session": 1,
+   "story": "A",
+   "condition": "gesture",
+   "client_time": "2026-12-21T20:22:25.568Z",
+   "ok": true
+  },
+  {
+   "event": "playback_start",
+   "session": 2,
+   "story": "B",
+   "condition": "static",
+   "client_time": "2026-12-21T20:25:14.286Z",
+   "ok": true
+  },
+  {
+   "event": "playback_end",
+   "session": 2,
+   "story": "B",
+   "condition": "static",
+   "client_time": "2026-12-21T20:28:23.939Z",
+   "ok": true
+  }
+ ],
+ "videos": {
+  "calibration.mp4": {
+   "size": 2916680,
+   "mtime": 1797765406
+  },
+  "A_moving.mp4": {
+   "size": 21479447,
+   "mtime": 1797797456
+  },
+  "A_static.mp4": {
+   "size": 15483936,
+   "mtime": 1797843077
+  },
+  "B_moving.mp4": {
+   "size": 20315097,
+   "mtime": 1797797456
+  },
+  "B_static.mp4": {
+   "size": 13926449,
+   "mtime": 1797843077
+  }
+ },
+ "saved_at": "2026-12-21T20:32:29.893Z",
+ "consent_at": "2026-12-21T20:18:39.438Z",
+ "break_s": 6
+}
