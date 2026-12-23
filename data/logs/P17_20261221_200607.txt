@@ -1,0 +1,22 @@
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7ab2c4003a30, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7ab2c80024e0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7ab2c81126c0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.
+Kayit: /home/musab/Documents/GitHub/hri-storyteller-microduck/data/P17_20261221_200607.csv
+Olaylar: http://127.0.0.1:8765/event
+Bitirmek icin Ctrl+C
+olay: {'event': 'calibration_start'}
+olay: {'event': 'calibration_end'}
+olay: {'event': 'playback_start', 'session': 1, 'story': 'A', 'condition': 'static'}
+olay: {'event': 'playback_end', 'session': 1, 'story': 'A', 'condition': 'static'}
+olay: {'event': 'playback_start', 'session': 2, 'story': 'B', 'condition': 'gesture'}
+olay: {'event': 'playback_end', 'session': 2, 'story': 'B', 'condition': 'gesture'}
