@@ -1,120 +1,225 @@
 # Storytelling Microduck
 
-AID 466 dönem projesi: robotun jestleri dinleyicinin dikkatini ve hikâyeyi
-hatırlamasını etkiliyor mu?
+**Do a robot's gestures help people pay attention to a story and remember it?**
 
-Bu repoda şu an **kamera / dikkat ölçümü** ve **dikkat analizi** var.
+A human–robot interaction study with a simulated
+[Microduck](https://github.com/pollen-robotics/microduck_rl) robot in
+[MuJoCo](https://mujoco.org). Two robots, **Pıtır** (orange) and **Bulut** (teal), tell
+short Turkish stories. Each participant watches one story with gestures and one story with a
+robot that stands still. We then compare how much they remember, how often they face the
+screen, and how they rate the robot.
 
-> ### 📌 Ebrar ve Zümral: kamera testini yapıp sonucu Musab'a atın
->
-> 1. Aşağıdaki kurulumu yapın.
-> 2. Testi çalıştırın (~1,5 dk): `python -m perception.validate --person ebrar` (ya da `zumral`)
-> 3. `data/validation_..._*.csv` dosyasını **Musab'a mesajla atın**. Git'e eklemeyin.
->
-> Testte: ekrandaki yazıyı takip edin, ~60 cm uzakta oturun, telefonu kucağınızda
-> tutun. "Baş sabit" adımlarında yalnızca gözünüzü oynatın. Gözlük takıyorsanız
-> takılı kalsın.
-> Ek olarak ebrar dikkat dağıldığında kullanıcıyı uyaracak microduck hareketi videosunu da oluşturunca Musab'a salla.
+*AID 466 course project, Group 18, Hacettepe University, December 2026.*
 
-## Kurulum (bir kez)
+<p align="center">
+  <img src="docs/media/story_A_side_by_side.gif" alt="Story A, picnic scene: on the left Pıtır and Bulut dance (gesture condition); on the right the same frame with both robots standing still (static condition)" width="100%">
+</p>
+
+The two videos above play the same sound, scene and camera, frame by frame. The only
+difference is that in the gesture condition the robots move and their beaks move with the speech.
+
+---
+
+## Contents
+
+- [Results](#results)
+- [How the robot videos are made](#how-the-robot-videos-are-made)
+- [The study](#the-study)
+- [Measuring attention](#measuring-attention)
+- [Repository layout](#repository-layout)
+- [Running the code](#running-the-code)
+- [Privacy](#privacy)
+- [Credits](#credits)
+
+---
+
+## Results
+
+24 participants, within-subjects (each person saw both conditions). Paired tests, two-sided,
+α = 0.05; secondary tests corrected with Holm–Bonferroni. Only aggregate values are shown;
+details are in [`rapor.md`](rapor.md) (section 8, in Turkish).
+
+| Hypothesis | Static | Gesture | Difference [95% CI] | dz | Holm p |
+|---|---|---|---|---|---|
+| **H1** total recall (12 questions) | 9.67 | 10.46 | +0.79 [−0.03, 1.62] | 0.40 | 0.066 (raw, primary test) |
+| H1a gesture-linked questions (5) | 4.08 | 4.58 | +0.50 [0.02, 0.98] | 0.44 | 0.131 |
+| H1b other questions (5) | 4.04 | 4.17 | +0.13 [−0.44, 0.69] | 0.09 | 0.649 |
+| H2a screen-facing, whole story (n = 23) | 77.7 % | 86.4 % | +8.7 pts [0.8, 16.6] | 0.47 | 0.131 |
+| H2b screen-facing around gestures (n = 23) | 78.0 % | 86.8 % | +8.8 pts [0.8, 16.8] | 0.48 | 0.131 |
+| **H3** animacy (1–5) | 2.38 | 3.03 | +0.65 [0.23, 1.07] | 0.65 | **0.024** |
+| **H3** likeability (1–5) | 3.26 | 3.74 | +0.48 [0.15, 0.82] | 0.62 | **0.031** |
+| Manipulation check: "the robot moved" (1–5) | 2.04 | 3.75 | +1.71 [1.02, 2.40] | 1.05 | < 0.001 (raw) |
+
+**In short:**
+- Every measure moved in the expected direction.
+- After correction, only **animacy** and **likeability** are significant: with gestures, the
+  robot was seen as more alive and more likeable.
+- Recall (H1) was higher with gestures, but not significantly (p = 0.066). Possible reasons
+  are a ceiling effect (about 10 of 12 correct), a small sample, and noise in the attention
+  measure.
+- 18 of 24 participants preferred the gesture video, 2 preferred the static one and 4 had no preference.
+
+---
+
+## How the robot videos are made
+
+All stimuli are **pre-rendered videos**, so every participant sees exactly the same robot.
+Nothing is controlled live during the study.
+
+```
+story text ──► edge-tts ──► audio + time of every word
+                                   │
+plan JSON (trigger word ──► gesture) ┘
+                                   ▼
+           gesture library ──► commands to pre-trained policies (50 Hz)
+                                   ▼
+                    MuJoCo 3.10.0 physics (5 ms step) ──► 30 fps frames
+                                   ▼
+                        FFmpeg adds the audio ──► MP4
+```
+
+- **Robot and simulator.** Microduck is a small open-source biped from Pollen Robotics. We use
+  its MuJoCo model and its **pre-trained motion policies** (small neural networks, run with
+  ONNX Runtime on a CPU). We did not train anything.
+- **Speech.** [edge-tts](https://github.com/rany2/edge-tts) (voice `tr-TR-EmelNeural`, +35 % rate)
+  reads the story and returns the time of every word.
+- **Word–gesture alignment.** In the plan file, each gesture is linked to a trigger phrase.
+  The gesture starts 0.3 s before that phrase is spoken.
+- **Gesture library.** Our own gestures (walk, spin, sit and eat, kick, dance, nod, wave, look
+  around…) are timed sequences of commands to the policies: body speed, turning, head angles and
+  body pose. Sitting and kicking use their own policies.
+- **Beak.** The model has no beak joint. Right before each frame is drawn, we rotate the lower
+  beak in the image. It opens once per syllable, using the word times. It is only a visual effect
+  and does not affect the physics.
+- **Static condition.** Same audio, scenes and camera. Both robots stand still, the beak stays
+  closed and the ball does not roll.
+
+<p align="center">
+  <img src="docs/media/gesture_library.gif" alt="Four gestures from the gesture library in a 2×2 grid: Pıtır walks, spins, sits down and kicks a ball" width="70%">
+</p>
+
+### Two stories, six scenes
+
+Each story has three scenes. The scene changes with a short fade when a trigger word is spoken.
+Both stories contain the same 22 gestures for Pıtır and 7 for Bulut, each one inside a different event.
+
+<p align="center">
+  <img src="docs/media/scenes.jpg" alt="Six scenes: A1 home by the lake, A2 big tree, A3 picnic, B1 forest clearing, B2 Bulut's house, B3 campfire" width="100%">
+</p>
+
+<p align="center">
+  <img src="docs/media/story_B_side_by_side.gif" alt="Story B in front of Bulut's house: on the left Pıtır kicks the ball to Bulut (gesture condition); on the right both robots stand still (static condition)" width="100%">
+</p>
+
+**Why no ROS?** ROS is useful when a robot is controlled live. Here the robot is not controlled
+live, and Microduck's own software already uses MuJoCo and ONNX. The only live link in the study
+is the screen app telling the camera program when each video starts and ends. A local HTTP
+message is enough for that.
+
+---
+
+## The study
+
+- **Design:** within-subjects. Each participant watches one story with gestures and one story
+  that is static. Story and order are counterbalanced over four groups:
+
+  | Group | First video | Second video |
+  |---|---|---|
+  | G1 | A static | B gesture |
+  | G2 | A gesture | B static |
+  | G3 | B static | A gesture |
+  | G4 | B gesture | A static |
+
+- **Session flow:** consent → demographics → calibration video → story 1 → 20 s count-down
+  (filler task) → 13 recall questions → mental effort and interest → robot questionnaire
+  (Godspeed animacy and likeability) → 1 min break → story 2 → same steps → closing questions → debrief.
+- **Recall questions:** 3 about moments with a gesture, 5 about moments without one, 2 cause–effect
+  questions (answered while Pıtır moves), 2 event-order questions and 1 main-idea question.
+
+The whole session runs in a local web app (`screen/`). Participant answers and camera data are
+saved on the experimenter's computer only.
+
+---
+
+## Measuring attention
+
+A webcam and [MediaPipe](https://ai.google.dev/edge/mediapipe) face landmarks estimate, frame by
+frame, whether the participant is **facing the screen**: the head points at the screen, the eyes are
+open and the gaze is not off to the side. A short calibration video gives each person's neutral pose.
+
+- **No images or video are stored.** Only numbers are written to disk (head angles, gaze, eye
+  closure, a smile score).
+- The screen app sends `playback_start` / `playback_end` events to the camera program, so each frame
+  can be matched to the exact second of the story and to the gesture windows (−1 s to +3 s around each gesture).
+
+`perception/demo.py` contains two presentation demos that were **not** used in the study: a live view of
+the screen-facing estimate, and a closed-loop version where the story pauses and the robot calls the
+viewer back when they look away.
+
+---
+
+## Repository layout
+
+```
+simulation/   video generation: MuJoCo world, gesture library, plans, TTS, beak, rendering
+  stories/    story texts, plan files, word timings, questions
+  out/        final stimuli: A/B × moving/static videos, gesture and beak timelines
+screen/       local web app for the study (participant session + experimenter view)
+perception/   webcam logger (MediaPipe), validation test, presentation demos
+analysis/     attention analysis, statistics and figures
+stimuli/      gesture timelines used by the analysis
+tests/        unit tests
+docs/media/   images for this README
+ANKET.md      questionnaire and session flow (Turkish)
+rapor.md      report notes, decisions and results (Turkish)
+```
+
+---
+
+## Running the code
+
+Python 3.10–3.12.
 
 ```bash
-git clone https://github.com/24Musab25/hri-storyteller-microduck.git
+git clone https://github.com/ebrarkuz/hri-storyteller-microduck.git
 cd hri-storyteller-microduck
-./setup.sh
+./setup.sh                      # creates .venv and installs requirements.txt
+source .venv/bin/activate       # Windows: .venv\Scripts\activate
 ```
 
-Her yeni terminalde önce: `source .venv/bin/activate`
-
-## Komutlar
-
-| Komut | Ne yapar |
+| Command | What it does |
 |---|---|
-| `python -m perception.validate --person ADIN` | Kamera doğru ölçüyor mu testi (~1,5 dk). Ekrandaki yazıyı takip et, telefonu kucağında tut. |
-| `python -m perception.logger --participant TEST --preview` | Kamerayı görüntülü dener. Çıkış: `q`. |
-| `python -m perception.logger --participant P01` | **Deneyde:** katılımcının bakışını kaydeder. Katılımcı başına bir kez. Çıkış: `Ctrl+C`. |
-| `python -m analysis.attention` | Deney bitince grafik ve testleri `results/` içine çıkarır. |
-| `python -m analysis.fake_data` | Analizi denemek için sahte veri üretir. |
-| `python -m pytest` | Kod bozulmuş mu kontrol eder. |
+| `python -m screen.server --open` | Starts the study app at `http://127.0.0.1:8780` (local only). It also starts and stops the camera logger. |
+| `python -m perception.logger --participant TEST --preview` | Tries the camera with a preview window. Quit with `q`. |
+| `python -m perception.validate --person NAME` | Checks the screen-facing measure (about 1.5 min). |
+| `python -m analysis.fake_data` | Creates fake data for testing the analysis. |
+| `python -m analysis.attention --data data/fake --timelines data/fake --out results/fake` | Runs the analysis on the fake data. |
+| `python -m pytest` | Runs the tests. |
 
-Sahte veriyle analiz denemesi:
+The finished stimuli are already in `simulation/out/`. To render them again you need the
+[microduck_rl](https://github.com/pollen-robotics/microduck_rl) repository. See
+[`simulation/README.md`](simulation/README.md) (Turkish).
 
-```bash
-python -m analysis.fake_data
-python -m analysis.attention --data data/fake --timelines data/fake --out results/fake
-```
+More detail, in Turkish: [`screen/README.md`](screen/README.md) (study app) and
+[`simulation/README.md`](simulation/README.md) (videos).
 
-Denemelerde `P01` gibi gerçek kod kullanma; aynı koddan iki dosya olursa analiz durur.
+---
 
-## Veri
+## Privacy
 
-- Görüntü kaydedilmez, yalnızca sayılar `data/` içine CSV olarak yazılır.
-- `data/` git'e gitmez. Deney verisini üniversite sürücüsüne yedekle.
+Participant data (answers, camera numbers, session logs) is **not in this repository**. It stays
+on the university drive. `data/` and `results/` are in `.gitignore`. Only aggregate results are
+published, in `rapor.md` and above.
 
-"Ekrana bakıyor" = baş ekrana dönük, gözler açık ve yana/aşağı kaymamış. Eşikler
-`perception/config.json` içinde; **deney başladıktan sonra değiştirilmez.**
+---
 
-## Katılımcı ekranını yapan için
+## Credits
 
-Ekran, kamera programına videonun ne zaman başladığını haber vermeli:
-
-```js
-const send = (body) => fetch("http://127.0.0.1:8765/event", {
-  method: "POST",
-  headers: {"Content-Type": "application/json"},
-  body: JSON.stringify(body),
-});
-
-const info = {session: 1, story: "A", condition: "gesture"}; // veya "static"
-video.addEventListener("playing", () => send({event: "playback_start", ...info}), {once: true});
-video.addEventListener("ended", () => send({event: "playback_end", ...info}));
-```
-
-Hikâyesiz kalibrasyon videosunun başında `calibration_start`, sonunda
-`calibration_end` gönder. `http://127.0.0.1:8765/status` içinde
-`"calibrated": true` görünmüyorsa kalibrasyonu tekrarla.
-
-## Jestleri hazırlayan için
-
-Analiz, jest anlarını `stimuli/timeline_A.json` ve `timeline_B.json`
-dosyalarından okur:
-
-```json
-[{"timestamp_sec": 12.4, "narration": "...", "duck_action": "nod", "quiz_tag": "q1"}]
-```
-
-`duck_action` dolu olan her satır jest sayılır; jest yoksa `""` yaz.
-
-## Simülasyon videoları (`simulation/`)
-
-Hikâye videoları MuJoCo simülasyonunda, Microduck'ın hazır politikalarıyla üretildi.
-Ayrıntılar ve yeniden üretme adımları: [`simulation/README.md`](simulation/README.md).
-
-**v2:** göl kıyısında üç set var: yuva (sabah), değirmen yolu (öğle) ve piknik (gün
-batımı). Setler arasında fade ile geçiliyor. S2 ve S3'te ikinci bir robot (arkadaş)
-sahnede. moving'de Pıtır sahneye yürüyerek girer, arkadaşına selam verir, düşen zili
-gagasıyla alır, piknikte oturup yer. static'te yerinde durur. Bunun dışında her şey iki
-koşulda aynıdır: setler, geçişler, zilin düşmesi, arkadaşın tepkileri, ses ve kare sayısı.
-
-- `simulation/out/`: `A_moving.mp4`, `A_static.mp4`, `B_moving.mp4`, `B_static.mp4`
-  (iki koşul kare kare aynı uzunlukta), `calibration.mp4` (~40 sn) ve dikkat dağılınca
-  gösterilecek kısa klipler `attention_*.mp4` (3,6 sn).
-- `simulation/out/A_gestures.csv`, `B_gestures.csv`: her olayın başlangıç/bitiş zamanı
-  ve sahnesi, videonun zaman çizgisine göre. `robot` sütunu:
-  - `pitir`: yalnız moving'de; hareket penceresi = başlangıç −1 sn … +3 sn.
-  - `friend` ve `dunya` (sahne geçişi, zil): iki videoda da.
-- `simulation/stories/`: hikâye metinleri, geçici TTS sesi, soru taslakları
-  (`story_X_questions.md`, 5 hareket anı + 5 hareketsiz an). İlk sürüm `stories/v1/` içinde.
-
-## Git
-
-Herkes `main`'e, kendi klasörünü gönderir:
-
-```bash
-git pull --rebase
-git add KLASORUN
-git commit -m "ne yaptın"
-git push
-```
-
-`git add .` ve `git push --force` kullanma.
+- **Team (Group 18):** Zümral Yılmaz (introduction, study design, study app), Ebrar Kuz
+  (simulation, robot implementation, demo video), Musab (attention measure, pilot study, analysis).
+- [Pollen Robotics – microduck_rl](https://github.com/pollen-robotics/microduck_rl): robot model and
+  pre-trained policies.
+- [MuJoCo](https://mujoco.org): E. Todorov, T. Erez and Y. Tassa, "MuJoCo: A physics engine for
+  model-based control", IROS 2012.
+- [MediaPipe](https://ai.google.dev/edge/mediapipe) face landmarks, [edge-tts](https://github.com/rany2/edge-tts),
+  [FFmpeg](https://ffmpeg.org).
